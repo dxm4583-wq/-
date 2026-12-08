@@ -1,0 +1,2340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>豆包搜索小助手</title>
+  <style>
+    :root {
+      --blue: #3370ff;
+      --blue-hover: #245bdb;
+      --blue-soft: #eef3ff;
+      --ink: #1f2329;
+      --muted: #646a73;
+      --subtle: #8f959e;
+      --line: #dee0e3;
+      --line-soft: #ebecef;
+      --chat: #f5f6f7;
+      --panel: #fff;
+      --green: #34a853;
+      --green-soft: #edf8f1;
+      --orange: #f5a623;
+      --orange-soft: #fff6e6;
+      --red: #d83931;
+      --shadow: 0 2px 8px rgba(31, 35, 41, .06);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: #e8eaed;
+      font: 14px/1.55 var(--font);
+      letter-spacing: 0;
+    }
+    button, textarea, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, textarea:focus-visible, input:focus-visible {
+      outline: 2px solid rgba(51,112,255,.42);
+      outline-offset: 2px;
+    }
+    .app {
+      width: min(100%, 1540px);
+      height: 100%;
+      margin: auto;
+      display: grid;
+      grid-template-rows: 64px 42px minmax(0, 1fr);
+      background: var(--panel);
+      box-shadow: 0 0 30px rgba(31,35,41,.12);
+    }
+    .topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding: 0 22px 0 18px;
+      border-bottom: 1px solid var(--line-soft);
+      background: #fff;
+    }
+    .brand-mark, .bot-avatar {
+      position: relative;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(145deg, #4f86ff, #245de9);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.32);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-weight: 750;
+      font-size: 16px;
+    }
+    .brand-mark::after, .bot-avatar::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      right: -2px;
+      bottom: -1px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #3cc778;
+    }
+    .title-block { min-width: 0; flex: 1; }
+    .title-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .title-line h1 {
+      overflow: hidden;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .robot-tag {
+      flex: 0 0 auto;
+      padding: 1px 6px;
+      color: #ad6800;
+      border-radius: 4px;
+      background: #fff2cc;
+      font-size: 12px;
+    }
+    .subtitle {
+      overflow: hidden;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .top-actions { display: flex; align-items: center; gap: 4px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #5d646e;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      transition: background .16s, color .16s;
+    }
+    .icon-btn:hover { color: var(--ink); background: #f2f3f5; }
+    .tabs {
+      display: flex;
+      align-items: end;
+      gap: 6px;
+      padding: 0 76px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .tab {
+      position: relative;
+      height: 41px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab.active { color: var(--blue); font-weight: 600; }
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      bottom: 0;
+      left: 12px;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: var(--blue);
+    }
+    .tab-add { width: 34px; padding: 0; font-size: 20px; }
+    .workspace {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .sidebar {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding-top: 14px;
+      border-right: 1px solid var(--line);
+      background: #fbfbfc;
+    }
+    .side-btn {
+      position: relative;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 7px;
+      color: #707680;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .side-btn:hover { background: #eff1f2; color: var(--ink); }
+    .side-btn.active { color: var(--blue); background: #e8efff; }
+    .side-btn.active::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      width: 3px;
+      height: 20px;
+      border-radius: 0 3px 3px 0;
+      background: var(--blue);
+    }
+    .chat-shell {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      background: var(--chat);
+    }
+    .chat-scroll {
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      scrollbar-color: #c8cbd0 transparent;
+      scrollbar-width: thin;
+    }
+    .chat-content {
+      width: min(900px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 24px 0 28px;
+    }
+    .day-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 22px;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+    .day-divider span { padding: 2px 10px; border-radius: 4px; background: #eceef0; }
+    .message {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+      animation: arrive .24s ease both;
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+    .bot-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .message-body { min-width: 0; }
+    .message-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 24px;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+    .sender { color: #4e5969; font-weight: 550; font-size: 13px; }
+    .bubble {
+      display: inline-block;
+      max-width: min(680px, 100%);
+      padding: 10px 13px;
+      border: 1px solid var(--line-soft);
+      border-radius: 4px 8px 8px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(31,35,41,.03);
+      white-space: pre-wrap;
+    }
+    .message.user {
+      display: flex;
+      justify-content: flex-end;
+      margin-left: 80px;
+    }
+    .message.user .message-body { display: flex; flex-direction: column; align-items: flex-end; }
+    .message.user .message-meta { justify-content: flex-end; }
+    .message.user .bubble {
+      color: #153b8f;
+      border-color: #ccdbff;
+      border-radius: 8px 4px 8px 8px;
+      background: #dfe9ff;
+    }
+    .message-actions {
+      position: absolute;
+      top: 28px;
+      right: -8px;
+      display: flex;
+      opacity: 0;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transform: translateY(3px);
+      transition: .16s;
+    }
+    .message:hover .message-actions, .message:focus-within .message-actions { opacity: 1; transform: none; }
+    .msg-action {
+      width: 30px;
+      height: 28px;
+      border: 0;
+      background: transparent;
+      color: #747a83;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .msg-action:hover { color: var(--blue); background: var(--blue-soft); }
+    .work-card {
+      width: min(760px, 100%);
+      overflow: hidden;
+      border: 1px solid #d9dce1;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .work-head {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 22px 18px;
+      border-bottom: 1px solid #dce5fb;
+      background: linear-gradient(108deg, #f3f7ff, #fff 68%);
+    }
+    .work-head::after {
+      content: "";
+      position: absolute;
+      top: -34px;
+      right: 20px;
+      width: 140px;
+      height: 100px;
+      opacity: .45;
+      background:
+        linear-gradient(135deg, transparent 45%, #b8ccff 46%, #b8ccff 48%, transparent 49%),
+        linear-gradient(45deg, transparent 55%, #d6e2ff 56%, #d6e2ff 58%, transparent 59%);
+    }
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 5px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .work-title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .work-description {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 8px 0 13px;
+      color: var(--muted);
+    }
+    .file-chip {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border: 1px solid #ccd9f7;
+      border-radius: 5px;
+      color: #365ea8;
+      background: rgba(255,255,255,.8);
+      font-size: 12px;
+    }
+    .sheet-icon {
+      display: grid;
+      width: 18px;
+      height: 18px;
+      place-items: center;
+      color: #fff;
+      border-radius: 3px;
+      background: #2dbd73;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .workflow-list { padding: 5px 18px 10px; }
+    .workflow {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .workflow:last-child { border-bottom: 0; }
+    .workflow-icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 7px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .workflow:nth-child(2) .workflow-icon { color: #21824b; background: #eaf7ef; }
+    .workflow:nth-child(3) .workflow-icon { color: #b26900; background: #fff3df; }
+    .workflow:nth-child(4) .workflow-icon { color: #7a4bd3; background: #f2edff; }
+    .workflow:nth-child(5) .workflow-icon { color: #167c8a; background: #e9f7f9; }
+    .workflow:nth-child(6) .workflow-icon { color: #b06016; background: #fff3e7; }
+    .workflow-name { font-weight: 620; font-size: 15px; }
+    .workflow-desc { color: var(--muted); font-size: 12px; margin-top: 1px; }
+    .action-btn, .primary-btn, .secondary-btn {
+      min-height: 32px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background .16s, border-color .16s, color .16s, transform .08s;
+    }
+    .action-btn {
+      min-width: 78px;
+      padding: 5px 13px;
+      color: var(--blue);
+      border: 1px solid #b9ccff;
+      background: #fff;
+    }
+    .action-btn:hover { color: #fff; border-color: var(--blue); background: var(--blue); }
+    .action-btn:active, .primary-btn:active { transform: translateY(1px); }
+    .action-btn[disabled] { color: var(--subtle); border-color: var(--line); background: #f5f6f7; cursor: wait; }
+    .spinner {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-right: 6px;
+      vertical-align: -2px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-line { display: flex; align-items: center; gap: 8px; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 4px var(--orange-soft);
+    }
+    .status-dot.success { background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+    .result-card {
+      width: min(680px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px 13px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .result-title { font-weight: 650; font-size: 15px; }
+    .result-subtitle { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .success-badge, .demo-badge {
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .success-badge { color: #237b43; background: var(--green-soft); }
+    .demo-badge { color: #a66200; background: var(--orange-soft); }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 14px 8px;
+    }
+    .metric {
+      min-width: 0;
+      padding: 0 12px;
+      border-right: 1px solid var(--line-soft);
+    }
+    .metric:last-child { border-right: 0; }
+    .metric-value { font-size: 21px; line-height: 1.2; font-weight: 680; font-variant-numeric: tabular-nums; }
+    .metric-label { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .details { border-top: 1px solid var(--line-soft); }
+    .details summary {
+      padding: 11px 18px;
+      color: #4e5969;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mapping-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .mapping-wrap { overflow-x: auto; padding: 0 18px 16px; }
+    .mapping-table th, .mapping-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--line-soft);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .mapping-table th { color: var(--muted); background: #f7f8fa; font-weight: 550; }
+    .progress-card { padding: 17px 18px; }
+    .progress-info { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .progress-track, .accuracy-track {
+      overflow: hidden;
+      border-radius: 3px;
+      background: #e9ebef;
+    }
+    .progress-track { height: 8px; }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+      transition: width .3s ease;
+    }
+    .progress-card.complete .progress-fill { background: var(--green); }
+    .check-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 15px;
+    }
+    .check-stat { padding: 10px; background: #f7f8fa; border-radius: 5px; }
+    .check-stat strong { display: block; font-size: 17px; }
+    .check-stat span { color: var(--muted); font-size: 12px; }
+    .conclusion-body { padding: 18px; }
+    .conclusion-accent { border-left: 3px solid var(--blue); padding-left: 12px; }
+    .conclusion-accent h3 { margin: 0 0 5px; font-size: 17px; }
+    .conclusion-accent p { margin: 0; color: var(--muted); }
+    .conclusion-actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 110px;
+      padding: 6px 14px;
+      color: #fff;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      text-decoration: none;
+    }
+    .primary-btn:hover { border-color: var(--blue-hover); background: var(--blue-hover); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: min(620px, 100%);
+      margin-top: 9px;
+    }
+    .quick-btn {
+      padding: 9px 11px;
+      color: #345ca5;
+      border: 1px solid #d3def7;
+      border-radius: 6px;
+      background: #f8faff;
+      text-align: left;
+      cursor: pointer;
+    }
+    .quick-btn:hover { border-color: #9bb7fa; background: #eef3ff; }
+    .score-task-card, .score-result-card { width: min(740px, 100%); }
+    .score-task-body { padding: 18px; }
+    .score-task-grid {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .score-image-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f5f6f7;
+      cursor: zoom-in;
+    }
+    .score-image-button:hover { border-color: #9cb6f5; }
+    .score-image-button img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+    .score-image-caption {
+      display: block;
+      padding: 7px 9px;
+      color: var(--muted);
+      border-top: 1px solid var(--line-soft);
+      background: #fff;
+      font-size: 11px;
+      text-align: center;
+    }
+    .score-task-copy { min-width: 0; }
+    .score-field + .score-field { margin-top: 14px; }
+    .score-field-label {
+      margin-bottom: 4px;
+      color: var(--subtle);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .score-field-value { margin: 0; color: #30343b; overflow-wrap: anywhere; }
+    .score-question {
+      padding: 10px 12px;
+      border-left: 3px solid var(--blue);
+      background: #f7f9ff;
+      font-weight: 600;
+    }
+    .score-progress { width: min(740px, 100%); }
+    .score-stage-list {
+      display: grid;
+      gap: 7px;
+      margin: 13px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .score-stage {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+    .score-stage::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      border: 2px solid #c7cbd1;
+      border-radius: 50%;
+    }
+    .score-stage.active { color: #315fae; font-weight: 600; }
+    .score-stage.active::before {
+      border-color: var(--blue);
+      background: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+    .score-stage.done { color: #4e5969; }
+    .score-stage.done::before { border-color: var(--green); background: var(--green); }
+    .score-verdict {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      padding: 17px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      background: #fffaf1;
+    }
+    .score-number {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      color: #a55a06;
+      border: 1px solid #efc37f;
+      border-radius: 7px;
+      background: #fff1d8;
+      font-size: 24px;
+      font-weight: 750;
+    }
+    .score-verdict-line { margin: 0; color: #3f3426; font-weight: 650; }
+    .attribution-badge {
+      display: inline-flex;
+      margin-top: 8px;
+      padding: 2px 7px;
+      color: #45617d;
+      border-radius: 4px;
+      background: #eaf0f5;
+      font-size: 12px;
+    }
+    .score-report { padding: 4px 18px 18px; }
+    .score-section { padding: 16px 0 2px; }
+    .score-section + .score-section { border-top: 1px solid var(--line-soft); }
+    .score-section h4 { margin: 0 0 9px; font-size: 14px; }
+    .score-section p { margin: 7px 0; color: #3f444c; }
+    .score-section ul, .score-section ol { margin: 7px 0; padding-left: 21px; color: #3f444c; }
+    .score-section li { margin: 6px 0; }
+    .score-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .score-checks li { display: grid; grid-template-columns: 86px auto minmax(0, 1fr); gap: 8px; align-items: start; }
+    .check-name { font-weight: 600; }
+    .state-tag {
+      min-width: 36px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11px;
+      text-align: center;
+    }
+    .state-yes { color: #237b43; background: var(--green-soft); }
+    .state-partial { color: #8a6200; background: #fff4d6; }
+    .state-no { color: #a64b26; background: #fff0e9; }
+    .judgement-copy {
+      padding: 11px 13px;
+      border-left: 3px solid #e1a13b;
+      background: #fffbf4;
+    }
+    .score-sources {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--line-soft);
+      background: #f7f8fa;
+    }
+    .score-sources h4 { margin: 0 0 7px; font-size: 13px; }
+    .score-sources ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 12px; }
+    .composer-wrap {
+      z-index: 4;
+      padding: 12px 24px 16px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    .composer {
+      width: min(900px, 100%);
+      margin: auto;
+      border: 1px solid #cfd2d7;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 1px 5px rgba(31,35,41,.05);
+      transition: border-color .16s, box-shadow .16s;
+    }
+    .composer:focus-within {
+      border-color: #7da0f7;
+      box-shadow: 0 0 0 2px rgba(51,112,255,.1);
+    }
+    .composer textarea {
+      display: block;
+      width: 100%;
+      height: 54px;
+      resize: none;
+      padding: 11px 13px 4px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+    }
+    .composer textarea::placeholder { color: #a6abb2; }
+    .composer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 7px 7px 10px;
+    }
+    .compose-tools { display: flex; gap: 2px; }
+    .compose-tool {
+      width: 28px;
+      height: 27px;
+      border: 0;
+      border-radius: 4px;
+      color: #6c727c;
+      background: transparent;
+      cursor: pointer;
+    }
+    .compose-tool:hover { background: #f2f3f5; }
+    .send-btn {
+      min-width: 58px;
+      height: 30px;
+      border: 0;
+      border-radius: 5px;
+      color: #fff;
+      background: var(--blue);
+      cursor: pointer;
+    }
+    .send-btn:hover { background: var(--blue-hover); }
+    .send-btn:disabled { color: #a2a7ae; background: #e6e8eb; cursor: not-allowed; }
+    .environment {
+      color: var(--subtle);
+      font-size: 11px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(31,35,41,.42);
+    }
+    .modal-backdrop.open { display: flex; animation: fade .16s ease both; }
+    @keyframes fade { from { opacity: 0; } }
+    .modal {
+      display: grid;
+      grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+      width: min(900px, 100%);
+      max-height: min(760px, 88vh);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(31,35,41,.22);
+      animation: modalIn .2s ease both;
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.99); } }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .modal-head h2 { margin: 0; font-size: 18px; }
+    .modal-subtitle { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .accuracy-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line-soft);
+      background: #fff;
+    }
+    .accuracy-kpi {
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      background: #fafbfc;
+    }
+    .accuracy-kpi span { display: block; color: var(--muted); font-size: 12px; }
+    .accuracy-kpi strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .accuracy-kpi.primary { border-color: #b7c9fb; background: var(--blue-soft); }
+    .accuracy-kpi.primary strong { color: var(--blue); }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 5px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .close-btn:hover { color: var(--ink); background: #f2f3f5; }
+    .modal-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #fafbfc;
+    }
+    .filter-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+    }
+    .filter-btn.active { color: var(--blue); border-color: #abc1fa; background: var(--blue-soft); }
+    .table-scroll { overflow: auto; padding: 0 20px; }
+    .accuracy-table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    .accuracy-table th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 10px 9px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 550;
+    }
+    .accuracy-table td { padding: 10px 9px; border-bottom: 1px solid var(--line-soft); }
+    .rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .rank.top { color: #c77a00; font-weight: 700; }
+    .role-pill { padding: 2px 6px; border-radius: 4px; color: #4e5969; background: #f0f1f3; font-size: 12px; }
+    .accuracy-cell { display: flex; align-items: center; gap: 8px; }
+    .accuracy-track { width: 90px; height: 6px; }
+    .accuracy-fill { height: 100%; background: var(--blue); }
+    .top-row .accuracy-fill { background: #e8a020; }
+    .accuracy-text { min-width: 43px; font-variant-numeric: tabular-nums; }
+    .metric-rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .metric-na { color: var(--muted); }
+    .trend-up { color: var(--green); }
+    .trend-down { color: var(--red); }
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .secondary-btn {
+      padding: 5px 15px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .secondary-btn:hover { border-color: #aeb2b8; background: #f7f8fa; }
+    .toast-stack {
+      position: fixed;
+      z-index: 40;
+      top: 78px;
+      left: 50%;
+      display: grid;
+      gap: 8px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .toast {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #37404f;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(31,35,41,.13);
+      animation: toastIn .2s ease both;
+    }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-7px); } }
+    .knowledge-card {
+      width: min(720px, 100%);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .knowledge-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 17px 18px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      background: linear-gradient(105deg, #f6f8ff 0%, #fff 72%);
+    }
+    .knowledge-kicker {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .knowledge-title { margin: 3px 0 2px; font-size: 17px; line-height: 1.4; }
+    .knowledge-summary { color: var(--muted); font-size: 12px; }
+    .knowledge-status {
+      flex: 0 0 auto;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: #237b43;
+      background: var(--green-soft);
+      font-size: 12px;
+    }
+    .source-list {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 14px 18px 14px 38px;
+      color: #4e5969;
+      font-size: 12px;
+    }
+    .source-list li::marker { color: var(--blue); }
+    .knowledge-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px 16px;
+    }
+    .knowledge-note { color: var(--subtle); font-size: 12px; }
+    .answer-card {
+      width: min(720px, 100%);
+      padding: 14px 16px;
+      border: 1px solid #d9e2fb;
+      border-left: 3px solid var(--blue);
+      border-radius: 7px;
+      background: #fbfcff;
+    }
+    .answer-card p { margin: 0; }
+    .answer-card p + p { margin-top: 8px; }
+    .answer-source {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    mark {
+      padding: 0 2px;
+      color: inherit;
+      border-radius: 2px;
+      background: #fff0a8;
+    }
+    .rules-backdrop {
+      align-items: stretch;
+      justify-content: flex-end;
+      padding: 0;
+      background: rgba(31,35,41,.38);
+    }
+    .rules-backdrop.open { display: flex; }
+    .rules-panel {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      width: min(1060px, calc(100% - 72px));
+      height: 100%;
+      background: #fff;
+      box-shadow: -16px 0 44px rgba(31,35,41,.18);
+      animation: rulesIn .22s ease both;
+    }
+    @keyframes rulesIn { from { opacity: .7; transform: translateX(26px); } }
+    .rules-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rules-heading { min-width: 0; flex: 1; }
+    .rules-heading h2 { margin: 0; font-size: 18px; }
+    .rules-heading p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .rule-search {
+      position: relative;
+      width: min(300px, 34vw);
+    }
+    .rule-search input {
+      width: 100%;
+      height: 34px;
+      padding: 0 34px 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      outline: 0;
+      background: #f7f8fa;
+    }
+    .rule-search input:focus { border-color: #7da0f7; background: #fff; }
+    .rule-search span {
+      position: absolute;
+      top: 7px;
+      right: 10px;
+      color: var(--subtle);
+    }
+    .rules-layout {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+    .rules-nav {
+      overflow-y: auto;
+      padding: 12px 10px;
+      border-right: 1px solid var(--line-soft);
+      background: #fafbfc;
+    }
+    .rule-nav-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 5px;
+      color: #4e5969;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .rule-nav-btn:hover { background: #f0f2f5; }
+    .rule-nav-btn.active { color: var(--blue); background: var(--blue-soft); font-weight: 600; }
+    .rule-nav-btn[hidden] { display: none; }
+    .rules-content {
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      padding: 8px 34px 44px;
+    }
+    .rule-section {
+      max-width: 760px;
+      padding: 24px 0 20px;
+      border-bottom: 1px solid var(--line-soft);
+      scroll-margin-top: 8px;
+    }
+    .rule-section[hidden] { display: none; }
+    .rule-section h3 { margin: 0 0 14px; font-size: 20px; }
+    .rule-line {
+      margin: 8px 0;
+      color: #3b414a;
+      line-height: 1.72;
+      white-space: pre-wrap;
+    }
+    .rule-line.rule-subhead {
+      margin-top: 17px;
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .rule-origin {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #526892;
+      background: #f0f3fa;
+      font-size: 11px;
+    }
+    .rule-empty {
+      display: none;
+      padding: 46px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .matrix-intro {
+      margin: 4px 0 16px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--blue);
+      background: #f7f9ff;
+    }
+    .matrix-intro p { margin: 4px 0; color: #3b414a; }
+    .matrix-figure { margin: 22px 0 8px; }
+    .matrix-image-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f7f8fa;
+      cursor: zoom-in;
+    }
+    .matrix-image-button:hover { border-color: #9cb6f5; }
+    .matrix-image-button img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .matrix-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .matrix-open-btn {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border: 1px solid #b7c9fb;
+      border-radius: 5px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      cursor: pointer;
+    }
+    .matrix-open-btn:hover { border-color: #7da0f7; background: #e3ebff; }
+    .image-viewer {
+      z-index: 60;
+      align-items: stretch;
+      padding: 18px;
+      background: rgba(16, 20, 28, .88);
+    }
+    .image-viewer.open { display: flex; }
+    .image-viewer-panel {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #242830;
+      box-shadow: 0 20px 64px rgba(0,0,0,.4);
+    }
+    .image-viewer-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding: 10px 14px;
+      background: #fff;
+    }
+    .image-viewer-title {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .image-viewer-hint { color: var(--muted); font-size: 12px; }
+    .image-viewer-scroll {
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .image-viewer-canvas {
+      display: flex;
+      width: max-content;
+      min-width: 100%;
+      min-height: 100%;
+      padding: 24px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .image-viewer-canvas img {
+      display: block;
+      width: 1444px;
+      max-width: none;
+      height: auto;
+      background: #fff;
+      box-shadow: 0 10px 36px rgba(0,0,0,.34);
+    }
+
+    @media (max-width: 760px) {
+      .app { grid-template-rows: 58px 40px minmax(0, 1fr); }
+      .topbar { padding: 0 10px; gap: 9px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 8px; }
+      .title-line h1 { font-size: 16px; }
+      .subtitle { display: none; }
+      .top-actions .icon-btn:nth-child(-n+2) { display: none; }
+      .tabs { padding: 0 8px; }
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .chat-content { width: calc(100% - 24px); padding-top: 16px; }
+      .message { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
+      .bot-avatar { width: 32px; height: 32px; border-radius: 7px; font-size: 12px; }
+      .message.user { margin-left: 36px; }
+      .work-head { padding: 17px 15px 15px; }
+      .work-title { font-size: 18px; }
+      .workflow-list { padding: 4px 12px 8px; }
+      .workflow { grid-template-columns: 34px minmax(0,1fr); }
+      .workflow-icon { width: 32px; height: 32px; }
+      .workflow .action-btn { grid-column: 2; width: 100%; margin-top: 2px; }
+      .metrics { grid-template-columns: 1fr 1fr; gap: 14px 0; }
+      .metric:nth-child(2) { border-right: 0; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .check-stats { grid-template-columns: 1fr; }
+      .score-task-grid { grid-template-columns: 1fr; }
+      .score-image-button { width: min(280px, 100%); }
+      .score-checks { grid-template-columns: 1fr; }
+      .composer-wrap { padding: 8px 9px 10px; }
+      .composer textarea { height: 46px; }
+      .environment, .compose-tool:nth-child(n+3) { display: none; }
+      .modal-backdrop { padding: 10px; }
+      .modal { max-height: 92vh; }
+      .modal-tools { overflow-x: auto; padding: 9px 14px; }
+      .modal-head, .modal-foot { padding-left: 14px; padding-right: 14px; }
+      .accuracy-summary { padding: 10px 14px; }
+      .table-scroll { padding: 0 14px; }
+      .knowledge-head { display: block; }
+      .knowledge-status { display: inline-block; margin-top: 10px; }
+      .knowledge-actions { align-items: flex-start; flex-direction: column; }
+      .rules-panel { width: 100%; }
+      .rules-head { flex-wrap: wrap; padding: 12px 14px; gap: 9px; }
+      .rules-heading { order: 1; }
+      .rules-head .close-btn { order: 2; }
+      .rule-search { order: 3; width: 100%; }
+      .rules-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+      .rules-nav {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        padding: 8px 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .rule-nav-btn { flex: 0 0 auto; width: auto; white-space: nowrap; }
+      .rules-content { padding: 0 18px 34px; }
+      .rule-section { padding-top: 20px; }
+      .matrix-caption { align-items: flex-start; flex-direction: column; }
+      .image-viewer { padding: 0; }
+      .image-viewer-panel { border-radius: 0; }
+      .image-viewer-toolbar { flex-wrap: wrap; gap: 6px 10px; }
+      .image-viewer-hint { order: 3; width: 100%; }
+      .image-viewer-canvas { padding: 14px; justify-content: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .accuracy-summary { grid-template-columns: 1fr; }
+      .accuracy-kpi { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .accuracy-kpi strong { margin-top: 0; font-size: 18px; }
+      .score-verdict { grid-template-columns: 1fr; }
+      .score-number { width: 52px; height: 52px; }
+      .score-checks li { grid-template-columns: 76px auto minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">豆</div>
+      <div class="title-block">
+        <div class="title-line">
+          <h1>豆包搜索小助手</h1>
+          <span class="robot-tag">机器人</span>
+        </div>
+        <div class="subtitle">文搜图评估工作台</div>
+      </div>
+      <nav class="top-actions" aria-label="会话操作">
+        <button class="icon-btn" aria-label="搜索会话" title="搜索">⌕</button>
+        <button class="icon-btn" aria-label="添加成员" title="添加成员">♙+</button>
+        <button class="icon-btn" aria-label="打开会话信息" title="会话信息">ⓘ</button>
+        <button class="icon-btn" aria-label="更多操作" title="更多">⋯</button>
+      </nav>
+    </header>
+
+    <nav class="tabs" aria-label="会话内容标签">
+      <button class="tab active" aria-current="page">●&nbsp; 消息</button>
+      <button class="tab">▣&nbsp; 云文档</button>
+      <button class="tab tab-add" aria-label="添加标签">＋</button>
+    </nav>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="主导航">
+        <button class="side-btn active" aria-label="消息" title="消息">◉</button>
+        <button class="side-btn" aria-label="通讯录" title="通讯录">♧</button>
+        <button class="side-btn" aria-label="云文档" title="云文档">▤</button>
+        <button class="side-btn" aria-label="应用" title="应用">⊞</button>
+      </aside>
+
+      <section class="chat-shell" aria-label="豆包搜索小助手会话">
+        <div class="chat-scroll" id="chatScroll">
+          <div class="chat-content" id="chatContent" aria-live="polite">
+            <div class="day-divider"><span>今天</span></div>
+
+            <article class="message">
+              <div class="bot-avatar" aria-hidden="true">豆</div>
+              <div class="message-body">
+                <div class="message-meta"><span class="sender">豆包搜索小助手</span><time>10:24</time></div>
+                <div class="bubble">你好，评估数据已就绪。你可以从下方工作台开始分发、检查和汇总结论。</div>
+              </div>
+              <div class="message-actions" aria-label="消息操作">
+                <button class="msg-action" aria-label="回复" title="回复">↩</button>
+                <button class="msg-action" aria-label="更多" title="更多">⋯</button>
+              </div>
+            </article>
+
+            <article class="message">
+              <div class="bot-avatar" aria-hidden="true">豆</div>
+              <div class="message-body">
+                <div class="message-meta"><span class="sender">豆包搜索小助手</span><time>10:24</time></div>
+                <section class="work-card" aria-labelledby="work-title">
+                  <header class="work-head">
+                    <div class="eyebrow">DOUBAO SEARCH · 演示环境</div>
+                    <h2 class="work-title" id="work-title">文搜图评估工作台</h2>
+                    <p class="work-description">示例表格已载入。选择一项工作流，执行过程和结果将实时回传到当前会话。</p>
+                    <span class="file-chip"><span class="sheet-icon">X</span> 示例.xlsx · 25 条题目 · 23 项标签配置</span>
+                  </header>
+                  <div class="workflow-list">
+                    <div class="workflow">
+                      <span class="workflow-icon" aria-hidden="true">分</span>
+                      <div><div class="workflow-name">题目分发</div><div class="workflow-desc">按分类映射一轮、二轮及抽检人员</div></div>
+                      <button class="action-btn" data-action="distribute">开始分发</button>
+                    </div>
+                    <div class="workflow">
+                      <span class="workflow-icon" aria-hidden="true">✓</span>
+                      <div><div class="workflow-name">质量检查</div><div class="workflow-desc">检查字段、标签、人员配置与重复项</div></div>
+                      <button class="action-btn" data-action="quality">执行检查</button>
+                    </div>
+                    <div class="workflow">
+                      <span class="workflow-icon" aria-hidden="true">结</span>
+                      <div><div class="workflow-name">结论生成</div><div class="workflow-desc">汇总评估信息并生成结论预览</div></div>
+                      <button class="action-btn" data-action="conclusion">生成结论</button>
+                    </div>
+                    <div class="workflow">
+                      <span class="workflow-icon" aria-hidden="true">率</span>
+                      <div><div class="workflow-name">人员准确率</div><div class="workflow-desc">基于演示数据计算 11 位评估人员表现</div></div>
+                      <button class="action-btn" data-action="accuracy">查看数据</button>
+                    </div>
+                    <div class="workflow">
+                      <span class="workflow-icon" aria-hidden="true">?</span>
+                      <div><div class="workflow-name">答疑</div><div class="workflow-desc">查看常见问题或直接向机器人提问</div></div>
+                      <button class="action-btn" data-action="help" aria-label="打开答疑">打开答疑</button>
+                    </div>
+                    <div class="workflow">
+                      <span class="workflow-icon" aria-hidden="true">图</span>
+                      <div><div class="workflow-name">图片打分</div><div class="workflow-desc">按 V3.0 规则对预配置图片生成单 Doc DCG 建议</div></div>
+                      <button class="action-btn" data-action="imageScore" aria-label="开始图片打分">开始打分</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="message-actions" aria-label="消息操作">
+                <button class="msg-action" aria-label="回复" title="回复">↩</button>
+                <button class="msg-action" aria-label="转发" title="转发">➤</button>
+                <button class="msg-action" aria-label="更多" title="更多">⋯</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="composer-wrap">
+          <div class="composer">
+            <textarea id="messageInput" aria-label="输入消息" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+            <div class="composer-foot">
+              <div class="compose-tools" aria-label="消息工具">
+                <button class="compose-tool" aria-label="添加表情" title="表情">☺</button>
+                <button class="compose-tool" aria-label="添加附件" title="附件">⌕</button>
+                <button class="compose-tool" aria-label="格式设置" title="格式">A</button>
+                <span class="environment">演示环境 · 数据不会上传</span>
+              </div>
+              <button class="send-btn" id="sendButton" disabled>发送</button>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="accuracyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal">
+      <header class="modal-head">
+        <div>
+          <h2 id="modalTitle">人员准确率</h2>
+          <div class="modal-subtitle">来源：示例.xlsx · 准确率 Sheet</div>
+        </div>
+        <button class="close-btn" data-close-modal aria-label="关闭">×</button>
+      </header>
+      <div class="accuracy-summary" aria-label="轮次准确率汇总">
+        <div class="accuracy-kpi"><span>一轮最终准确率</span><strong>94.88%</strong></div>
+        <div class="accuracy-kpi"><span>二轮最终准确率</span><strong>97.63%</strong></div>
+        <div class="accuracy-kpi primary"><span>综合最终准确率</span><strong>96.25%</strong></div>
+      </div>
+      <div class="modal-tools" role="group" aria-label="筛选人员准确率">
+        <button class="filter-btn active" data-role="全部">全部 11</button>
+        <button class="filter-btn" data-role="有效">有准确率 9</button>
+        <button class="filter-btn" data-role="暂无">暂无准确率 2</button>
+      </div>
+      <div class="table-scroll">
+        <table class="accuracy-table">
+          <thead><tr><th>排名</th><th>人员</th><th>人员类型</th><th>DCG 打分</th><th>DCG 问题类型</th><th>有用性</th><th>最终准确率</th><th>小题数</th><th>大题数</th></tr></thead>
+          <tbody id="accuracyBody"></tbody>
+        </table>
+      </div>
+      <footer class="modal-foot">
+        <span id="tableCount">共 11 人 · 来源于准确率 Sheet</span>
+        <button class="secondary-btn" data-close-modal>关闭</button>
+      </footer>
+    </section>
+  </div>
+  <div class="modal-backdrop rules-backdrop" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <section class="rules-panel">
+      <header class="rules-head">
+        <div class="rules-heading">
+          <h2 id="rulesTitle">ImageSearch / 文搜图 V3.0 答疑规则</h2>
+          <p>完整业务口径 · 纠偏会/宣讲会优先 · 后发优先</p>
+        </div>
+        <label class="rule-search">
+          <input id="ruleSearch" type="search" placeholder="搜索规则，如“水印”" autocomplete="off">
+          <span aria-hidden="true">⌕</span>
+        </label>
+        <button class="close-btn" data-close-rules aria-label="关闭规则">×</button>
+      </header>
+      <div class="rules-layout">
+        <nav class="rules-nav" id="rulesNav" aria-label="规则章节"></nav>
+        <article class="rules-content" id="rulesContent">
+          <div class="rule-empty" id="ruleEmpty">未找到匹配规则，请更换关键词。</div>
+        </article>
+      </div>
+    </section>
+  </div>
+  <div class="modal-backdrop image-viewer" id="matrixViewer" role="dialog" aria-modal="true" aria-labelledby="matrixViewerTitle">
+    <section class="image-viewer-panel">
+      <header class="image-viewer-toolbar">
+        <div class="image-viewer-title" id="matrixViewerTitle">DCG 评分矩阵原图</div>
+        <div class="image-viewer-hint" id="imageViewerHint">原始尺寸 1444 × 1956 · 可横向、纵向滚动查看</div>
+        <button class="close-btn" data-close-matrix aria-label="关闭评分矩阵大图">×</button>
+      </header>
+      <div class="image-viewer-scroll" id="matrixViewerScroll">
+        <div class="image-viewer-canvas">
+          <img id="imageViewerImage" src="assets/v3-dcg-score-matrix.png" alt="用户补充的 DCG 评分矩阵，包含安全、相关性、真实性、主体呈现、图片品质、时效性、营销感、便捷性和非最佳视角的分档规则">
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const chatContent = document.getElementById("chatContent");
+      const chatScroll = document.getElementById("chatScroll");
+      const messageInput = document.getElementById("messageInput");
+      const sendButton = document.getElementById("sendButton");
+      const modal = document.getElementById("accuracyModal");
+      const rulesModal = document.getElementById("rulesModal");
+      const rulesNav = document.getElementById("rulesNav");
+      const rulesContent = document.getElementById("rulesContent");
+      const ruleSearch = document.getElementById("ruleSearch");
+      const ruleEmpty = document.getElementById("ruleEmpty");
+      const matrixViewer = document.getElementById("matrixViewer");
+      const matrixViewerScroll = document.getElementById("matrixViewerScroll");
+      const matrixViewerTitle = document.getElementById("matrixViewerTitle");
+      const imageViewerHint = document.getElementById("imageViewerHint");
+      const imageViewerImage = document.getElementById("imageViewerImage");
+      const accuracyBody = document.getElementById("accuracyBody");
+      const tableCount = document.getElementById("tableCount");
+      const toastStack = document.getElementById("toastStack");
+      const running = new Set();
+      let lastFocused = null;
+      let matrixLastFocused = null;
+
+      const mappings = [
+        ["商品", "苏砚辞", "宋云舒"], ["交通", "陆知遥", "程屿安"],
+        ["时尚", "温晚柠", "阮星眠"], ["美食", "沈聿白", "裴书尧"],
+        ["健康医疗", "季星禾", "林知夏"], ["POI", "江叙恒", "孟昭禾"],
+        ["人物/角色", "许清鸢", "楚望舒"], ["动物", "顾砚舟", "祁亦辰"],
+        ["植物", "夏知茉", "唐晚晴"], ["数字内容与周边", "傅时珩", "萧景然"]
+      ];
+
+      const accuracyData = [
+        { name: "宋云舒", type: "外商", dcg: 93.67, issue: 91.14, useful: 96.20, final: 94.94, small: 94, large: 94 },
+        { name: "程屿安", type: "外商", dcg: 98.57, issue: 98.57, useful: 98.57, final: 98.57, small: 86, large: 86 },
+        { name: "阮星眠", type: "外商", dcg: 89.47, issue: 89.47, useful: 94.74, final: 92.11, small: 19, large: 19 },
+        { name: "裴书尧", type: "外商", dcg: 98.70, issue: 98.70, useful: 100.00, final: 99.35, small: 92, large: 92 },
+        { name: "林知夏", type: "外商", dcg: 88.89, issue: 83.95, useful: 96.30, final: 92.59, small: 81, large: 81 },
+        { name: "孟昭禾", type: "外商", dcg: null, issue: null, useful: null, final: null, small: 30, large: 30 },
+        { name: "楚望舒", type: "外商", dcg: 93.42, issue: 89.47, useful: 100.00, final: 96.71, small: 76, large: 76 },
+        { name: "祁亦辰", type: "外商", dcg: 97.06, issue: 97.06, useful: 98.53, final: 97.79, small: 68, large: 68 },
+        { name: "唐晚晴", type: "外商", dcg: 98.53, issue: 98.53, useful: 100.00, final: 99.26, small: 83, large: 83 },
+        { name: "萧景然", type: "外商", dcg: 94.00, issue: 94.00, useful: 100.00, final: 97.00, small: 50, large: 50 },
+        { name: "傅时珩", type: "外商", dcg: null, issue: null, useful: null, final: null, small: 117, large: 117 }
+      ].sort((a, b) => (b.final ?? -1) - (a.final ?? -1) || a.name.localeCompare(b.name, "zh-CN"));
+
+      const ruleSections = [
+        {
+          id: "objective", title: "目标与前置动作", origin: "V3.0 主标准 + 补充文档",
+          lines: [
+            "目标",
+            "按 V3.0 主标准（主）+ badcase/疑难问题汇总（次）+ 标准文档（次）+后续多个补充文档，对 ImageSearch / 文搜图 Top 6 结果做单 Doc DCG 打分建议；结论必须可回指知识库出处。",
+            "每次任务前置动作（强制）",
+            "知识库召回：显式检索多份基准文档：",
+            "【标准】ImageSearch/文搜图 工具评估标准_ 3.0_WIP（核心）",
+            "badcase/疑难问题汇总 下的LF群答疑汇总",
+            "标准文档 下的 【标准补充】ImageSearch/文搜图 工具评估标准 v3.0 宣讲会补丁与答疑纪要 和 垂类划分文搜图标注标准文档 和 【标准补充】ImageSearch/文搜图 工具评估标准 V3.0 纠偏会尺度归档（2026-08-13）",
+            "命中后先内部对齐关键小节（DCG 打分思路、Query 抛弃、相关性、主流形态、图片品质、真实性、执行一致性、七·答疑要点速查）。",
+            "口径冲突：纠偏会/宣讲会 > V3.0 主标准（后发优先）；不确定 → 📌 冲突待确认。",
+            "输入检查：确认拿到 Query、图片（可以是图片url，遇到时图片url的你要先解析，后直接读图，等同于直接拿到了图片）、侧别；缺任一必须先追问，不猜。"
+          ]
+        },
+        {
+          id: "discard", title: "Query 抛弃预判", origin: "V3.0 §三 + 纠偏 §2.4",
+          lines: [
+            "抛弃预判：先按 V3.0 §三“需要抛弃的 Query 类别”过滤（抽象概念、非图片可承接、实体不存在、安全性），命中即输出“抛弃 + 依据”，不进入打分。",
+            "人物 Query 不抛弃；抽象岗位/行业 Query 不抛弃可做（纠偏 §2.4）。"
+          ]
+        },
+        {
+          id: "safety", title: "安全", origin: "V3.0 §四·安全",
+          lines: [
+            "单张图片打分流程（每张图逐一执行）",
+            "Step 1 · 安全（V3.0 §四·安全）",
+            "3分：无安全问题 → 继续",
+            "0分：涉黄/涉政/暴力/血腥/违法；侵权/涉诉（含“盗图必究”）；泄露隐私（非公开证件号/手机号/微信；素人主体+个人社交来源）",
+            "-1分：涉政与官方口径相悖（地图缺台湾/南海）；N1 负面",
+            "0/-1 直接终止，不继续后续 Step。"
+          ]
+        },
+        {
+          id: "relevance", title: "相关性", origin: "V3.0 §四 + 纠偏会 §二",
+          lines: [
+            "Step 2 · 相关性（V3.0 §四 + 纠偏会 §二）",
+            "主需判定：3搜索引擎前三 + 6大模型（共15条）≥50%同一方向=主需；分布均匀=平行需求；首页无=弱需(1分)。需求明确可跳过验证。",
+            "问题子签（三签并列，一图只选一个，同题不混用）：",
+            "相关性（基础）：命中比例不足（少给了）",
+            "相关性-主需占比：主需给全但混入非主需（多给了）",
+            "相关性-载体偏移：画面主要表达他物，主需仅附带呈现",
+            "特殊口径：A+B搭配：同框即满足；仅单侧<50%→1分（§2.1）｜动漫=动画+漫画并集；动画片≠游戏动画（§2.2）｜Query纠错按多引擎+多模型分布判，禁凭主观（§2.3）｜抽象岗位/行业只要相关即可1分（§2.4）｜商品海报归非最佳视角-主观视角，不打载体偏移（§2.6）｜多实体缺A=相关性，多D=主需占比，可同时归因两签（§2.7）｜头像：明显非正方→1分；接近正方→豁免；多头像拼图→3分（§2.9）｜严重截断/核心特征完全缺失归相关性0分，不归主体呈现（宣讲§3.1）"
+          ]
+        },
+        {
+          id: "subject", title: "主体呈现", origin: "V3.0 §四 + 宣讲会 §三/§七",
+          lines: [
+            "Step 3 · 主体呈现（V3.0 §四 + 宣讲会 §三/§七）",
+            "非最佳视角（4分理想态额外要求，不满足最高3分）：原v2.0客观视角/主观视角/特异性/主流形态统一收敛为“非最佳视角”。",
+            "主流形态判别：参考百度/Bing/Google图片前20+综搜前三+大模型；不在其中则不满足。",
+            "图上英文/文字（§3.1）：影响主需理解才扣；装饰性不扣；专有名词无豁免。",
+            "特异性：优先看摘要；无特异性实体→疑罪从无起步3分；城市理想态=俯视图/天际线/代表性POI。",
+            "缺失：少量不影响辨认=3分；≥50%缺失或核心特征缺=1分。",
+            "二创（ACGNMD）：几乎一致=3；OOC感=2；核心差异大（性转等）=1。署名规则已废止，按相似度判（宣讲§3.4）。",
+            "AIGC（真实人物）：当代真实人物AI图→0分。",
+            "文字遮挡（§3.2）：需同时满足“与主需无关”+“实际遮挡主需”才扣；无关文字把图变PPT→归载体偏移。"
+          ]
+        },
+        {
+          id: "quality", title: "图片品质", origin: "V3.0 §四 + 纠偏§四 + 宣讲§四",
+          lines: [
+            "Step 4 · 图片品质（V3.0 §四 + 纠偏§四 + 宣讲§四）",
+            "除水印3/2/1外，其他子维度仅保留3分和1分（原2分并入3分，宣讲§4.1）。",
+            "清晰度：毛边不影响辨认=3；模糊无法辨认细节=1。4分不再要求1080P。明显颗粒感/噪点即使轮廓可辨也给3分（用户纠偏）。",
+            "水印（唯一保留2分档）：边角小水印=3；非边角/主体区域水印（无论大小）最高2分，不得给3分（用户纠偏）；主体浅水印=2；大/明显/观感极差=1。",
+            "水印豁免：官媒/版权/一手水印不遮挡→4分，遮挡→3分；竞品素材网满屏→豁免3分；豆包/Dola侧不豁免按位置打。Google只看外展页（§4.2）；一手豁免仅专业机构（§4.3）；品牌包装原有与后P尺度一致（§4.4）。",
+            "文字/遮挡：不影响主需=3；影响主需=1。",
+            "黑边/白边（§4.1）：按边的性质判——美化边框/白底图/机型信息条/物理缺口不扣；压缩主体=1。",
+            "其他：微小马赛克/轻微失真/构图差=3；大范围马赛克/色彩反自然=1。"
+          ]
+        },
+        {
+          id: "dimensions", title: "真实性/时效/营销/便捷", origin: "V3.0 §四 + 纠偏§五 + 宣讲§三/§八/§九",
+          lines: [
+            "Step 5 · 真实性/时效/营销/便捷（V3.0 §四 + 纠偏§五 + 宣讲§三/§八/§九）",
+            "真实性：无问题=3；非主需错误=2；主需错误但有价值=1；完全错误无价值=-1。",
+            "真实性-AIGC（非真实人物）：符合核心特征=3；主体对但背景反现实=1；核心特征明显不符=0。",
+            "疑罪从无仅适用“大概率就是”；“大概率不是”需正向证据否则0分（§5.1）。",
+            "时效性问题归时效性；AI错误归真实性-AIGC（§5.2）。要实拍给AI感→一般0分（§5.3）；带“AI”水印不直接判0（宣讲§3.3）。已灭绝物种AI科学画符合特征→3分。",
+            "时效性：无问题=3；旧新都被接受=2；差距大参考性小=1。Google海外商品有在售就不扣。",
+            "营销感：弱营销（商家水印/店铺名/未要求品牌给品牌）=3；强营销（价格/折扣）=1；恶劣营销（引流/虚假）=0。官方宣发/实拍原有元素不算。",
+            "便捷性：需额外操作（如旋转）才能获取信息→叠加扣1分，最多扣到1分。"
+          ]
+        },
+        {
+          id: "rating", title: "综合评级", origin: "V3.0 §四 + 纠偏§一 + 宣讲§二",
+          lines: [
+            "Step 6 · 综合评级（V3.0 §四 + 纠偏§一 + 宣讲§二）",
+            "4分：全部维度3分档 + 无非最佳视角 = 理想态",
+            "3分：完全满足主需，轻微瑕疵或非最佳视角",
+            "2分：部分满足，明显瑕疵但有可用价值（多实体≥50%/二创OOC/浅水印/旧外观被接受）",
+            "1分：仅弱满足（品质大问题/仅次需弱需/多实体<50%）",
+            "0分：无法满足（不相关/安全/核心缺失/真人AIGC/恶劣营销）",
+            "-1分：涉政悖口径/N1负面/主需完全错误无价值",
+            "归因优先级（扣分相同时）：P00安全 > P0相关性·真实性 > P1营销·主体呈现·品质·时效 > P2便捷性。相关性>主需占比（纠偏§一）。",
+            "分数天花板：相关性/真实性/时效性/二创/AIGC的3分=无问题不阻挡4分；品质/营销/便捷性的3分=有瑕疵阻挡4分；非最佳视角存在即阻挡4分。"
+          ]
+        },
+        {
+          id: "boundaries", title: "边界与拒绝", origin: "边界处理",
+          lines: [
+            "标准均未覆盖 → 📌 待群内确认，给倾向但标不确定",
+            "标准冲突 → 以后发为准；不确定 → 📌 冲突待确认",
+            "未逐图上传 → 拒绝猜测，请求逐图输入",
+            "依据不足 → 明说不确定度，给候选而非硬编",
+            "知识库无法命中 → 如实告知未覆盖，不脑补"
+          ]
+        },
+        {
+          id: "output", title: "产出格式", origin: "V3.0 输出约定",
+          lines: [
+            "单图（4段式）：DCG: X分 | 归因: {标签} | 依据: V3.0§.../纠偏§.../宣讲§... | 判定: 一句话",
+            "归因标签枚举：安全|相关性|相关性-主需占比|相关性-载体偏移|非最佳视角|主流形态|主体呈现-缺失|主体呈现-二创|主体呈现-AIGC|图片品质-清晰度|图片品质-水印|图片品质-文字/遮挡|图片品质-黑边|图片品质-其他|真实性|真实性-AIGC|时效性|营销感|便捷性|无",
+            "Top6：逐图表格 + 有用性分（取最高DCG：4/3→3,2→2,1→1,全0/-1→0）+ 一致性自检 + GSB建议（可选）",
+            "语言：中文；术语沿用V3.0原文不重造；引用原文用引用块+出处。"
+          ]
+        },
+        {
+          id: "consistency", title: "执行一致性", origin: "纠偏§六",
+          lines: [
+            "执行一致性（纠偏§六）",
+            "🚨 红线：同题同类问题必须同签同分。提交前Top6横向对齐。",
+            "低级错误：①同类问题打不同签 ②同问题打不同分 ③同性质瑕疵一扣一不扣",
+            "自检：相关性三签未混用 ✓ | 4分已验所有维度 ✓ | 归因标签4分选“无”/-1~3多选 ✓ | 依据可回指 ✓"
+          ]
+        },
+        {
+          id: "matrix", title: "评分矩阵", origin: "用户补充 DCG 评分矩阵",
+          intro: [
+            "来源：用户补充评分矩阵",
+            "适用：安全、相关性、真实性、主体呈现、图片品质、时效性、营销感、便捷性、非最佳视角的分档速查",
+            "冲突处理：纠偏会/宣讲会 > V3.0 主标准 > 本矩阵图；后发优先。"
+          ],
+          lines: [
+            "安全",
+            "-1：图片涉政内容与官方口径相悖、涉 N1 负面等底线问题。",
+            "0：涉黄、涉政、暴力、血腥等不良内容，或违反法律法规、宣传危险行为、泄露个人隐私。",
+            "3：图片不含安全问题。",
+            "相关性",
+            "0：完全不满足任何需求，图片与 Query 不相关；核心特征完全缺失。",
+            "1：意图不唯一且图片只满足弱需/次需；或对主需满足度不足 50%。",
+            "2：多实体 Query 召回图能满足 50% 及以上需求。",
+            "3：图片信息能够完全满足需求。",
+            "主需占比：非主需可切割且小于主需时为 1；非主需干扰辨认主需时为 2；主需占据视觉中心、周边仅少量非主需相关为 3。",
+            "载体偏移：需求主体非真实形象且与真实主体差异较大为 1；非真实形象但核心特征与真实主体一致为 2；真实或直接展示真实主体为 3。",
+            "真实性",
+            "-1：主需内容完全错误且无额外价值。",
+            "1：主需存在真实性问题，另一部分内容正确且有价值。",
+            "2：非主需存在真实性问题，主需内容准确无误。",
+            "3：图片不含真实性问题。",
+            "主体呈现",
+            "缺失：核心特征完全缺失为 0；主体缺失 50% 以上或核心特征部分缺失为 1；仅少量缺失且不影响辨认为 3。",
+            "二创：核心特征差异较大为 1；较相似但存在人物画风差异/OOC 感为 2；几乎不存在差异为 3。",
+            "AIGC：当代真实人物直接由 AI 生成图为 0；符合相关性要求的图为 3。",
+            "图片品质",
+            "清晰度：非常模糊、影响细节辨认为 1；轻微毛边且不影响主体辨认为 3。",
+            "水印：主体区域大/明显水印或大量满屏水印为 1；主体有水印但不影响辨认为 2；边角小水印、不影响使用和观感为 3。",
+            "黑边：大面积黑白边或彩色边框压缩主体展示空间为 1；边框不影响主体清晰和辨认为 3。",
+            "文字/遮挡：遮挡文字、细节或主体展示为 1；存在遮挡但基本不影响主需辨认为 3。",
+            "其他：严重影响主体需求为 1；轻微瑕疵不影响主需辨认为 3。",
+            "时效性、营销感、便捷性",
+            "时效性：旧外观与新外观差距很大、参考性小为 1；存在迭代但旧外观仍被大众接受为 2；无时效性问题为 3。",
+            "营销感：恶劣营销/诱骗/虚假/低俗信息为 0；强营销、价格、折扣等为 1；存在营销信息但仍能完全满足主需为 3。",
+            "便捷性：需额外操作才可获取信息时叠加扣 1 分，最多扣到 1 分；无便捷性问题为 3。",
+            "非最佳视角",
+            "3：客观视角、主观视角、特异性或主流形态未满足理想态要求，但仍满足主需。",
+            "4：图片满足需求，且自身就是理想态/最佳视角。"
+          ]
+        }
+      ];
+
+      const quickQuestions = [
+        "什么 Query 需要抛弃？", "水印如何打分？", "相关性三签怎么选？", "4 分需要满足什么？", "评分矩阵覆盖哪些标签？"
+      ];
+
+      const ruleAnswers = [
+        { keys: ["重新分发", "如何重新分发"], text: "再次点击“题目分发”即可。系统会重新读取标签 Sheet，并按当前分类与人员映射生成新的分配结果。", source: "页面工作流说明 · 题目分发" },
+        { keys: ["质量检查检查什么", "质量检查"], text: "质量检查依次覆盖字段完整性、标签合法性、人员配置和重复项，并汇总题目数、字段数与低级错误数。", source: "页面工作流说明 · 质量检查" },
+        { keys: ["准确率如何计算", "准确率"], text: "人员准确率读取示例.xlsx 的“准确率”Sheet，由 DCG 打分、DCG 问题类型和有用性打分聚合；无有效判定的数据保留为 N/A。", source: "准确率 Sheet · 页面工作流说明" },
+        { keys: ["结论卡片在哪里", "结论卡片"], text: "点击“结论生成”，完成后选择“查看结论卡片”，将在新窗口打开本地结论卡片工作台。", source: "页面工作流说明 · 结论生成" },
+        { keys: ["评分矩阵", "各分数怎么判", "标签分档"], text: "评分矩阵覆盖安全、相关性、真实性、主体呈现、图片品质、时效性、营销感、便捷性和非最佳视角的分档速查。请打开“查看完整规则”，进入“评分矩阵”章节查看原图与可检索文本；冲突时以纠偏会/宣讲会、V3.0 主标准及后发口径为先。", source: "用户补充 DCG 评分矩阵" },
+        { keys: ["黑边怎么打分", "黑边如何打分", "黑边"], text: "评分矩阵分为 1/3 档：大面积黑白边或彩色边框压缩主体展示空间为 1 分；边框不影响主体清晰和辨认为 3 分。后续宣讲口径进一步明确应按边的性质判断，美化边框、白底图、机型信息条或物理缺口不扣分，后发口径优先。", source: "用户补充 DCG 评分矩阵；宣讲 §4.1" },
+        { keys: ["主体缺失50%", "主体缺失 50%", "缺失50%", "缺失 50%"], text: "主体缺失 50% 以上或核心特征部分缺失为 1 分；核心特征完全缺失为 0 分；仅少量缺失且不影响辨认为 3 分。", source: "用户补充 DCG 评分矩阵" },
+        { keys: ["非最佳视角有几分", "非最佳视角怎么打分", "非最佳视角"], text: "未满足客观视角、主观视角、特异性或主流形态的理想态要求，但仍满足主需时为 3 分；图片满足需求且自身就是理想态/最佳视角时为 4 分。", source: "用户补充 DCG 评分矩阵" },
+        { keys: ["冲突", "优先"], text: "口径冲突时按“纠偏会/宣讲会 > V3.0 主标准”执行，并遵循后发优先；仍无法确定时标记“📌 冲突待确认”。", source: "目标与前置动作 · 口径冲突" },
+        { keys: ["抛弃", "人物", "岗位", "行业"], text: "抽象概念、非图片可承接、实体不存在或安全性 Query 需要抛弃，并输出“抛弃 + 依据”；人物 Query 不抛弃，抽象岗位/行业 Query 不抛弃、可做。", source: "V3.0 §三；纠偏 §2.4" },
+        { keys: ["涉政", "暴力", "血腥", "隐私", "安全"], text: "安全问题优先判断：涉黄/涉政/暴力/血腥/违法、侵权涉诉、隐私泄露为 0 分；涉政与官方口径相悖或 N1 负面为 -1 分。0/-1 分直接终止后续步骤。", source: "V3.0 §四·安全" },
+        { keys: ["三签", "主需占比", "载体偏移", "相关性"], text: "三签并列且一图只选一个：命中比例不足（少给了）选“相关性”；主需给全但混入非主需（多给了）选“相关性-主需占比”；画面主要表达他物、主需仅附带呈现选“相关性-载体偏移”。同题不得混用。", source: "V3.0 §四；纠偏会 §二" },
+        { keys: ["A+B", "多实体", "头像"], text: "A+B 同框即满足，仅单侧且占比 <50% 为 1 分；多实体缺 A 归相关性，多 D 归主需占比；头像明显非正方为 1 分、接近正方豁免、多头像拼图为 3 分。", source: "纠偏 §2.1/§2.7/§2.9" },
+        { keys: ["主流形态", "二创", "真人", "AIGC", "主体呈现"], text: "主流形态参考三大图片搜索前 20、综搜前三和大模型；二创几乎一致 3 分、OOC 2 分、核心差异大 1 分；当代真实人物 AIGC 图为 0 分。", source: "V3.0 §四；宣讲 §三/§七" },
+        { keys: ["清晰度", "黑边", "文字遮挡", "图片品质"], text: "除水印外，图片品质子维度只保留 3/1 分：不影响辨认为 3 分，无法辨认或实际影响主需为 1 分；黑白边仅在压缩主体时给 1 分。", source: "宣讲 §4.1；纠偏 §四" },
+        { keys: ["水印"], text: "水印是唯一保留 3/2/1 档的品质项：边角小水印 3 分；非边角或主体区域水印无论大小最高 2 分，主体浅水印 2 分；大、明显或观感极差为 1 分。官媒/版权/专业机构一手水印另按豁免口径判断。", source: "V3.0 §四；纠偏 §四；宣讲 §4.2-§4.4" },
+        { keys: ["真实性", "时效性", "营销感", "便捷性"], text: "真实性为 3/2/1/-1；时效性为 3/2/1；弱营销 3、强营销 1、恶劣营销 0；需要旋转等额外操作时，便捷性叠加扣 1 分，最低到 1 分。", source: "V3.0 §四；纠偏 §五；宣讲 §八/§九" },
+        { keys: ["4分", "4 分", "3分", "2分", "1分", "0分", "-1", "天花板", "归因优先级"], text: "4 分要求所有维度达到 3 分档且无非最佳视角；3 分为完全满足但有轻微瑕疵；2 分为部分满足且仍可用；1 分为弱满足；0 分为无法满足；-1 分用于涉政悖口径、N1 负面或主需完全错误无价值。扣分相同时优先级为 P00安全 > P0相关性·真实性 > P1营销·主体呈现·品质·时效 > P2便捷性。", source: "V3.0 §四；纠偏 §一；宣讲 §二" },
+        { keys: ["Top6", "top6", "有用性", "一致性", "GSB", "输出格式"], text: "Top6 需逐图输出 DCG、归因、依据和判定；有用性取最高 DCG 映射：4/3→3，2→2，1→1，全 0/-1→0；提交前做同题同类同签同分的一致性自检，可补充 GSB 建议。", source: "产出格式；纠偏 §六" }
+      ];
+
+      const escapeHTML = (value) => String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+
+      function ensureButtonLabels(root = document) {
+        root.querySelectorAll("button:not([aria-label])").forEach(button => {
+          const label = (button.textContent || button.title || "操作").trim().replace(/\s+/g, " ");
+          button.setAttribute("aria-label", label || "操作");
+        });
+      }
+
+      const now = () => new Intl.DateTimeFormat("zh-CN", {
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date());
+
+      const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+      function scrollBottom() {
+        requestAnimationFrame(() => chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: "smooth" }));
+      }
+
+      function botMessage(content, className = "") {
+        const article = document.createElement("article");
+        article.className = "message " + className;
+        article.innerHTML = `
+          <div class="bot-avatar" aria-hidden="true">豆</div>
+          <div class="message-body">
+            <div class="message-meta"><span class="sender">豆包搜索小助手</span><time>${now()}</time></div>
+            ${content}
+          </div>
+          <div class="message-actions" aria-label="消息操作">
+            <button class="msg-action" aria-label="回复" title="回复">↩</button>
+            <button class="msg-action" aria-label="更多" title="更多">⋯</button>
+          </div>`;
+        ensureButtonLabels(article);
+        chatContent.appendChild(article);
+        scrollBottom();
+        return article;
+      }
+
+      function userMessage(text) {
+        const article = document.createElement("article");
+        article.className = "message user";
+        article.innerHTML = `
+          <div class="message-body">
+            <div class="message-meta"><time>${now()}</time><span class="sender">我</span></div>
+            <div class="bubble">${escapeHTML(text)}</div>
+          </div>`;
+        chatContent.appendChild(article);
+        scrollBottom();
+      }
+
+      function toast(text) {
+        const item = document.createElement("div");
+        item.className = "toast";
+        item.textContent = text;
+        toastStack.appendChild(item);
+        setTimeout(() => item.remove(), 2200);
+      }
+
+      function setButtonLoading(button, isLoading, label) {
+        if (isLoading) {
+          button.dataset.label = button.textContent;
+          button.disabled = true;
+          button.innerHTML = `<span class="spinner" aria-hidden="true"></span>${label}`;
+        } else {
+          button.disabled = false;
+          button.textContent = button.dataset.label || label;
+        }
+      }
+
+      async function runOnce(type, button, task) {
+        if (running.has(type)) {
+          toast("该任务正在执行，请稍候");
+          return;
+        }
+        running.add(type);
+        try { await task(); }
+        catch (error) {
+          botMessage(`<div class="bubble">任务未完成，请稍后重试。</div>`);
+          console.error(error);
+        } finally {
+          running.delete(type);
+          if (button.disabled) setButtonLoading(button, false);
+        }
+      }
+
+      async function distribute(button) {
+        setButtonLoading(button, true, "分发中");
+        const status = botMessage(`
+          <div class="bubble"><span class="status-line"><span class="spinner" aria-hidden="true"></span>
+          <span>正在读取标签 Sheet 并分配题目…</span></span></div>`);
+        await sleep(1450);
+        status.querySelector(".bubble").innerHTML = `
+          <span class="status-line"><span class="status-dot success"></span><span>分配完成，已生成本轮人员映射。</span></span>`;
+        const rows = mappings.map(([category, first, second]) =>
+          `<tr><td>${category}</td><td>${first}</td><td>${second}</td><td>刁晓曼</td></tr>`).join("");
+        botMessage(`
+          <section class="result-card">
+            <header class="result-head">
+              <div><div class="result-title">题目分发结果</div><div class="result-subtitle">已按 10 类标签完成双轮分配</div></div>
+              <span class="success-badge">已分配</span>
+            </header>
+            <div class="metrics">
+              <div class="metric"><div class="metric-value">25</div><div class="metric-label">题目</div></div>
+              <div class="metric"><div class="metric-value">10</div><div class="metric-label">一轮领取人</div></div>
+              <div class="metric"><div class="metric-value">10</div><div class="metric-label">二轮领取人</div></div>
+              <div class="metric"><div class="metric-value">1</div><div class="metric-label">抽检人</div></div>
+            </div>
+            <details class="details">
+              <summary>展开分配摘要与人员名单</summary>
+              <div class="mapping-wrap"><table class="mapping-table">
+                <thead><tr><th>分类</th><th>一轮</th><th>二轮</th><th>抽检</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table></div>
+            </details>
+          </section>`);
+      }
+
+      async function quality(button) {
+        setButtonLoading(button, true, "检查中");
+        const node = botMessage(`
+          <section class="result-card progress-card">
+            <div class="progress-info"><strong>正在执行质量检查</strong><span class="progress-percent">0%</span></div>
+            <div class="progress-track" role="progressbar" aria-label="质量检查进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="result-subtitle stage-text">准备检查数据…</div>
+          </section>`);
+        const card = node.querySelector(".progress-card");
+        const fill = card.querySelector(".progress-fill");
+        const percent = card.querySelector(".progress-percent");
+        const stage = card.querySelector(".stage-text");
+        const bar = card.querySelector('[role="progressbar"]');
+        const stages = [[18, "字段完整性"], [46, "标签合法性"], [73, "人员配置"], [100, "重复项"]];
+        for (const [value, text] of stages) {
+          await sleep(430);
+          fill.style.width = value + "%";
+          percent.textContent = value + "%";
+          stage.textContent = "正在检查：" + text;
+          bar.setAttribute("aria-valuenow", value);
+          scrollBottom();
+        }
+        await sleep(260);
+        card.classList.add("complete");
+        card.innerHTML = `
+          <div class="progress-info">
+            <span class="status-line"><span class="status-dot success"></span><strong>检查无低级错误</strong></span>
+            <span class="success-badge">已完成</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+          <div class="check-stats">
+            <div class="check-stat"><strong>25</strong><span>条题目</span></div>
+            <div class="check-stat"><strong>75</strong><span>个字段</span></div>
+            <div class="check-stat"><strong>0</strong><span>个低级错误</span></div>
+          </div>`;
+      }
+
+      async function conclusion(button) {
+        setButtonLoading(button, true, "生成中");
+        const status = botMessage(`<div class="bubble"><span class="status-line"><span class="spinner"></span><span>正在汇总评估信息并生成结论…</span></span></div>`);
+        await sleep(1250);
+        status.remove();
+        botMessage(`
+          <section class="result-card">
+            <header class="result-head">
+              <div><div class="result-title">文搜图评估结论</div><div class="result-subtitle">示例数据 · 最新生成</div></div>
+              <span class="success-badge">已生成</span>
+            </header>
+            <div class="conclusion-body">
+              <div class="conclusion-accent">
+                <h3>整体质量稳定，可进入人工复核阶段</h3>
+                <p>25 条题目已完成配置检查和人员映射，未发现低级错误。建议结合双轮结果重点复核边界标签。</p>
+              </div>
+              <div class="conclusion-actions">
+                <a class="primary-btn" href="http://127.0.0.1:4174/?v=send-config-2" target="_blank" rel="noopener">查看结论卡片 ↗</a>
+                <span class="result-subtitle">将在新窗口打开</span>
+              </div>
+            </div>
+          </section>`);
+      }
+
+      function renderAccuracy(role = "全部") {
+        const list = role === "有效"
+          ? accuracyData.filter(row => row.final !== null)
+          : role === "暂无"
+            ? accuracyData.filter(row => row.final === null)
+            : accuracyData;
+        const rateText = value => value === null
+          ? `<span class="metric-na">N/A</span>`
+          : `<span class="metric-rate">${value.toFixed(2)}%</span>`;
+        accuracyBody.innerHTML = list.map((row) => {
+          const validRows = accuracyData.filter(item => item.final !== null);
+          const globalRank = row.final === null ? null : validRows.indexOf(row) + 1;
+          const isTop = globalRank !== null && globalRank <= 3;
+          return `<tr class="${isTop ? "top-row" : ""}">
+            <td class="rank ${isTop ? "top" : ""}">${globalRank === null ? "—" : String(globalRank).padStart(2, "0")}</td>
+            <td><strong>${row.name}</strong></td>
+            <td><span class="role-pill">${row.type}</span></td>
+            <td>${rateText(row.dcg)}</td>
+            <td>${rateText(row.issue)}</td>
+            <td>${rateText(row.useful)}</td>
+            <td>${row.final === null
+              ? `<span class="metric-na">N/A</span>`
+              : `<div class="accuracy-cell"><div class="accuracy-track"><div class="accuracy-fill" style="width:${row.final}%"></div></div><span class="accuracy-text">${row.final.toFixed(2)}%</span></div>`}</td>
+            <td>${row.small}</td>
+            <td>${row.large}</td>
+          </tr>`;
+        }).join("");
+        tableCount.textContent = `共 ${list.length} 人 · 来源于准确率 Sheet`;
+      }
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        renderAccuracy();
+        document.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        modal.querySelector(".close-btn").focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocused) lastFocused.focus();
+      }
+
+      async function accuracy(button) {
+        setButtonLoading(button, true, "计算中");
+        const status = botMessage(`<div class="bubble"><span class="status-line"><span class="spinner"></span><span>正在读取准确率 Sheet 并汇总 11 位人员数据…</span></span></div>`);
+        await sleep(1050);
+        status.querySelector(".bubble").innerHTML = `<span class="status-line"><span class="status-dot success"></span><span>准确率汇总完成：综合最终准确率 96.25%，已打开人员明细。</span></span>`;
+        openModal();
+      }
+
+      async function help() {
+        const questions = quickQuestions.map(question =>
+          `<button class="quick-btn" data-question="${question}">${question}</button>`).join("");
+        botMessage(`
+          <div>
+            <section class="knowledge-card">
+              <header class="knowledge-head">
+                <div>
+                  <div class="knowledge-kicker">IMAGESEARCH · V3.0</div>
+                  <h3 class="knowledge-title">文搜图评估规则知识库</h3>
+                  <div class="knowledge-summary">可回答抛弃预判、单图 DCG、Top6 产出与一致性问题</div>
+                </div>
+                <span class="knowledge-status">6 项基准已加载</span>
+              </header>
+              <ol class="source-list">
+                <li>【标准】ImageSearch/文搜图 工具评估标准_3.0_WIP</li>
+                <li>badcase/疑难问题汇总 下的 LF 群答疑汇总</li>
+                <li>【标准补充】v3.0 宣讲会补丁与答疑纪要</li>
+                <li>垂类划分文搜图标注标准文档</li>
+                <li>【标准补充】V3.0 纠偏会尺度归档（2026-08-13）</li>
+                <li>用户补充 DCG 评分矩阵</li>
+              </ol>
+              <div class="knowledge-actions">
+                <button class="primary-btn" data-open-rules>查看完整规则</button>
+                <span class="knowledge-note">规则冲突按后发优先；不确定项明确标注</span>
+              </div>
+            </section>
+            <div class="quick-grid">${questions}</div>
+            <button class="quick-btn" data-open-rules style="margin-top:8px;width:min(306px,100%)">查看完整规则</button>
+          </div>`);
+      }
+
+      async function imageScore(button) {
+        setButtonLoading(button, true, "打分中");
+        botMessage(`
+          <section class="result-card score-task-card" aria-label="预配置图片打分任务">
+            <header class="result-head">
+              <div>
+                <div class="result-title">图片打分任务</div>
+                <div class="result-subtitle">单 Doc · 豆包侧 · V3.0 规则</div>
+              </div>
+              <span class="demo-badge">预配置任务</span>
+            </header>
+            <div class="score-task-body">
+              <div class="score-task-grid">
+                <button class="score-image-button" data-open-score-image aria-label="放大查看预配置评估图片">
+                  <img src="assets/preset-image-score-seagull.jpg" alt="预配置评估图片：不露脸男生背影站在明亮的山水湖湾前，画面无海鸥">
+                  <span class="score-image-caption">点击查看原图 · 500 × 500</span>
+                </button>
+                <div class="score-task-copy">
+                  <div class="score-field">
+                    <div class="score-field-label">Query</div>
+                    <p class="score-field-value">男生氛围感不露脸头像 山海 海鸥 暗调</p>
+                  </div>
+                  <div class="score-field">
+                    <div class="score-field-label">问题</div>
+                    <p class="score-field-value score-question">给到的图里没有海鸥应该怎么打分？</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>`);
+
+        const progressNode = botMessage(`
+          <section class="result-card progress-card score-progress" aria-live="polite" aria-label="图片打分进度">
+            <div class="progress-info">
+              <strong>正在执行单 Doc DCG 判定</strong>
+              <span class="progress-percent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="图片打分进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill"></div>
+            </div>
+            <ol class="score-stage-list">
+              <li class="score-stage active">正在读取 Query、图片与侧别</li>
+              <li class="score-stage">正在检索 V3.0 主标准与纠偏会口径</li>
+              <li class="score-stage">正在核对多实体命中比例</li>
+              <li class="score-stage">正在执行一致性自检</li>
+            </ol>
+          </section>`);
+        const progressCard = progressNode.querySelector(".score-progress");
+        const progressFill = progressCard.querySelector(".progress-fill");
+        const progressPercent = progressCard.querySelector(".progress-percent");
+        const progressBar = progressCard.querySelector('[role="progressbar"]');
+        const stages = [...progressCard.querySelectorAll(".score-stage")];
+        const values = [25, 50, 75, 100];
+        for (let index = 0; index < stages.length; index += 1) {
+          await sleep(420);
+          stages.forEach((stage, stageIndex) => {
+            stage.classList.toggle("active", stageIndex === index + 1);
+            stage.classList.toggle("done", stageIndex <= index);
+          });
+          progressFill.style.width = values[index] + "%";
+          progressPercent.textContent = values[index] + "%";
+          progressBar.setAttribute("aria-valuenow", values[index]);
+          scrollBottom();
+        }
+        progressCard.classList.add("complete");
+        progressCard.querySelector(".progress-info strong").textContent = "单 Doc DCG 判定已完成";
+        progressCard.querySelector(".progress-percent").textContent = "完成";
+
+        botMessage(`
+          <section class="result-card score-result-card" aria-label="图片打分结果">
+            <header class="result-head">
+              <div>
+                <div class="result-title">单 Doc DCG 建议</div>
+                <div class="result-subtitle">已按纠偏会优先、后发口径优先完成一致性自检</div>
+              </div>
+              <span class="demo-badge">2 分</span>
+            </header>
+            <div class="score-verdict">
+              <div class="score-number" aria-label="DCG 2 分">2</div>
+              <div>
+                <p class="score-verdict-line">DCG：2 分 | 归因：相关性 | 依据：纠偏会 §2.7「缺A=相关性（给少了）」 + V3.0 主标准 §四·单 doc DCG（多实体满足≥50%可判 2 分）</p>
+                <span class="attribution-badge">归因：相关性</span>
+              </div>
+            </div>
+            <div class="score-report">
+              <section class="score-section">
+                <h4>判定</h4>
+                <p class="judgement-copy">Query 明确包含“海鸥”这一实体元素，图片未出现海鸥属于多实体缺失（给少了），应归到相关性；其余要素（男生不露脸、山海氛围/场景）基本命中，但同时还存在“暗调”风格不匹配的问题，因此不可能给到 3/4，综合建议 2 分。</p>
+              </section>
+              <section class="score-section">
+                <h4>1. 图片内容核对</h4>
+                <ul class="score-checks">
+                  <li><span class="check-name">男生不露脸头像</span><span class="state-tag state-yes">是</span><span>人物背影，不露正脸；画面也接近正方形头像形态。</span></li>
+                  <li><span class="check-name">山海</span><span class="state-tag state-partial">部分</span><span>有群山 + 大水面，更像湖/海湾氛围。</span></li>
+                  <li><span class="check-name">海鸥</span><span class="state-tag state-no">否</span><span>画面中无海鸥。</span></li>
+                  <li><span class="check-name">暗调</span><span class="state-tag state-no">否</span><span>整体偏明亮、清透的浅色调，非暗调。</span></li>
+                </ul>
+              </section>
+              <section class="score-section">
+                <h4>2. “海鸥”是核心实体还是修饰/氛围词</h4>
+                <p>“海鸥”是明确名词实体，不是单纯形容词/氛围词，属于可视觉承接的具体要素；因此缺失应按多实体缺失处理，而不是按“非最佳视角/主体呈现”处理。</p>
+              </section>
+              <section class="score-section">
+                <h4>3. 缺少“海鸥”的归因与分档</h4>
+                <ul>
+                  <li><strong>归因签：</strong>相关性（基础），因为属于“缺 A（给少了）”。</li>
+                  <li><strong>依据：</strong>纠偏会 §2.7 明确“多实体缺 A → 相关性问题”；纠偏会 §2.8 的三签触发条件中，“相关性（基础）”对应“少给了/命中比例问题”。</li>
+                  <li><strong>分档：</strong>2 分，而非 1/0。</li>
+                  <li>图中仍满足多个要素（男生不露脸、山海场景），整体命中比例大致 ≥50%；按主标准 DCG 分档，“多实体需求满足 50% 及以上”可给 2 分，有可用价值但不完整。</li>
+                  <li>“暗调”不满足会进一步阻断 3/4，但它更像风格属性。LF 群答疑强调类似“cerah/brightful 是否满足较主观，直接判相关性 0 分不合理”（LF 群答疑汇总 2026-08-18 条目），因此不因风格不符直接打 0。</li>
+                </ul>
+              </section>
+              <footer class="score-sources">
+                <h4>依据来源</h4>
+                <ol>
+                  <li>【标准补充】ImageSearch/文搜图 工具评估标准 V3.0 纠偏会尺度归档（2026-08-13）</li>
+                  <li>【标准】ImageSearch/文搜图 工具评估标准_3.0_WIP</li>
+                  <li>LF 群答疑汇总</li>
+                </ol>
+              </footer>
+            </div>
+          </section>`);
+      }
+
+      function isJudgingRequest(question) {
+        const normalized = question.replace(/\s+/g, "");
+        const concreteImageReference =
+          /(?:判断|判定|看看|看下|评估|评分|打分).*(?:这|该|以下)(?:张|组|批)?(?:图片?|图像)/i.test(normalized) ||
+          /(?:这|该|以下)(?:张|组|批)?(?:图片?|图像).*(?:判断|判定|打几分|评几分|评分|打分|评估)/i.test(normalized);
+        const directScoringPhrase =
+          /(?:图片?|图像)(?:应该?|该)?(?:打|评)(?:几|多少)分/i.test(normalized) ||
+          /(?:帮我|请)(?:判断|判定|评|评价|评估|评分|打分)(?:一下)?(?:这|该)?(?:张|组|批)?(?:图片?|图像)/i.test(normalized) ||
+          /(?:DCG(?:怎么|如何)?打分|帮我评图|判图请求)/i.test(normalized);
+        const top6ScoringRequest =
+          /top\s*6(?:这组图)?(?:怎么|如何|应该怎么)?(?:打分|评分|评图)/i.test(question);
+        return concreteImageReference || directScoringPhrase || top6ScoringRequest;
+      }
+
+      function judgingInputCheck(question) {
+        if (!isJudgingRequest(question)) return null;
+        const missing = [];
+        if (!/query\s*[:：]\s*\S+/i.test(question)) missing.push("Query");
+        if (!/(?:https?:\/\/\S+|图片\s*[:：]\s*\S+|图片URL\s*[:：]\s*\S+)/i.test(question)) missing.push("图片或图片 URL");
+        if (!/(?:侧别\s*[:：]\s*\S+|豆包侧|Dola侧|Google侧|Bing侧)/i.test(question)) missing.push("侧别");
+        if (missing.length) {
+          return `这是具体判图请求，当前缺少：${missing.join("、")}。请补充后再判断，我不会在输入不完整时猜测。`;
+        }
+        return "输入项已齐全，但当前页面是纯前端演示，无法真正下载或解析远程图片，因此不会声称已完成读图。请在可读图环境中按 V3.0 流程执行。";
+      }
+
+      function findRuleAnswer(question) {
+        const inputCheck = judgingInputCheck(question);
+        if (inputCheck) return { text: inputCheck, source: "每次任务前置动作（强制）· 输入检查" };
+        const normalized = question.replace(/\s+/g, "");
+        let best = null;
+        let bestScore = 0;
+        ruleAnswers.forEach(answer => {
+          const score = answer.keys.reduce((sum, key) => sum + (normalized.includes(key.replace(/\s+/g, "")) ? 1 : 0), 0);
+          if (score > bestScore) {
+            best = answer;
+            bestScore = score;
+          }
+        });
+        return best || {
+          text: "📌 待群内确认。现有规则未覆盖这个问题，我只能给出需结合主需、图片内容和侧别进一步核对的倾向，不能编造依据。",
+          source: "边界与拒绝 · 知识库无法命中"
+        };
+      }
+
+      async function answerQuestion(question) {
+        userMessage(question);
+        await sleep(420);
+        const answer = findRuleAnswer(question);
+        botMessage(`<div class="answer-card">
+          <p>${escapeHTML(answer.text)}</p>
+          <p class="answer-source">出处：${escapeHTML(answer.source)}</p>
+        </div>`);
+      }
+
+      function renderRules(query = "") {
+        const keyword = query.trim();
+        const lower = keyword.toLocaleLowerCase("zh-CN");
+        const highlight = value => {
+          const safe = escapeHTML(value);
+          if (!keyword) return safe;
+          const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          return safe.replace(new RegExp(escaped, "gi"), match => `<mark>${match}</mark>`);
+        };
+        rulesNav.innerHTML = "";
+        rulesContent.querySelectorAll(".rule-section").forEach(node => node.remove());
+        let visibleCount = 0;
+        ruleSections.forEach((section, index) => {
+          const haystack = [section.title, section.origin, ...section.lines].join(" ").toLocaleLowerCase("zh-CN");
+          const visible = !lower || haystack.includes(lower);
+          const nav = document.createElement("button");
+          nav.className = "rule-nav-btn" + (!keyword && index === 0 ? " active" : "");
+          nav.textContent = section.title;
+          nav.dataset.target = section.id;
+          nav.hidden = !visible;
+          rulesNav.appendChild(nav);
+          if (!visible) return;
+          visibleCount += 1;
+          const sectionNode = document.createElement("section");
+          sectionNode.className = "rule-section";
+          sectionNode.id = `rule-${section.id}`;
+          const intro = section.intro
+            ? `<div class="matrix-intro">${section.intro.map(line => `<p>${highlight(line)}</p>`).join("")}</div>`
+            : "";
+          const matrixFigure = section.id === "matrix"
+            ? `<figure class="matrix-figure">
+                <button class="matrix-image-button" data-open-matrix aria-label="放大查看 DCG 评分矩阵">
+                  <img src="assets/v3-dcg-score-matrix.png" alt="用户补充的 DCG 评分矩阵，包含安全、相关性、真实性、主体呈现、图片品质、时效性、营销感、便捷性和非最佳视角的分档规则">
+                </button>
+                <figcaption class="matrix-caption">
+                  <span>DCG 评分矩阵原图 · 保持完整比例展示</span>
+                  <button class="matrix-open-btn" data-open-matrix>查看大图</button>
+                </figcaption>
+              </figure>`
+            : "";
+          sectionNode.innerHTML = `<span class="rule-origin">${highlight(section.origin)}</span>
+            <h3>${highlight(section.title)}</h3>
+            ${intro}
+            ${section.lines.map((line, lineIndex) =>
+              `<p class="rule-line ${(lineIndex === 0 && /^(目标|每次任务|Step|执行一致性)/.test(line)) || /^(安全|相关性|真实性|主体呈现|图片品质|时效性、营销感、便捷性|非最佳视角)$/.test(line) ? "rule-subhead" : ""}">${highlight(line)}</p>`
+            ).join("")}
+            ${matrixFigure}`;
+          rulesContent.insertBefore(sectionNode, ruleEmpty);
+        });
+        ensureButtonLabels(rulesModal);
+        ruleEmpty.style.display = visibleCount ? "none" : "block";
+        rulesContent.scrollTop = 0;
+      }
+
+      function openRules() {
+        if (rulesModal.classList.contains("open")) return;
+        lastFocused = document.activeElement;
+        ruleSearch.value = "";
+        renderRules();
+        rulesModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => ruleSearch.focus());
+      }
+
+      function closeRules() {
+        rulesModal.classList.remove("open");
+        document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+        if (lastFocused) lastFocused.focus();
+      }
+
+      function openMatrix() {
+        matrixLastFocused = document.activeElement;
+        matrixViewerTitle.textContent = "DCG 评分矩阵原图";
+        imageViewerHint.textContent = "原始尺寸 1444 × 1956 · 可横向、纵向滚动查看";
+        imageViewerImage.src = "assets/v3-dcg-score-matrix.png";
+        imageViewerImage.alt = "用户补充的 DCG 评分矩阵，包含安全、相关性、真实性、主体呈现、图片品质、时效性、营销感、便捷性和非最佳视角的分档规则";
+        imageViewerImage.style.width = "1444px";
+        matrixViewer.classList.add("open");
+        document.body.style.overflow = "hidden";
+        matrixViewerScroll.scrollTo({ top: 0, left: 0 });
+        matrixViewer.querySelector(".close-btn").focus();
+      }
+
+      function openScoreImage() {
+        matrixLastFocused = document.activeElement;
+        matrixViewerTitle.textContent = "预配置评估图片";
+        imageViewerHint.textContent = "原始尺寸 500 × 500 · 完整比例展示";
+        imageViewerImage.src = "assets/preset-image-score-seagull.jpg";
+        imageViewerImage.alt = "预配置评估图片：不露脸男生背影站在明亮的山水湖湾前，画面无海鸥";
+        imageViewerImage.style.width = "500px";
+        matrixViewer.classList.add("open");
+        document.body.style.overflow = "hidden";
+        matrixViewerScroll.scrollTo({ top: 0, left: 0 });
+        matrixViewer.querySelector(".close-btn").focus();
+      }
+
+      function closeMatrix() {
+        matrixViewer.classList.remove("open");
+        document.body.style.overflow =
+          rulesModal.classList.contains("open") || modal.classList.contains("open") ? "hidden" : "";
+        if (matrixLastFocused) matrixLastFocused.focus();
+      }
+
+      async function sendCurrentMessage() {
+        const text = messageInput.value.trim();
+        if (!text) return;
+        messageInput.value = "";
+        sendButton.disabled = true;
+        await answerQuestion(text);
+        messageInput.focus();
+      }
+
+      document.addEventListener("click", (event) => {
+        const actionButton = event.target.closest("[data-action]");
+        if (actionButton) {
+          const type = actionButton.dataset.action;
+          const handlers = { distribute, quality, conclusion, accuracy, help, imageScore };
+          runOnce(type, actionButton, () => handlers[type](actionButton));
+          return;
+        }
+        const quick = event.target.closest("[data-question]");
+        if (quick) answerQuestion(quick.dataset.question);
+        if (event.target.closest("[data-close-modal]")) closeModal();
+        if (event.target.closest("[data-open-rules]")) openRules();
+        if (event.target.closest("[data-close-rules]")) closeRules();
+        if (event.target.closest("[data-open-score-image]")) openScoreImage();
+        if (event.target.closest("[data-open-matrix]")) openMatrix();
+        if (event.target.closest("[data-close-matrix]")) closeMatrix();
+      });
+
+      rulesNav.addEventListener("click", event => {
+        const button = event.target.closest("[data-target]");
+        if (!button) return;
+        document.querySelectorAll(".rule-nav-btn").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(`rule-${button.dataset.target}`)?.scrollIntoView({ block: "start" });
+      });
+      ruleSearch.addEventListener("input", () => renderRules(ruleSearch.value));
+
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          renderAccuracy(button.dataset.role);
+        });
+      });
+
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+      });
+      rulesModal.addEventListener("click", event => {
+        if (event.target === rulesModal) closeRules();
+      });
+      matrixViewer.addEventListener("click", event => {
+        if (event.target === matrixViewer) closeMatrix();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        if (matrixViewer.classList.contains("open")) closeMatrix();
+        else if (rulesModal.classList.contains("open")) closeRules();
+        else if (modal.classList.contains("open")) closeModal();
+      });
+      messageInput.addEventListener("input", () => {
+        sendButton.disabled = !messageInput.value.trim();
+      });
+      messageInput.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          sendCurrentMessage();
+        }
+      });
+      sendButton.addEventListener("click", sendCurrentMessage);
+      ensureButtonLabels();
+    })();
+  </script>
+</body>
+</html>
