@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="刁晓曼的大模型评测专家与 AI 产品经理网页简历">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>刁晓曼｜大模型评测专家 / AI 产品经理</title>
+  <style>
+    :root {
+      --paper: #f7f5ef;
+      --paper-deep: #efede5;
+      --ink: #202624;
+      --ink-soft: #525b57;
+      --muted: #727b76;
+      --line: #d7dad4;
+      --teal: #2d6f66;
+      --teal-dark: #20574f;
+      --teal-pale: #dce9e4;
+      --coral: #c65f4a;
+      --white: #fffefa;
+      --shadow: 0 18px 50px rgba(30, 43, 39, .08);
+      --content: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      letter-spacing: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(45, 111, 102, .035) 1px, transparent 1px),
+        var(--paper-deep);
+      background-size: 100% 32px;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+        "Noto Sans CJK SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 8px 12px;
+      color: var(--white);
+      background: var(--teal-dark);
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(32, 38, 36, .12);
+      background: rgba(247, 245, 239, .96);
+    }
+
+    .topbar__inner {
+      width: min(calc(100% - 40px), var(--content));
+      min-height: 62px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      font-size: 16px;
+      color: var(--teal-dark);
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav-actions,
+    .nav-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-actions {
+      gap: 6px;
+    }
+
+    .nav-links {
+      gap: 2px;
+      margin-right: 8px;
+    }
+
+    .nav-link,
+    .action {
+      min-height: 38px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: color .18s ease, background-color .18s ease, border-color .18s ease,
+        transform .18s ease;
+    }
+
+    .nav-link {
+      padding: 6px 10px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="true"] {
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+    }
+
+    .action {
+      padding: 7px 11px;
+      color: var(--teal-dark);
+      border-color: #a9c5bc;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .action:hover {
+      color: var(--white);
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .action:active {
+      transform: translateY(1px);
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(198, 95, 74, .36);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .resume {
+      width: min(calc(100% - 40px), var(--content));
+      margin: 30px auto 64px;
+      border: 1px solid rgba(32, 38, 36, .12);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      animation: sheet-in .55s ease-out both;
+    }
+
+    .hero {
+      position: relative;
+      padding: 62px 68px 48px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 32%;
+      height: 8px;
+      background: var(--teal);
+    }
+
+    .hero::after {
+      content: "AI / SEARCH / EVALUATION";
+      position: absolute;
+      right: 68px;
+      bottom: 43px;
+      color: rgba(45, 111, 102, .12);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      writing-mode: vertical-rl;
+    }
+
+    .eyebrow,
+    .section-label,
+    .job-date,
+    .project-kicker,
+    .meta-label {
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 12px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      font-family: "STSong", "SimSun", serif;
+      font-size: 64px;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    .role {
+      margin-bottom: 8px;
+      color: var(--teal-dark);
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .current-company {
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero__lead {
+      width: min(780px, calc(100% - 40px));
+      margin-bottom: 25px;
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero__lead strong {
+      color: var(--coral);
+    }
+
+    .quick-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .quick-facts li {
+      display: flex;
+      align-items: center;
+    }
+
+    .quick-facts li:not(:last-child)::after {
+      content: "";
+      width: 3px;
+      height: 3px;
+      margin: 0 12px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 31% 69%;
+      align-items: start;
+    }
+
+    .sidebar {
+      padding: 46px 38px 60px 52px;
+      border-right: 1px solid var(--line);
+      background: #faf9f5;
+    }
+
+    .sidebar__inner {
+      position: sticky;
+      top: 92px;
+    }
+
+    .main-content {
+      min-width: 0;
+      padding: 46px 58px 70px;
+    }
+
+    .sidebar section + section {
+      margin-top: 38px;
+      padding-top: 33px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      font-size: 12px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    .summary-list,
+    .detail-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .summary-list li,
+    .detail-list li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--ink-soft);
+    }
+
+    .summary-list li + li,
+    .detail-list li + li {
+      margin-top: 12px;
+    }
+
+    .summary-list li::before,
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      top: .78em;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background: var(--teal);
+    }
+
+    .summary-list strong {
+      color: var(--ink);
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li + li {
+      margin-top: 10px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 34px;
+      color: var(--ink-soft);
+      transition: color .18s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--teal-dark);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 4px 8px;
+      border-left: 2px solid var(--teal);
+      color: var(--ink-soft);
+      background: var(--teal-pale);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .education {
+      margin: 0;
+    }
+
+    .education strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 16px;
+    }
+
+    .education span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .content-section + .content-section {
+      margin-top: 50px;
+      padding-top: 46px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: "STSong", "SimSun", serif;
+      font-size: 29px;
+      line-height: 1.25;
+    }
+
+    .section-number {
+      color: #a6aaa5;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      bottom: 8px;
+      left: 4px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .job {
+      position: relative;
+    }
+
+    .job + .job {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .job::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: -30px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--white);
+      background: var(--teal);
+      box-shadow: 0 0 0 1px var(--teal);
+    }
+
+    .job-date {
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .job h3 {
+      margin-bottom: 15px;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    .job h3 span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .detail-list {
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .project {
+      position: relative;
+      margin: 0 -18px;
+      padding: 30px 32px 32px;
+      border-left: 4px solid var(--coral);
+      background: #f3f4ef;
+    }
+
+    .project-kicker {
+      margin-bottom: 7px;
+      font-size: 11px;
+    }
+
+    .project h3 {
+      margin-bottom: 20px;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    .project-intro {
+      margin-bottom: 23px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 28px;
+      margin: 0;
+    }
+
+    .project-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-item dt {
+      margin-bottom: 4px;
+      color: var(--teal-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .project-item dd {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .highlight-number {
+      color: var(--coral);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-weight: 700;
+    }
+
+    .ai-capability {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .ai-capability article {
+      padding: 24px;
+      background: var(--white);
+    }
+
+    .ai-capability h3 {
+      margin-bottom: 9px;
+      color: var(--teal-dark);
+      font-size: 16px;
+    }
+
+    .ai-capability p {
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .footer-note {
+      margin: 46px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    @keyframes sheet-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-right: 52px;
+        padding-left: 52px;
+      }
+
+      .layout {
+        grid-template-columns: 34% 66%;
+      }
+
+      .sidebar {
+        padding-right: 28px;
+        padding-left: 35px;
+      }
+
+      .main-content {
+        padding-right: 38px;
+        padding-left: 38px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      body {
+        font-size: 14px;
+        background: var(--paper);
+      }
+
+      .topbar__inner,
+      .resume {
+        width: 100%;
+      }
+
+      .topbar__inner {
+        min-height: 58px;
+        padding: 0 14px;
+      }
+
+      .brand span,
+      .action span {
+        display: none;
+      }
+
+      .action {
+        width: 38px;
+        padding: 0;
+      }
+
+      .resume {
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .hero {
+        padding: 42px 23px 34px;
+      }
+
+      .hero::before {
+        width: 46%;
+        height: 6px;
+      }
+
+      .hero::after {
+        display: none;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .role {
+        margin-bottom: 7px;
+        font-size: 19px;
+      }
+
+      .current-company {
+        margin-bottom: 19px;
+      }
+
+      .hero__lead {
+        width: 100%;
+        margin-bottom: 20px;
+        font-size: 15px;
+      }
+
+      .quick-facts {
+        font-size: 12px;
+      }
+
+      .quick-facts li:not(:last-child)::after {
+        margin: 0 8px;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        padding: 36px 23px 40px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sidebar__inner {
+        position: static;
+      }
+
+      .sidebar section + section {
+        margin-top: 29px;
+        padding-top: 26px;
+      }
+
+      .main-content {
+        padding: 40px 23px 52px;
+      }
+
+      .content-section + .content-section {
+        margin-top: 42px;
+        padding-top: 38px;
+      }
+
+      .section-heading {
+        margin-bottom: 24px;
+      }
+
+      .section-heading h2 {
+        font-size: 26px;
+      }
+
+      .job h3 span {
+        display: block;
+        margin-top: 2px;
+      }
+
+      .project {
+        margin: 0;
+        padding: 25px 20px 27px;
+      }
+
+      .project-grid,
+      .ai-capability {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      :root {
+        --paper: #fff;
+        --paper-deep: #fff;
+        --white: #fff;
+      }
+
+      html,
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 9.2pt;
+        line-height: 1.55;
+      }
+
+      .topbar,
+      .skip-link {
+        display: none !important;
+      }
+
+      .resume {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        animation: none;
+      }
+
+      .hero {
+        padding: 8mm 8mm 6mm;
+      }
+
+      h1 {
+        font-size: 32pt;
+      }
+
+      .role {
+        font-size: 15pt;
+      }
+
+      .hero__lead {
+        font-size: 10pt;
+      }
+
+      .layout {
+        grid-template-columns: 30% 70%;
+      }
+
+      .sidebar {
+        padding: 8mm 6mm 10mm 8mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sidebar__inner {
+        position: static;
+      }
+
+      .main-content {
+        padding: 8mm 8mm 10mm;
+      }
+
+      .content-section + .content-section {
+        margin-top: 8mm;
+        padding-top: 7mm;
+      }
+
+      .job,
+      .project,
+      .ai-capability article,
+      .sidebar section {
+        break-inside: avoid;
+      }
+
+      .job + .job {
+        margin-top: 6mm;
+        padding-top: 6mm;
+      }
+
+      .project {
+        margin: 0;
+        padding: 5mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .footer-note {
+        display: none;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  </style>
+  <style id="editorial-redesign">
+    :root {
+      --paper: #fff;
+      --ink: #090909;
+      --ink-soft: #474747;
+      --muted: #6b6b6b;
+      --line: #111;
+      --line-soft: #d4d4d4;
+      --orange: #c53a00;
+      --content: 1360px;
+      --rail: 220px;
+    }
+
+    * {
+      letter-spacing: 0;
+    }
+
+    body {
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+        "Noto Sans CJK SC", "SimHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .skip-link {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .97);
+    }
+
+    .topbar__inner {
+      width: min(calc(100% - 64px), var(--content));
+      min-height: 54px;
+    }
+
+    .brand {
+      gap: 12px;
+    }
+
+    .brand strong {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .brand span {
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      gap: 5px;
+    }
+
+    .nav-links {
+      gap: 0;
+      margin-right: 12px;
+    }
+
+    .nav-link,
+    .action {
+      min-height: 34px;
+      border-radius: 0;
+      transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+    }
+
+    .nav-link {
+      padding: 6px 11px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="true"] {
+      color: var(--orange);
+      background: transparent;
+    }
+
+    .action {
+      padding: 6px 10px;
+      color: var(--ink);
+      border-color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .action:hover {
+      color: #fff;
+      border-color: var(--ink);
+      background: var(--ink);
+      transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .resume {
+      width: min(calc(100% - 64px), var(--content));
+      margin: 0 auto 72px;
+      border: 0;
+      background: var(--paper);
+      box-shadow: none;
+      animation: editorial-in .45s ease-out both;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 36%);
+      gap: 22px 68px;
+      padding: 72px 0 52px;
+      overflow: visible;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before,
+    .hero::after {
+      display: none;
+    }
+
+    .eyebrow,
+    .section-label,
+    .job-date,
+    .project-kicker {
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      grid-column: 1 / -1;
+      margin: 0 0 10px;
+      font-size: 11px;
+    }
+
+    h1 {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+      margin: 0;
+      align-self: end;
+      font-family: "SimHei", "Microsoft YaHei UI", sans-serif;
+      font-size: clamp(70px, 8vw, 116px);
+      line-height: .94;
+      font-weight: 900;
+    }
+
+    .role {
+      grid-column: 1;
+      grid-row: 4;
+      margin: 0;
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .current-company {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      margin: 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero__lead {
+      grid-column: 2;
+      grid-row: 3;
+      width: auto;
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .hero__lead strong {
+      color: var(--orange);
+    }
+
+    .quick-facts {
+      grid-column: 2;
+      grid-row: 4;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin: 0;
+      border-top: 1px solid var(--line-soft);
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .quick-facts li {
+      display: block;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .quick-facts li::after {
+      display: none;
+    }
+
+    .layout {
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      padding: 47px 34px 60px 0;
+      border: 0;
+      background: #fff;
+    }
+
+    .sidebar__inner {
+      top: 78px;
+    }
+
+    .main-content {
+      padding: 47px 0 70px 52px;
+      border-left: 1px solid var(--line);
+    }
+
+    .sidebar section + section {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .section-label {
+      display: block;
+      margin: 0 0 16px;
+      font-size: 10px;
+    }
+
+    .section-label::before {
+      display: block;
+      width: auto;
+      height: auto;
+      margin: 0 0 2px;
+      color: var(--ink);
+      background: transparent;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+    }
+
+    #profile-heading::before { content: "PROFILE /"; }
+    #contact-heading::before { content: "CONTACT /"; }
+    #skills-heading::before { content: "SKILLS /"; }
+    #education-heading::before { content: "EDUCATION /"; }
+
+    .summary-list li,
+    .detail-list li {
+      padding-left: 14px;
+      color: var(--ink-soft);
+    }
+
+    .summary-list li + li,
+    .detail-list li + li {
+      margin-top: 10px;
+    }
+
+    .summary-list li::before,
+    .detail-list li::before {
+      content: "▪";
+      top: 0;
+      width: auto;
+      height: auto;
+      color: var(--orange);
+      background: transparent;
+    }
+
+    .contact-link {
+      gap: 8px;
+      min-height: 30px;
+      color: var(--ink);
+    }
+
+    .contact-link:hover {
+      color: var(--orange);
+    }
+
+    .skills {
+      display: block;
+    }
+
+    .skills li {
+      padding: 5px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink-soft);
+      background: transparent;
+      font-size: 11px;
+    }
+
+    .education strong {
+      font-size: 14px;
+    }
+
+    .education span {
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .content-section + .content-section {
+      margin-top: 54px;
+      padding-top: 48px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr);
+      align-items: start;
+      justify-content: initial;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      grid-column: 2;
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .section-number {
+      grid-column: 1;
+      grid-row: 1;
+      color: var(--orange);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .timeline {
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline::before,
+    .job::before {
+      display: none;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr);
+      column-gap: 28px;
+      padding: 28px 0 30px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .job + .job {
+      margin-top: 0;
+      padding-top: 28px;
+      border-top: 0;
+    }
+
+    .job-date {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      margin: 2px 0 0;
+      font-size: 11px;
+    }
+
+    .job h3 {
+      grid-column: 2;
+      margin-bottom: 16px;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .job h3 span {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .detail-list {
+      grid-column: 2;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .project {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+    }
+
+    .project-kicker {
+      margin: 0;
+      padding: 22px 0 6px;
+      font-size: 11px;
+    }
+
+    .project h3 {
+      margin-bottom: 18px;
+      font-size: clamp(24px, 2.5vw, 36px);
+      line-height: 1.2;
+    }
+
+    .project-intro {
+      margin-bottom: 0;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    .live-demo {
+      display: grid;
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 3px 28px;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 11px;
+    }
+
+    .live-demo__label {
+      grid-column: 1;
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .live-demo__copy {
+      grid-column: 1;
+      color: var(--ink-soft);
+    }
+
+    .live-demo__actions {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+      justify-self: end;
+    }
+
+    .live-demo__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 0 4px;
+      border-bottom: 2px solid var(--orange);
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      transition: color .16s ease, border-color .16s ease;
+    }
+
+    .live-demo__link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .live-demo__qr {
+      display: grid;
+      width: 96px;
+      gap: 5px;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .live-demo__qr img {
+      display: block;
+      width: 96px;
+      height: 96px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .live-demo__qr:hover {
+      color: var(--orange);
+    }
+
+    .project-grid {
+      display: block;
+      margin: 0;
+    }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr);
+      gap: 28px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-item:last-child {
+      border-bottom: 0;
+    }
+
+    .project-item dt {
+      margin: 0;
+      padding-left: 10px;
+      border-left: 2px solid var(--orange);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-item dd {
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .highlight-number {
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .ai-capability {
+      display: block;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: transparent;
+    }
+
+    .ai-capability article {
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr);
+      gap: 28px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+    }
+
+    .ai-capability h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .ai-capability p {
+      color: var(--ink-soft);
+    }
+
+    .footer-note {
+      padding-top: 16px;
+      color: var(--orange);
+      border-color: var(--line);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    @keyframes editorial-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1100px) {
+      :root {
+        --rail: 190px;
+      }
+
+      .hero {
+        gap: 22px 44px;
+      }
+
+      .sidebar {
+        padding-right: 28px;
+      }
+
+      .main-content {
+        padding-left: 38px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .topbar__inner,
+      .resume {
+        width: 100%;
+      }
+
+      .topbar__inner {
+        padding: 0 18px;
+      }
+
+      .action {
+        min-height: 44px;
+      }
+
+      .resume {
+        margin-bottom: 48px;
+      }
+
+      .hero {
+        display: block;
+        padding: 42px 22px 32px;
+      }
+
+      .eyebrow {
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        font-size: clamp(58px, 19vw, 88px);
+      }
+
+      .role {
+        margin-top: 9px;
+        font-size: 20px;
+      }
+
+      .current-company {
+        margin-top: 26px;
+      }
+
+      .hero__lead,
+      .quick-facts {
+        margin-top: 18px;
+      }
+
+      .layout {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-content {
+        order: 1;
+      }
+
+      .sidebar {
+        order: 2;
+      }
+
+      .sidebar {
+        padding: 38px 22px 40px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .main-content {
+        padding: 42px 22px 52px;
+        border-left: 0;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading h2 {
+        margin-top: 8px;
+        font-size: 34px;
+      }
+
+      .job,
+      .project-item,
+      .ai-capability article {
+        display: block;
+      }
+
+      .job-date,
+      .project-item dt,
+      .ai-capability h3 {
+        margin-bottom: 7px;
+      }
+
+      .live-demo {
+        grid-column: auto;
+        grid-template-columns: 1fr auto;
+        gap: 3px 18px;
+      }
+
+      .live-demo__copy {
+        grid-column: 1;
+      }
+
+      .live-demo__actions {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        justify-self: end;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .action {
+        width: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .topbar__inner {
+        padding: 0 14px;
+      }
+
+      .hero,
+      .sidebar,
+      .main-content {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+
+      .quick-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .live-demo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 3px 14px;
+      }
+
+      .live-demo__copy {
+        grid-column: 1;
+        margin: 0;
+      }
+
+      .live-demo__actions {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        justify-self: end;
+        gap: 12px;
+      }
+
+      .live-demo__qr,
+      .live-demo__qr img {
+        width: 100px;
+      }
+
+      .live-demo__qr img {
+        height: 100px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .resume {
+        animation: none;
+      }
+    }
+
+    @media print {
+      :root {
+        --rail: 30%;
+      }
+
+      .resume {
+        width: 100%;
+        margin: 0;
+      }
+
+      .hero {
+        grid-template-columns: 55% 45%;
+        gap: 5mm 7mm;
+        padding: 5mm 0 4mm;
+      }
+
+      h1 {
+        font-size: 38pt;
+      }
+
+      .role {
+        font-size: 14pt;
+      }
+
+      .sidebar {
+        padding: 6mm 5mm 8mm 0;
+      }
+
+      .main-content {
+        padding: 6mm 0 8mm 6mm;
+      }
+
+      .content-section + .content-section {
+        margin-top: 6mm;
+        padding-top: 5mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar" aria-label="页面导航">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="返回简历顶部">
+        <strong>刁晓曼</strong>
+        <span>大模型评测 / AI 产品</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="简历分区">
+          <a class="nav-link" href="#experience">经历</a>
+          <a class="nav-link" href="#project">项目</a>
+          <a class="nav-link" href="#capability">能力</a>
+          <a class="nav-link" href="#education">教育</a>
+        </nav>
+        <a class="action" href="刁晓曼_大模型评测_13260450607.pdf" target="_blank" rel="noopener noreferrer" aria-label="在线查看原版 PDF 简历">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 3h7v7m0-7-9 9M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
+          </svg>
+          <span>查看原版</span>
+        </a>
+        <button class="action" type="button" id="printResume" aria-label="打印网页简历">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 14h10v7H7z"/>
+          </svg>
+          <span>打印网页</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="resume" id="top">
+    <header class="hero">
+      <p class="eyebrow">Resume · 2026</p>
+      <h1>刁晓曼</h1>
+      <p class="role">大模型评测专家 / AI 产品经理</p>
+      <p class="current-company">大连斯锐信息技术有限公司北京分公司</p>
+      <p class="hero__lead">
+        负责豆包与 Dola 搜索模型评测，兼具 <strong>6 年 B 端产品经验</strong>、AI 工具落地和
+        <strong>20+ 人团队管理</strong>能力。
+      </p>
+      <ul class="quick-facts" aria-label="基本信息">
+        <li>本科</li>
+        <li>8 年经验</li>
+        <li>北京</li>
+        <li>在职看机会</li>
+        <li>1 个月内到岗</li>
+        <li>薪资面议</li>
+      </ul>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="个人资料">
+        <div class="sidebar__inner">
+          <section aria-labelledby="profile-heading">
+            <h2 class="section-label" id="profile-heading">个人摘要</h2>
+            <ul class="summary-list">
+              <li><strong>大模型评测与 AI 工具落地经验。</strong>负责豆包 &amp; Dola 搜索等模型评测项目，搭建豆包搜索效果评估体系。</li>
+              <li><strong>复合型产品背景。</strong>兼具 B 端业务沉淀与 AI 产品实践。拥有 6 年产品经验，深耕 B 端业务系统建设，可独立完成 PC、App、小程序多端产品设计，熟悉电商、CRM、B 端运营、履约平台等复杂业务场景。</li>
+              <li><strong>AI 工具与工程能力。</strong>具备 Vibe Coding、Agent 搭建、Skill 开发能力；熟练使用 GitHub、豆包工作、Codex、Trae、WorkBuddy 等工具。</li>
+              <li><strong>团队管理能力。</strong>20+ BPO 团队管理。</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="contact-heading">
+            <h2 class="section-label" id="contact-heading">联系信息</h2>
+            <ul class="contact-list">
+              <li>
+                <a class="contact-link" href="tel:13260450607">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  13260450607
+                </a>
+              </li>
+              <li>
+                <a class="contact-link" href="mailto:dxm4583@gmail.com">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                    <path d="m22 6-10 7L2 6"/>
+                  </svg>
+                  dxm4583@gmail.com
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="skills-heading">
+            <h2 class="section-label" id="skills-heading">核心能力</h2>
+            <ul class="skills">
+              <li>大模型评测</li>
+              <li>评测体系</li>
+              <li>Bad Case 归因</li>
+              <li>数据标注与质检</li>
+              <li>AI Agent / Skill</li>
+              <li>B 端产品</li>
+              <li>跨团队推进</li>
+              <li>团队管理</li>
+            </ul>
+          </section>
+
+          <section id="education" aria-labelledby="education-heading">
+            <h2 class="section-label" id="education-heading">教育经历</h2>
+            <p class="education">
+              <strong>山东农业大学</strong>
+              <span>本科 · 生物科学专业</span>
+              <span>2014.8 - 2018.6</span>
+            </p>
+          </section>
+        </div>
+      </aside>
+
+      <div class="main-content" id="main">
+        <section class="content-section" id="experience" aria-labelledby="experience-heading">
+          <div class="section-heading">
+            <h2 id="experience-heading">工作经历</h2>
+            <span class="section-number">01 / EXPERIENCE</span>
+          </div>
+
+          <div class="timeline">
+            <article class="job">
+              <p class="job-date">2025.10 - 至今</p>
+              <h3>字节跳动 <span>豆包 &amp; Dola 搜索大模型评测</span></h3>
+              <ul class="detail-list">
+                <li><strong>评估体系搭建：</strong>负责豆包、Dola 搜索业务效果评估体系建设，围绕搜索结果质量构建标准化评测框架，涵盖测试数据集建设、评估标准制定及指标体系设计，核心指标包括幻觉率、准确率、合规率、用户满意度及竞品 GSB 等。</li>
+                <li><strong>评测流程建设：</strong>推动人工评测与自动化评测相结合，建立从测试集构建、任务分发、结果采集、数据分析到效果复盘的完整评测流程，支持业务在前期无专用评测系统阶段高效开展评估工作。</li>
+                <li><strong>问题分析与优化闭环：</strong>基于评测结果开展 Bad Case 归因分析，识别搜索效果短板，推动问题反馈、策略优化及效果验证，形成持续迭代的质量优化闭环。</li>
+                <li><strong>工具与执行能力：</strong>熟练运用飞书及多维表格搭建轻量化评测管理工具，快速实现评测任务管理、数据统计及结果追踪。在职期间多次获得月度高绩效。</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <p class="job-date">2022.8 - 2024.11</p>
+              <h3>北京新氧科技有限公司 <span>商家产品经理</span></h3>
+              <ul class="detail-list">
+                <li>担任 BD 业务线产品负责人，全面负责 BD 管理系统「百灵系统」及商家履约平台「年框系统」（PC 端 &amp; 小程序端）的整体产品规划、架构设计与落地交付。</li>
+                <li><strong>从 0 到 1 项目建设：</strong>主导并成功落地 6 个核心产品项目，涵盖任务系统、审批流、目标管理、绩效管理、多团队协同 2.0 及营运项目，推动 BD 业务管理流程线上化、标准化，提升跨团队协作效率与业务管理能力。</li>
+                <li><strong>核心系统升级：</strong>主导年框系统配置化转型，推动业务规则、履约要求及权益方案从固化开发向灵活配置转变，提升系统扩展性、业务适配能力及运营效率。</li>
+                <li><strong>产品规划与交付：</strong>统筹业务需求分析、产品方案设计、项目推进及上线落地，协调研发、测试及业务团队，保障核心项目高质量交付。</li>
+                <li><strong>工作业绩：</strong>多次获得最佳 PRD 奖，连续获得 A 绩效，并获得加薪及晋升认可。</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <p class="job-date">2020.5 - 2022.5</p>
+              <h3>北京东奥时代教育科技有限公司 <span>商家产品经理</span></h3>
+              <ul class="detail-list">
+                <li><strong>核心系统建设：</strong>负责电商商城及销售业务线产品规划与落地，主导东奥 CRM 系统从 0 到 1 搭建，推动东奥电商后台（BOSS 系统）重构，完善销售业务管理及电商运营支撑能力。</li>
+                <li><strong>业务功能建设：</strong>负责个人中心模块改版及持续迭代、自主开课功能从 0 到 1 建设与管理，优化用户服务体验及课程交易链路。</li>
+                <li><strong>平台生态与业务整合：</strong>负责第三方电商平台店铺搭建及运营管理，推动全渠道物流查询能力建设，打通多平台订单物流信息，提升商城履约服务体验。</li>
+                <li><strong>产品运营与迭代：</strong>负责东奥商城 PC 端、App 端日常需求管理，统筹需求分析、产品设计、项目推进及上线迭代，保障业务需求高效落地。</li>
+                <li><strong>工作业绩：</strong>获得公司「最佳新人奖」，年度获得加薪及晋升。</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <p class="job-date">2018.8 - 2020.5</p>
+              <h3>高顿教育 <span>CRM 产品经理</span></h3>
+              <ul class="detail-list">
+                <li>作为核心人员，参与销售及班主任端 CRM 系统从 0 到 1 的设计搭建、产品功能完善和策略规划。</li>
+                <li><strong>主要模块：</strong>线索管理、销售管理、订单管理、商品管理、营销管理、卡券管理、学员管理、统计分析、设置、权限管理。</li>
+                <li>系统服务 <span class="highlight-number">2000+</span> 名销售人员，获得年度最佳项目奖。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section" id="project" aria-labelledby="project-heading">
+          <div class="section-heading">
+            <h2 id="project-heading">重点项目</h2>
+            <span class="section-number">02 / FEATURED WORK</span>
+          </div>
+
+          <article class="project">
+            <p class="project-kicker">2025.3 - 至今 · 字节跳动</p>
+            <h3>豆包大模型评测专家 - 文搜图</h3>
+            <p class="project-intro">
+              豆包文搜图工具（ImageSearch）主要在富媒体混排（图文混排）、超能 PPT 等场景中，出于呈现实体外观或配图排版的需要，由模型拆出尽可能前置消歧的搜索词（Query），调用搜索工具出图。目标是给用户参考实体样子，并匹配最适合插入当前排版、最美观的图片。
+            </p>
+            <dl class="project-grid">
+              <div class="project-item">
+                <dt>数据标注与生产</dt>
+                <dd>主导 <span class="highlight-number">20+</span> 垂直场景标注项目，累计完成 <span class="highlight-number">2.45 万条</span>数据标注；人均日产能从 2 条提升至 3 条，提升 <span class="highlight-number">150%</span>。</dd>
+              </div>
+              <div class="project-item">
+                <dt>质量</dt>
+                <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
+              </div>
+              <div class="project-item">
+                <dt>交付</dt>
+                <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
+              </div>
+              <div class="project-item">
+                <dt>评估集建设</dt>
+                <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
+              </div>
+              <div class="project-item">
+                <dt>模型 / 策略效果</dt>
+                <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
+              </div>
+              <div class="project-item">
+                <dt>badcase 治理</dt>
+                <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
+              </div>
+              <div class="project-item">
+                <dt>规则 / 文档</dt>
+                <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
+              </div>
+              <div class="project-item">
+                <dt>工具 / 平台</dt>
+                <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
+              </div>
+              <div class="project-item">
+                <dt>团队协作</dt>
+                <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
+              </div>
+              <div class="project-item">
+                <dt>人员与团队管理</dt>
+                <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="content-section" id="capability" aria-labelledby="capability-heading">
+          <div class="section-heading">
+            <h2 id="capability-heading">个人 AI 能力</h2>
+            <span class="section-number">03 / AI PRACTICE</span>
+          </div>
+          <div class="ai-capability">
+            <article>
+              <h3>Agent 搭建</h3>
+              <p>豆包搜索助手：功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。</p>
+              <div class="live-demo" aria-label="在线工具演示">
+                <span class="live-demo__label">在线工具演示 / LIVE DEMO</span>
+                <span class="live-demo__copy">豆包搜索小助手 · 在线交互演示</span>
+                <div class="live-demo__actions">
+                  <a class="live-demo__link" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                  <a class="live-demo__qr" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开豆包搜索小助手在线演示">
+                    <img src="assets/doubao-search-assistant-qr.png" width="400" height="400" alt="豆包搜索小助手在线演示二维码">
+                    <span>扫码体验</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article>
+              <h3>Skill 开发能力</h3>
+              <p>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。</p>
+            </article>
+          </div>
+        </section>
+
+        <p class="footer-note">OPEN TO OPPORTUNITIES · BEIJING · AVAILABLE WITHIN ONE MONTH</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var printButton = document.getElementById("printResume");
+      printButton.addEventListener("click", function () {
+        window.print();
+      });
+
+      var links = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+      var sections = links
+        .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (link) {
+              link.removeAttribute("aria-current");
+              if (link.getAttribute("href") === "#" + entry.target.id) {
+                link.setAttribute("aria-current", "true");
+              }
+            });
+          });
+        }, { rootMargin: "-25% 0px -65% 0px" });
+
+        sections.forEach(function (section) { observer.observe(section); });
+      }
+    }());
+  </script>
+</body>
+</html>
