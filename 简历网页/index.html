@@ -1837,6 +1837,569 @@
         content: none !important;
       }
     }
+
+    /* Explicit A4 pagination */
+    .resume {
+      width: auto;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .resume-page {
+      position: relative;
+      width: min(calc(100% - 32px), 840px);
+      height: 1188px;
+      margin: 24px auto 30px;
+      overflow: hidden;
+      border: 1px solid #d8d8d4;
+      background: #fff;
+      box-shadow: 0 18px 52px rgba(18, 18, 16, .11);
+    }
+
+    .resume-page *,
+    .resume-page *::before,
+    .resume-page *::after {
+      min-width: 0;
+    }
+
+    .resume-page:first-child {
+      margin-top: 24px;
+    }
+
+    .resume-page:last-child {
+      margin-bottom: 72px;
+    }
+
+    .page-1 {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .page-1 .hero {
+      padding: 28px 36px 20px;
+    }
+
+    .page-1 h1 {
+      font-size: 60px;
+    }
+
+    .page-1 .role {
+      font-size: 17px;
+    }
+
+    .page-1 .layout {
+      min-height: 0;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .page-1 .sidebar {
+      padding: 28px 18px 34px 28px;
+      min-height: 0;
+    }
+
+    .page-1 .sidebar__inner {
+      position: static;
+    }
+
+    .page-1 .sidebar section + section {
+      margin-top: 19px;
+      padding-top: 13px;
+    }
+
+    .page-1 .section-label {
+      margin-bottom: 11px;
+    }
+
+    .page-1 .summary-list,
+    .page-1 .contact-list,
+    .page-1 .education {
+      font-size: 11px;
+      line-height: 1.58;
+    }
+
+    .page-1 .summary-list li + li {
+      margin-top: 7px;
+    }
+
+    .page-1 .contact-list li + li {
+      margin-top: 3px;
+    }
+
+    .page-1 .contact-link {
+      min-height: 27px;
+      font-size: 10px;
+    }
+
+    .page-1 .skills li {
+      padding: 2px 0;
+      font-size: 10px;
+    }
+
+    .page-1 .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 10px;
+    }
+
+    .page-1 .education strong {
+      font-size: 12px;
+    }
+
+    .page-1 .education span {
+      font-size: 10px;
+    }
+
+    .page-1 .main-content {
+      padding: 28px 28px 42px 24px;
+      min-height: 0;
+    }
+
+    .page-1 .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .page-1 .section-heading h2 {
+      font-size: 29px;
+    }
+
+    .page-1 .job {
+      grid-template-columns: 92px minmax(0, 1fr);
+      column-gap: 15px;
+      padding: 16px 0 18px;
+    }
+
+    .page-1 .job + .job {
+      padding-top: 16px;
+    }
+
+    .page-1 .job h3 {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .page-1 .job h3 span {
+      font-size: 12px;
+    }
+
+    .page-1 .detail-list {
+      font-size: 11px;
+      line-height: 1.57;
+    }
+
+    .page-1 .detail-list li + li {
+      margin-top: 6px;
+    }
+
+    .page-continuation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 54px;
+      padding: 19px 44px 11px;
+      border-bottom: 1px solid var(--line);
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .page-continuation strong {
+      color: var(--ink);
+      font-size: 11px;
+    }
+
+    .page-content {
+      padding: 27px 44px 48px;
+    }
+
+    .page-content .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .page-content .section-heading h2 {
+      font-size: 29px;
+    }
+
+    .page-content .job {
+      grid-template-columns: 116px minmax(0, 1fr);
+      column-gap: 22px;
+      padding: 15px 0 17px;
+    }
+
+    .page-content .job + .job {
+      padding-top: 15px;
+    }
+
+    .page-content .job h3 {
+      margin-bottom: 9px;
+      font-size: 15px;
+    }
+
+    .page-content .job h3 span {
+      font-size: 12px;
+    }
+
+    .page-content .detail-list {
+      font-size: 11.5px;
+      line-height: 1.58;
+    }
+
+    .page-content .detail-list li + li {
+      margin-top: 5px;
+    }
+
+    .page-content .content-section + .content-section {
+      margin-top: 23px;
+      padding-top: 20px;
+    }
+
+    .page-content .project-kicker {
+      padding-top: 15px;
+    }
+
+    .page-content .project h3 {
+      margin-bottom: 12px;
+      font-size: 23px;
+    }
+
+    .page-content .project-intro {
+      padding-bottom: 15px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .page-content .project-item {
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 22px;
+      padding: 14px 0;
+    }
+
+    .page-content .project-item dt {
+      font-size: 11px;
+    }
+
+    .page-content .project-item dd {
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .page-3 .page-content {
+      padding-top: 30px;
+    }
+
+    .page-3 .project-item {
+      padding: 25px 0;
+    }
+
+    .page-3 .ai-capability article {
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 22px;
+      padding: 24px 0;
+    }
+
+    .page-3 .ai-capability h3 {
+      font-size: 12px;
+    }
+
+    .page-3 .ai-capability p {
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .page-3 .live-demo {
+      grid-column: 2;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+
+    .page-3 .footer-note {
+      margin-top: 24px;
+    }
+
+    .page-number {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      z-index: 2;
+      color: #8a8a84;
+      font-family: Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    @media (max-width: 860px) and (min-width: 681px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .resume-page {
+        width: calc(100% - 24px);
+        height: auto;
+        min-height: calc((100vw - 24px) * 1.4142857);
+        overflow: visible;
+        aspect-ratio: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        background: #ececea;
+        overflow-x: hidden;
+      }
+
+      .topbar__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 5px 12px;
+        min-height: 92px;
+        padding: 8px 12px 7px;
+      }
+
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .nav-actions {
+        display: contents;
+      }
+
+      .nav-links {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        margin: 0;
+      }
+
+      .nav-link {
+        min-height: 30px;
+        padding: 4px 6px;
+        border-top: 1px solid #c9c9c5;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .action {
+        grid-column: 2;
+        grid-row: 1;
+        width: 40px;
+        min-width: 40px;
+      }
+
+      .resume {
+        width: 100%;
+      }
+
+      .resume-page,
+      .resume-page:first-child,
+      .resume-page:last-child {
+        width: calc(100% - 16px);
+        height: auto;
+        min-height: 0;
+        margin: 12px auto 18px;
+        overflow: visible;
+        border: 1px solid #d8d8d4;
+        box-shadow: 0 8px 24px rgba(18, 18, 16, .09);
+      }
+
+      .resume-page,
+      .resume-page p,
+      .resume-page li,
+      .resume-page dd,
+      .resume-page dt,
+      .resume-page a,
+      .resume-page span,
+      .resume-page strong {
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+
+      .page-1 {
+        display: block;
+      }
+
+      .page-1 .hero {
+        padding: 36px 18px 28px;
+      }
+
+      .page-1 .layout {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page-1 .main-content {
+        order: 1;
+        padding: 34px 18px 42px;
+        border-left: 0;
+      }
+
+      .page-1 .sidebar {
+        order: 2;
+        padding: 34px 18px 42px;
+        border-top: 1px solid var(--line);
+      }
+
+      .page-1 .summary-list,
+      .page-1 .contact-list,
+      .page-1 .education,
+      .page-1 .detail-list,
+      .page-content .detail-list,
+      .page-content .project-item dd,
+      .page-3 .ai-capability p {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .page-continuation {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2px;
+        min-height: 48px;
+        padding: 16px 18px 10px;
+      }
+
+      .page-continuation span {
+        font-size: 9px;
+        line-height: 1.4;
+      }
+
+      .page-content,
+      .page-3 .page-content {
+        padding: 30px 18px 46px;
+      }
+
+      .page-content .job,
+      .page-content .project-item,
+      .page-3 .ai-capability article {
+        display: block;
+      }
+
+      .page-content .job-date,
+      .page-content .project-item dt,
+      .page-3 .ai-capability h3 {
+        margin-bottom: 7px;
+      }
+
+      .page-3 .live-demo {
+        display: block;
+        grid-column: auto;
+      }
+
+      .live-demo__label,
+      .live-demo__copy {
+        display: block;
+        max-width: 100%;
+      }
+
+      .live-demo__copy {
+        margin-top: 3px;
+      }
+
+      .live-demo__actions {
+        display: flex;
+        width: 100%;
+        margin-top: 15px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .live-demo__link {
+        justify-content: center;
+        max-width: 100%;
+        text-align: center;
+        white-space: normal;
+      }
+
+      .live-demo__qr,
+      .live-demo__qr img {
+        width: min(116px, 100%);
+      }
+
+      .live-demo__qr img {
+        height: auto;
+      }
+
+      .footer-note {
+        padding-right: 34px;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .page-number {
+        right: 12px;
+        bottom: 8px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        margin: 0;
+        background: #fff;
+      }
+
+      .resume {
+        width: 210mm;
+        margin: 0;
+      }
+
+      .resume-page,
+      .resume-page:first-child,
+      .resume-page:last-child {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        overflow: hidden;
+        border: 0;
+        background: #fff;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .resume-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .page-1 {
+        display: grid;
+      }
+
+      .page-1 .layout {
+        display: grid;
+      }
+
+      .resume-page .sidebar {
+        float: none;
+        width: auto;
+      }
+
+      .resume-page .main-content {
+        margin-left: 0;
+      }
+
+      .page-number {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1867,117 +2430,137 @@
   </header>
 
   <main class="resume" id="top">
-    <header class="hero">
-      <p class="eyebrow">Resume · 2026</p>
-      <h1>刁晓曼</h1>
-      <p class="role">大模型评测专家 / AI 产品经理</p>
-      <p class="current-company">大连斯锐信息技术有限公司北京分公司</p>
-      <p class="hero__lead">
-        负责豆包与 Dola 搜索模型评测，兼具 <strong>6 年 B 端产品经验</strong>、AI 工具落地和
-        <strong>20+ 人团队管理</strong>能力。
-      </p>
-      <ul class="quick-facts" aria-label="基本信息">
-        <li>本科</li>
-        <li>8 年经验</li>
-        <li>北京</li>
-        <li>在职看机会</li>
-        <li>1 个月内到岗</li>
-        <li>薪资面议</li>
-      </ul>
-    </header>
+    <article class="resume-page page-1" aria-label="简历第 1 页，共 3 页">
+      <header class="hero">
+        <p class="eyebrow">Resume · 2026</p>
+        <h1>刁晓曼</h1>
+        <p class="role">大模型评测专家 / AI 产品经理</p>
+        <p class="current-company">大连斯锐信息技术有限公司北京分公司</p>
+        <p class="hero__lead">
+          负责豆包与 Dola 搜索模型评测，兼具 <strong>6 年 B 端产品经验</strong>、AI 工具落地和
+          <strong>20+ 人团队管理</strong>能力。
+        </p>
+        <ul class="quick-facts" aria-label="基本信息">
+          <li>本科</li>
+          <li>8 年经验</li>
+          <li>北京</li>
+          <li>在职看机会</li>
+          <li>1 个月内到岗</li>
+          <li>薪资面议</li>
+        </ul>
+      </header>
 
-    <div class="layout">
-      <aside class="sidebar" aria-label="个人资料">
-        <div class="sidebar__inner">
-          <section aria-labelledby="profile-heading">
-            <h2 class="section-label" id="profile-heading">个人摘要</h2>
-            <ul class="summary-list">
-              <li><strong>大模型评测与 AI 工具落地经验。</strong>负责豆包 &amp; Dola 搜索等模型评测项目，搭建豆包搜索效果评估体系。</li>
-              <li><strong>复合型产品背景。</strong>兼具 B 端业务沉淀与 AI 产品实践。拥有 6 年产品经验，深耕 B 端业务系统建设，可独立完成 PC、App、小程序多端产品设计，熟悉电商、CRM、B 端运营、履约平台等复杂业务场景。</li>
-              <li><strong>AI 工具与工程能力。</strong>具备 Vibe Coding、Agent 搭建、Skill 开发能力；熟练使用 GitHub、豆包工作、Codex、Trae、WorkBuddy 等工具。</li>
-              <li><strong>团队管理能力。</strong>20+ BPO 团队管理。</li>
-            </ul>
-          </section>
+      <div class="layout">
+        <aside class="sidebar" aria-label="个人资料">
+          <div class="sidebar__inner">
+            <section aria-labelledby="profile-heading">
+              <h2 class="section-label" id="profile-heading">个人摘要</h2>
+              <ul class="summary-list">
+                <li><strong>大模型评测与 AI 工具落地经验。</strong>负责豆包 &amp; Dola 搜索等模型评测项目，搭建豆包搜索效果评估体系。</li>
+                <li><strong>复合型产品背景。</strong>兼具 B 端业务沉淀与 AI 产品实践。拥有 6 年产品经验，深耕 B 端业务系统建设，可独立完成 PC、App、小程序多端产品设计，熟悉电商、CRM、B 端运营、履约平台等复杂业务场景。</li>
+                <li><strong>AI 工具与工程能力。</strong>具备 Vibe Coding、Agent 搭建、Skill 开发能力；熟练使用 GitHub、豆包工作、Codex、Trae、WorkBuddy 等工具。</li>
+                <li><strong>团队管理能力。</strong>20+ BPO 团队管理。</li>
+              </ul>
+            </section>
 
-          <section aria-labelledby="contact-heading">
-            <h2 class="section-label" id="contact-heading">联系信息</h2>
-            <ul class="contact-list">
-              <li>
-                <a class="contact-link" href="tel:13260450607">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/>
-                  </svg>
-                  13260450607
-                </a>
-              </li>
-              <li>
-                <a class="contact-link" href="mailto:dxm4583@gmail.com">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
-                    <path d="m22 6-10 7L2 6"/>
-                  </svg>
-                  dxm4583@gmail.com
-                </a>
-              </li>
-            </ul>
-          </section>
+            <section aria-labelledby="contact-heading">
+              <h2 class="section-label" id="contact-heading">联系信息</h2>
+              <ul class="contact-list">
+                <li>
+                  <a class="contact-link" href="tel:13260450607">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    13260450607
+                  </a>
+                </li>
+                <li>
+                  <a class="contact-link" href="mailto:dxm4583@gmail.com">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                      <path d="m22 6-10 7L2 6"/>
+                    </svg>
+                    dxm4583@gmail.com
+                  </a>
+                </li>
+              </ul>
+            </section>
 
-          <section aria-labelledby="skills-heading">
-            <h2 class="section-label" id="skills-heading">核心能力</h2>
-            <ul class="skills">
-              <li>大模型评测</li>
-              <li>评测体系</li>
-              <li>Bad Case 归因</li>
-              <li>数据标注与质检</li>
-              <li>AI Agent / Skill</li>
-              <li>B 端产品</li>
-              <li>跨团队推进</li>
-              <li>团队管理</li>
-            </ul>
-          </section>
+            <section aria-labelledby="skills-heading">
+              <h2 class="section-label" id="skills-heading">核心能力</h2>
+              <ul class="skills">
+                <li>大模型评测</li>
+                <li>评测体系</li>
+                <li>Bad Case 归因</li>
+                <li>数据标注与质检</li>
+                <li>AI Agent / Skill</li>
+                <li>B 端产品</li>
+                <li>跨团队推进</li>
+                <li>团队管理</li>
+              </ul>
+            </section>
 
-          <section id="education" aria-labelledby="education-heading">
-            <h2 class="section-label" id="education-heading">教育经历</h2>
-            <p class="education">
-              <strong>山东农业大学</strong>
-              <span>本科 · 生物科学专业</span>
-              <span>2014.8 - 2018.6</span>
-            </p>
+            <section id="education" aria-labelledby="education-heading">
+              <h2 class="section-label" id="education-heading">教育经历</h2>
+              <p class="education">
+                <strong>山东农业大学</strong>
+                <span>本科 · 生物科学专业</span>
+                <span>2014.8 - 2018.6</span>
+              </p>
+            </section>
+          </div>
+        </aside>
+
+        <div class="main-content" id="main">
+          <section class="content-section" id="experience" aria-labelledby="experience-heading">
+            <div class="section-heading">
+              <h2 id="experience-heading">工作经历</h2>
+              <span class="section-number">01 / EXPERIENCE</span>
+            </div>
+
+            <div class="timeline">
+              <article class="job">
+                <p class="job-date">2025.10 - 至今</p>
+                <h3>字节跳动 <span>豆包 &amp; Dola 搜索大模型评测</span></h3>
+                <ul class="detail-list">
+                  <li><strong>评估体系搭建：</strong>负责豆包、Dola 搜索业务效果评估体系建设，围绕搜索结果质量构建标准化评测框架，涵盖测试数据集建设、评估标准制定及指标体系设计，核心指标包括幻觉率、准确率、合规率、用户满意度及竞品 GSB 等。</li>
+                  <li><strong>评测流程建设：</strong>推动人工评测与自动化评测相结合，建立从测试集构建、任务分发、结果采集、数据分析到效果复盘的完整评测流程，支持业务在前期无专用评测系统阶段高效开展评估工作。</li>
+                  <li><strong>问题分析与优化闭环：</strong>基于评测结果开展 Bad Case 归因分析，识别搜索效果短板，推动问题反馈、策略优化及效果验证，形成持续迭代的质量优化闭环。</li>
+                  <li><strong>工具与执行能力：</strong>熟练运用飞书及多维表格搭建轻量化评测管理工具，快速实现评测任务管理、数据统计及结果追踪。在职期间多次获得月度高绩效。</li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <p class="job-date">2022.8 - 2024.11</p>
+                <h3>北京新氧科技有限公司 <span>商家产品经理</span></h3>
+                <ul class="detail-list">
+                  <li>担任 BD 业务线产品负责人，全面负责 BD 管理系统「百灵系统」及商家履约平台「年框系统」（PC 端 &amp; 小程序端）的整体产品规划、架构设计与落地交付。</li>
+                  <li><strong>从 0 到 1 项目建设：</strong>主导并成功落地 6 个核心产品项目，涵盖任务系统、审批流、目标管理、绩效管理、多团队协同 2.0 及营运项目，推动 BD 业务管理流程线上化、标准化，提升跨团队协作效率与业务管理能力。</li>
+                  <li><strong>核心系统升级：</strong>主导年框系统配置化转型，推动业务规则、履约要求及权益方案从固化开发向灵活配置转变，提升系统扩展性、业务适配能力及运营效率。</li>
+                  <li><strong>产品规划与交付：</strong>统筹业务需求分析、产品方案设计、项目推进及上线落地，协调研发、测试及业务团队，保障核心项目高质量交付。</li>
+                  <li><strong>工作业绩：</strong>多次获得最佳 PRD 奖，连续获得 A 绩效，并获得加薪及晋升认可。</li>
+                </ul>
+              </article>
+
+            </div>
           </section>
         </div>
-      </aside>
+      </div>
+      <span class="page-number" aria-hidden="true">1 / 3</span>
+    </article>
 
-      <div class="main-content" id="main">
-        <section class="content-section" id="experience" aria-labelledby="experience-heading">
+    <article class="resume-page page-2" aria-label="简历第 2 页，共 3 页">
+      <header class="page-continuation" aria-hidden="true">
+        <strong>刁晓曼 · RESUME</strong>
+        <span>Experience / Featured Work</span>
+      </header>
+      <div class="page-content">
+        <section class="content-section" aria-label="工作经历续">
           <div class="section-heading">
-            <h2 id="experience-heading">工作经历</h2>
-            <span class="section-number">01 / EXPERIENCE</span>
+            <h2>工作经历 · 续</h2>
+            <span class="section-number">01 / CONTINUED</span>
           </div>
-
           <div class="timeline">
-            <article class="job">
-              <p class="job-date">2025.10 - 至今</p>
-              <h3>字节跳动 <span>豆包 &amp; Dola 搜索大模型评测</span></h3>
-              <ul class="detail-list">
-                <li><strong>评估体系搭建：</strong>负责豆包、Dola 搜索业务效果评估体系建设，围绕搜索结果质量构建标准化评测框架，涵盖测试数据集建设、评估标准制定及指标体系设计，核心指标包括幻觉率、准确率、合规率、用户满意度及竞品 GSB 等。</li>
-                <li><strong>评测流程建设：</strong>推动人工评测与自动化评测相结合，建立从测试集构建、任务分发、结果采集、数据分析到效果复盘的完整评测流程，支持业务在前期无专用评测系统阶段高效开展评估工作。</li>
-                <li><strong>问题分析与优化闭环：</strong>基于评测结果开展 Bad Case 归因分析，识别搜索效果短板，推动问题反馈、策略优化及效果验证，形成持续迭代的质量优化闭环。</li>
-                <li><strong>工具与执行能力：</strong>熟练运用飞书及多维表格搭建轻量化评测管理工具，快速实现评测任务管理、数据统计及结果追踪。在职期间多次获得月度高绩效。</li>
-              </ul>
-            </article>
-
-            <article class="job">
-              <p class="job-date">2022.8 - 2024.11</p>
-              <h3>北京新氧科技有限公司 <span>商家产品经理</span></h3>
-              <ul class="detail-list">
-                <li>担任 BD 业务线产品负责人，全面负责 BD 管理系统「百灵系统」及商家履约平台「年框系统」（PC 端 &amp; 小程序端）的整体产品规划、架构设计与落地交付。</li>
-                <li><strong>从 0 到 1 项目建设：</strong>主导并成功落地 6 个核心产品项目，涵盖任务系统、审批流、目标管理、绩效管理、多团队协同 2.0 及营运项目，推动 BD 业务管理流程线上化、标准化，提升跨团队协作效率与业务管理能力。</li>
-                <li><strong>核心系统升级：</strong>主导年框系统配置化转型，推动业务规则、履约要求及权益方案从固化开发向灵活配置转变，提升系统扩展性、业务适配能力及运营效率。</li>
-                <li><strong>产品规划与交付：</strong>统筹业务需求分析、产品方案设计、项目推进及上线落地，协调研发、测试及业务团队，保障核心项目高质量交付。</li>
-                <li><strong>工作业绩：</strong>多次获得最佳 PRD 奖，连续获得 A 绩效，并获得加薪及晋升认可。</li>
-              </ul>
-            </article>
-
             <article class="job">
               <p class="job-date">2020.5 - 2022.5</p>
               <h3>北京东奥时代教育科技有限公司 <span>商家产品经理</span></h3>
@@ -2016,45 +2599,61 @@
               豆包文搜图工具（ImageSearch）主要在富媒体混排（图文混排）、超能 PPT 等场景中，出于呈现实体外观或配图排版的需要，由模型拆出尽可能前置消歧的搜索词（Query），调用搜索工具出图。目标是给用户参考实体样子，并匹配最适合插入当前排版、最美观的图片。
             </p>
             <dl class="project-item">
-                <dt>数据标注与生产</dt>
-                <dd>主导 <span class="highlight-number">20+</span> 垂直场景标注项目，累计完成 <span class="highlight-number">2.45 万条</span>数据标注；人均日产能从 2 条提升至 3 条，提升 <span class="highlight-number">150%</span>。</dd>
+              <dt>数据标注与生产</dt>
+              <dd>主导 <span class="highlight-number">20+</span> 垂直场景标注项目，累计完成 <span class="highlight-number">2.45 万条</span>数据标注；人均日产能从 2 条提升至 3 条，提升 <span class="highlight-number">150%</span>。</dd>
+            </dl>
+            <dl class="project-item">
+              <dt>质量</dt>
+              <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
+            </dl>
+            <dl class="project-item">
+              <dt>交付</dt>
+              <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
+            </dl>
+            <dl class="project-item">
+              <dt>评估集建设</dt>
+              <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
             </dl>
           </article>
+        </section>
+      </div>
+      <span class="page-number" aria-hidden="true">2 / 3</span>
+    </article>
+
+    <article class="resume-page page-3" aria-label="简历第 3 页，共 3 页">
+      <header class="page-continuation" aria-hidden="true">
+        <strong>刁晓曼 · RESUME</strong>
+        <span>Featured Work / AI Practice</span>
+      </header>
+      <div class="page-content">
+        <section class="content-section" aria-label="重点项目续">
+          <div class="section-heading">
+            <h2>重点项目 · 续</h2>
+            <span class="section-number">02 / CONTINUED</span>
+          </div>
           <dl class="project-item">
-                <dt>质量</dt>
-                <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
+            <dt>模型 / 策略效果</dt>
+            <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
           </dl>
           <dl class="project-item">
-                <dt>交付</dt>
-                <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
+            <dt>badcase 治理</dt>
+            <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
           </dl>
           <dl class="project-item">
-                <dt>评估集建设</dt>
-                <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
+            <dt>规则 / 文档</dt>
+            <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
           </dl>
           <dl class="project-item">
-                <dt>模型 / 策略效果</dt>
-                <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
+            <dt>工具 / 平台</dt>
+            <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
           </dl>
           <dl class="project-item">
-                <dt>badcase 治理</dt>
-                <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
+            <dt>团队协作</dt>
+            <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
           </dl>
           <dl class="project-item">
-                <dt>规则 / 文档</dt>
-                <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
-          </dl>
-          <dl class="project-item">
-                <dt>工具 / 平台</dt>
-                <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
-          </dl>
-          <dl class="project-item">
-                <dt>团队协作</dt>
-                <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
-          </dl>
-          <dl class="project-item">
-                <dt>人员与团队管理</dt>
-                <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
+            <dt>人员与团队管理</dt>
+            <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
           </dl>
         </section>
 
@@ -2088,7 +2687,8 @@
 
         <p class="footer-note">OPEN TO OPPORTUNITIES · BEIJING · AVAILABLE WITHIN ONE MONTH</p>
       </div>
-    </div>
+      <span class="page-number" aria-hidden="true">3 / 3</span>
+    </article>
   </main>
 
   <script>
