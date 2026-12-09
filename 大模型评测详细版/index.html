@@ -2089,34 +2089,36 @@
       line-height: 1.6;
     }
 
-    .page-2 .ai-capability article {
-      grid-template-columns: 116px minmax(0, 1fr);
-      gap: 22px;
-      padding: 12px 0;
-    }
+    @media (min-width: 681px) {
+      .page-2 .page-content {
+        height: calc(100% - 54px);
+        padding-top: 32px;
+      }
 
-    .page-2 .ai-capability h3 {
-      font-size: 12px;
-    }
+      .page-2 .content-section {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+      }
 
-    .page-2 .ai-capability p {
-      font-size: 11.5px;
-      line-height: 1.6;
-    }
+      .page-2 .timeline {
+        display: grid;
+        flex: 1;
+        grid-template-rows: minmax(0, 1.35fr) minmax(0, .85fr);
+      }
 
-    .page-2 .live-demo {
-      grid-column: 2;
-      margin-top: 7px;
-      padding-top: 7px;
-    }
+      .page-2 .page-content .job {
+        align-content: center;
+        padding: 32px 0;
+      }
 
-    .page-2 .live-demo__qr,
-    .page-2 .live-demo__qr img {
-      width: 70px;
-    }
+      .page-2 .page-content .job + .job {
+        padding-top: 32px;
+      }
 
-    .page-2 .live-demo__qr img {
-      height: 70px;
+      .page-2 .page-content .detail-list {
+        line-height: 1.68;
+      }
     }
 
     .page-3 .page-content {
@@ -2184,8 +2186,88 @@
       line-height: 1.58;
     }
 
+    .page-3 .ai-section {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .page-3 .ai-section .section-heading {
+      margin-bottom: 9px;
+    }
+
+    .page-3 .ai-section .section-heading h2 {
+      font-size: 22px;
+    }
+
+    .page-3 .ai-capability {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line-soft);
+    }
+
+    .page-3 .ai-capability article {
+      display: block;
+      padding: 10px 12px;
+      border-right: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .page-3 .ai-capability h3 {
+      margin-bottom: 4px;
+      font-size: 11.5px;
+    }
+
+    .page-3 .ai-capability p {
+      font-size: 10.5px;
+      line-height: 1.48;
+    }
+
+    .page-3 .live-demo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      column-gap: 10px;
+      margin-top: 6px;
+      padding-top: 6px;
+    }
+
+    .page-3 .live-demo__label,
+    .page-3 .live-demo__copy {
+      grid-column: 1;
+    }
+
+    .page-3 .live-demo__actions {
+      display: contents;
+    }
+
+    .page-3 .live-demo__link {
+      grid-column: 1;
+      align-self: end;
+      justify-self: start;
+      margin-top: 6px;
+      font-size: 10px;
+    }
+
+    .page-3 .live-demo__qr {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+
+    .page-3 .live-demo__qr,
+    .page-3 .live-demo__qr img {
+      width: 64px;
+    }
+
+    .page-3 .live-demo__qr img {
+      height: 64px;
+    }
+
     .page-3 .footer-note {
-      margin-top: 18px;
+      margin-top: 10px;
     }
 
     .page-number {
@@ -2211,6 +2293,16 @@
         min-height: calc((100vw - 24px) * 1.4142857);
         overflow: visible;
         aspect-ratio: auto;
+      }
+
+      .page-2 .page-content {
+        display: flex;
+        min-height: calc((100vw - 24px) * 1.4142857 - 54px);
+      }
+
+      .page-2 .content-section {
+        height: auto;
+        flex: 1;
       }
     }
 
@@ -2321,7 +2413,7 @@
       .page-1 .detail-list,
       .page-content .detail-list,
       .page-content .project-item dd,
-      .page-2 .ai-capability p {
+      .page-3 .ai-capability p {
         font-size: 13px;
         line-height: 1.7;
       }
@@ -2346,19 +2438,49 @@
 
       .page-content .job,
       .page-content .project-item,
-      .page-2 .ai-capability article {
+      .page-3 .ai-capability article {
         display: block;
       }
 
       .page-content .job-date,
       .page-content .project-item dt,
-      .page-2 .ai-capability h3 {
+      .page-3 .ai-capability h3 {
         margin-bottom: 7px;
       }
 
-      .page-2 .live-demo {
+      .page-3 .ai-capability {
+        display: block;
+      }
+
+      .page-3 .live-demo {
         display: block;
         grid-column: auto;
+      }
+
+      .page-3 .live-demo__actions {
+        display: flex;
+        width: 100%;
+        margin-top: 15px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .page-3 .live-demo__link {
+        align-self: center;
+        justify-self: auto;
+        margin-top: 0;
+        text-align: center;
+      }
+
+      .page-3 .live-demo__qr,
+      .page-3 .live-demo__qr img {
+        width: min(116px, 100%);
+      }
+
+      .page-3 .live-demo__qr img {
+        height: auto;
       }
 
       .featured-project .project-title,
@@ -2498,8 +2620,8 @@
       <div class="nav-actions">
         <nav class="nav-links" aria-label="简历分区">
           <a class="nav-link" href="#experience">经历</a>
-          <a class="nav-link" href="#capability">能力</a>
           <a class="nav-link" href="#project">项目</a>
+          <a class="nav-link" href="#capability">能力</a>
           <a class="nav-link" href="#education">教育</a>
         </nav>
         <button class="action" type="button" id="printResume" aria-label="打印网页简历">
@@ -2636,7 +2758,7 @@
     <article class="resume-page page-2" aria-label="简历第 2 页，共 3 页">
       <header class="page-continuation" aria-hidden="true">
         <strong>刁晓曼 · RESUME</strong>
-        <span>Experience / AI Practice</span>
+        <span>Experience / Continued</span>
       </header>
       <div class="page-content">
         <section class="content-section" aria-label="工作经历续">
@@ -2669,33 +2791,6 @@
           </div>
         </section>
 
-        <section class="content-section" id="capability" aria-labelledby="capability-heading">
-          <div class="section-heading">
-            <h2 id="capability-heading">个人 AI 能力</h2>
-            <span class="section-number">02 / AI PRACTICE</span>
-          </div>
-          <div class="ai-capability">
-            <article>
-              <h3>Agent 搭建</h3>
-              <p>豆包搜索助手：功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。</p>
-              <div class="live-demo" aria-label="在线工具演示">
-                <span class="live-demo__label">在线工具演示 / LIVE DEMO</span>
-                <span class="live-demo__copy">豆包搜索小助手 · 在线交互演示</span>
-                <div class="live-demo__actions">
-                  <a class="live-demo__link" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
-                  <a class="live-demo__qr" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开豆包搜索小助手在线演示">
-                    <img src="assets/doubao-search-assistant-qr.png" width="400" height="400" alt="豆包搜索小助手在线演示二维码">
-                    <span>扫码体验</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-            <article>
-              <h3>Skill 开发能力</h3>
-              <p>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。</p>
-            </article>
-          </div>
-        </section>
       </div>
       <span class="page-number" aria-hidden="true">2 / 3</span>
     </article>
@@ -2703,14 +2798,14 @@
     <article class="resume-page page-3" aria-label="简历第 3 页，共 3 页">
       <header class="page-continuation" aria-hidden="true">
         <strong>刁晓曼 · RESUME</strong>
-        <span>Featured Work / ImageSearch</span>
+        <span>Featured Work / AI Practice</span>
       </header>
       <div class="page-content">
         <section class="content-section featured-project" id="project" aria-labelledby="project-heading">
           <article class="project">
             <div class="section-heading">
               <h2 id="project-heading">重点项目</h2>
-              <span class="section-number">03 / FEATURED WORK</span>
+              <span class="section-number">02 / FEATURED WORK</span>
             </div>
             <div class="project-title">
               <p class="project-kicker">2025.3 - 至今 · 字节跳动</p>
@@ -2762,6 +2857,34 @@
               </dl>
             </div>
           </article>
+        </section>
+
+        <section class="content-section ai-section" id="capability" aria-labelledby="capability-heading">
+          <div class="section-heading">
+            <h2 id="capability-heading">个人 AI 能力</h2>
+            <span class="section-number">03 / AI PRACTICE</span>
+          </div>
+          <div class="ai-capability">
+            <article>
+              <h3>Agent 搭建</h3>
+              <p>豆包搜索助手：功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。</p>
+              <div class="live-demo" aria-label="在线工具演示">
+                <span class="live-demo__label">在线工具演示 / LIVE DEMO</span>
+                <span class="live-demo__copy">豆包搜索小助手 · 在线交互演示</span>
+                <div class="live-demo__actions">
+                  <a class="live-demo__link" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                  <a class="live-demo__qr" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开豆包搜索小助手在线演示">
+                    <img src="assets/doubao-search-assistant-qr.png" width="400" height="400" alt="豆包搜索小助手在线演示二维码">
+                    <span>扫码体验</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article>
+              <h3>Skill 开发能力</h3>
+              <p>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。</p>
+            </article>
+          </div>
         </section>
 
         <p class="footer-note">OPEN TO OPPORTUNITIES · BEIJING · AVAILABLE WITHIN ONE MONTH</p>
