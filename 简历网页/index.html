@@ -789,105 +789,6 @@
       }
     }
 
-    @page {
-      size: A4;
-      margin: 12mm;
-    }
-
-    @media print {
-      :root {
-        --paper: #fff;
-        --paper-deep: #fff;
-        --white: #fff;
-      }
-
-      html,
-      body {
-        background: #fff;
-        color: #111;
-        font-size: 9.2pt;
-        line-height: 1.55;
-      }
-
-      .topbar,
-      .skip-link {
-        display: none !important;
-      }
-
-      .resume {
-        width: 100%;
-        margin: 0;
-        border: 0;
-        box-shadow: none;
-        animation: none;
-      }
-
-      .hero {
-        padding: 8mm 8mm 6mm;
-      }
-
-      h1 {
-        font-size: 32pt;
-      }
-
-      .role {
-        font-size: 15pt;
-      }
-
-      .hero__lead {
-        font-size: 10pt;
-      }
-
-      .layout {
-        grid-template-columns: 30% 70%;
-      }
-
-      .sidebar {
-        padding: 8mm 6mm 10mm 8mm;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .sidebar__inner {
-        position: static;
-      }
-
-      .main-content {
-        padding: 8mm 8mm 10mm;
-      }
-
-      .content-section + .content-section {
-        margin-top: 8mm;
-        padding-top: 7mm;
-      }
-
-      .job,
-      .project,
-      .ai-capability article,
-      .sidebar section {
-        break-inside: avoid;
-      }
-
-      .job + .job {
-        margin-top: 6mm;
-        padding-top: 6mm;
-      }
-
-      .project {
-        margin: 0;
-        padding: 5mm;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .footer-note {
-        display: none;
-      }
-
-      a {
-        text-decoration: none;
-      }
-    }
   </style>
   <style id="editorial-redesign">
     :root {
@@ -1292,9 +1193,11 @@
       margin: 0;
       padding: 0;
       border: 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
       background: transparent;
+    }
+
+    .project-title {
+      border-top: 1px solid var(--line);
     }
 
     .project-kicker {
@@ -1394,21 +1297,17 @@
       color: var(--orange);
     }
 
-    .project-grid {
-      display: block;
-      margin: 0;
-    }
-
     .project-item {
       display: grid;
       grid-template-columns: 142px minmax(0, 1fr);
       gap: 28px;
+      margin: 0;
       padding: 13px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .project-item:last-child {
-      border-bottom: 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .project-item dt {
@@ -1653,41 +1552,289 @@
       }
     }
 
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
     @media print {
       :root {
+        --paper: #fff;
+        --paper-deep: #fff;
+        --white: #fff;
         --rail: 30%;
+      }
+
+      html,
+      body {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        overflow: visible;
+        background: #fff;
+        color: #111;
+        font-size: 8.7pt;
+        line-height: 1.48;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        transition: none !important;
+      }
+
+      .topbar,
+      .skip-link,
+      .footer-note {
+        display: none !important;
       }
 
       .resume {
         width: 100%;
+        max-width: none;
         margin: 0;
+        overflow: visible;
+        border: 0;
+        background: #fff;
       }
 
       .hero {
-        grid-template-columns: 55% 45%;
-        gap: 5mm 7mm;
-        padding: 5mm 0 4mm;
+        display: grid;
+        grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+        gap: 3.5mm 6mm;
+        padding: 3mm 0 4mm;
+        break-inside: avoid;
       }
 
       h1 {
-        font-size: 38pt;
+        font-size: 36pt;
       }
 
       .role {
-        font-size: 14pt;
+        font-size: 13pt;
+      }
+
+      .hero__lead {
+        font-size: 9pt;
+        line-height: 1.55;
+      }
+
+      .quick-facts {
+        font-size: 7.7pt;
+      }
+
+      .layout {
+        display: block;
+        width: 100%;
+      }
+
+      .sidebar,
+      .main-content,
+      .hero > *,
+      .job > *,
+      .project-item > *,
+      .ai-capability article > * {
+        min-width: 0;
       }
 
       .sidebar {
-        padding: 6mm 5mm 8mm 0;
+        float: left;
+        order: 0;
+        width: 30%;
+        padding: 5mm 4.5mm 6mm 0;
+        background: #fff;
+      }
+
+      .sidebar__inner {
+        position: static;
+        top: auto;
       }
 
       .main-content {
-        padding: 6mm 0 8mm 6mm;
+        order: 0;
+        margin-left: 30%;
+        padding: 5mm 0 6mm 5mm;
+        border-left: .3mm solid var(--line);
+      }
+
+      .sidebar section {
+        break-inside: avoid;
+      }
+
+      .sidebar section + section {
+        margin-top: 5mm;
+        padding-top: 3.5mm;
+      }
+
+      .section-label {
+        margin-bottom: 2.5mm;
       }
 
       .content-section + .content-section {
-        margin-top: 6mm;
-        padding-top: 5mm;
+        margin-top: 4.5mm;
+        padding-top: 3.5mm;
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: 31mm minmax(0, 1fr);
+        gap: 5mm;
+        margin-bottom: 3.5mm;
+        break-inside: avoid;
+        break-after: avoid-page;
+      }
+
+      .section-heading h2 {
+        font-size: 22pt;
+      }
+
+      h2,
+      h3,
+      dt {
+        break-after: avoid;
+      }
+
+      p,
+      li,
+      dd {
+        orphans: 3;
+        widows: 3;
+      }
+
+      .job {
+        display: grid;
+        grid-template-columns: 31mm minmax(0, 1fr);
+        column-gap: 5mm;
+        padding: 2.5mm 0 3mm;
+        break-inside: auto;
+      }
+
+      .job + .job {
+        margin-top: 0;
+        padding-top: 2.5mm;
+      }
+
+      .job-date,
+      .job h3 {
+        break-inside: avoid;
+      }
+
+      .job h3 {
+        margin-bottom: 2mm;
+        font-size: 12pt;
+      }
+
+      .detail-list {
+        font-size: 8.5pt;
+        line-height: 1.52;
+      }
+
+      .detail-list li + li,
+      .summary-list li + li {
+        margin-top: 1mm;
+      }
+
+      .project {
+        display: block;
+        margin: 0;
+        padding: 0;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      #project,
+      .project-item {
+        break-before: auto;
+        page-break-before: auto;
+      }
+
+      .project-title {
+        break-inside: avoid;
+      }
+
+      .project-kicker {
+        padding-top: 2.5mm;
+        break-after: avoid-page;
+      }
+
+      .project h3 {
+        margin-bottom: 2mm;
+        font-size: 18pt;
+      }
+
+      .project-intro {
+        padding-bottom: 3mm;
+      }
+
+      .live-demo {
+        break-inside: avoid;
+      }
+
+      .project-item,
+      .ai-capability article {
+        display: grid;
+        grid-template-columns: 31mm minmax(0, 1fr);
+        gap: 5mm;
+      }
+
+      .project-item {
+        padding: 2.2mm 0;
+        break-inside: auto;
+      }
+
+      .project-intro + .project-item {
+        break-before: avoid-page;
+        page-break-before: avoid;
+      }
+
+      #project > .project-item:nth-of-type(3) {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .ai-capability article {
+        padding: 2mm 0;
+        break-inside: auto;
+      }
+
+      .live-demo {
+        grid-column: 2;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1mm 4mm;
+        margin-top: 1.5mm;
+        padding-top: 1.5mm;
+      }
+
+      .live-demo__link {
+        min-height: 0;
+      }
+
+      .live-demo__actions {
+        gap: 3mm;
+      }
+
+      .live-demo__qr,
+      .live-demo__qr img {
+        width: 22mm;
+      }
+
+      .live-demo__qr img {
+        height: 22mm;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a[href]::after {
+        content: none !important;
       }
     }
   </style>
@@ -1856,60 +2003,59 @@
         </section>
 
         <section class="content-section" id="project" aria-labelledby="project-heading">
-          <div class="section-heading">
-            <h2 id="project-heading">重点项目</h2>
-            <span class="section-number">02 / FEATURED WORK</span>
-          </div>
-
           <article class="project">
-            <p class="project-kicker">2025.3 - 至今 · 字节跳动</p>
-            <h3>豆包大模型评测专家 - 文搜图</h3>
+            <div class="section-heading">
+              <h2 id="project-heading">重点项目</h2>
+              <span class="section-number">02 / FEATURED WORK</span>
+            </div>
+            <div class="project-title">
+              <p class="project-kicker">2025.3 - 至今 · 字节跳动</p>
+              <h3>豆包大模型评测专家 - 文搜图</h3>
+            </div>
             <p class="project-intro">
               豆包文搜图工具（ImageSearch）主要在富媒体混排（图文混排）、超能 PPT 等场景中，出于呈现实体外观或配图排版的需要，由模型拆出尽可能前置消歧的搜索词（Query），调用搜索工具出图。目标是给用户参考实体样子，并匹配最适合插入当前排版、最美观的图片。
             </p>
-            <dl class="project-grid">
-              <div class="project-item">
+            <dl class="project-item">
                 <dt>数据标注与生产</dt>
                 <dd>主导 <span class="highlight-number">20+</span> 垂直场景标注项目，累计完成 <span class="highlight-number">2.45 万条</span>数据标注；人均日产能从 2 条提升至 3 条，提升 <span class="highlight-number">150%</span>。</dd>
-              </div>
-              <div class="project-item">
-                <dt>质量</dt>
-                <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
-              </div>
-              <div class="project-item">
-                <dt>交付</dt>
-                <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
-              </div>
-              <div class="project-item">
-                <dt>评估集建设</dt>
-                <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
-              </div>
-              <div class="project-item">
-                <dt>模型 / 策略效果</dt>
-                <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
-              </div>
-              <div class="project-item">
-                <dt>badcase 治理</dt>
-                <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
-              </div>
-              <div class="project-item">
-                <dt>规则 / 文档</dt>
-                <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
-              </div>
-              <div class="project-item">
-                <dt>工具 / 平台</dt>
-                <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
-              </div>
-              <div class="project-item">
-                <dt>团队协作</dt>
-                <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
-              </div>
-              <div class="project-item">
-                <dt>人员与团队管理</dt>
-                <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
-              </div>
             </dl>
           </article>
+          <dl class="project-item">
+                <dt>质量</dt>
+                <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>交付</dt>
+                <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>评估集建设</dt>
+                <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>模型 / 策略效果</dt>
+                <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>badcase 治理</dt>
+                <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>规则 / 文档</dt>
+                <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>工具 / 平台</dt>
+                <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>团队协作</dt>
+                <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
+          </dl>
+          <dl class="project-item">
+                <dt>人员与团队管理</dt>
+                <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
+          </dl>
         </section>
 
         <section class="content-section" id="capability" aria-labelledby="capability-heading">
