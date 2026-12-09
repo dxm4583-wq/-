@@ -1491,8 +1491,31 @@
       const tableCount = document.getElementById("tableCount");
       const toastStack = document.getElementById("toastStack");
       const running = new Set();
+      const scoreImageUrl = new URL(
+        "assets/preset-image-score-seagull.png?v=image-score-fix-1",
+        window.location.href
+      ).href;
+      const scoreImageFallbackUrl = new URL(
+        "assets/preset-image-score-seagull.jpg?v=image-score-fallback-1",
+        window.location.href
+      ).href;
       let lastFocused = null;
       let matrixLastFocused = null;
+
+      const scoreImagePreload = new Image();
+      scoreImagePreload.src = scoreImageUrl;
+
+      function bindScoreImage(image) {
+        if (!image || image.dataset.scoreImageBound === "true") return;
+        image.dataset.scoreImageBound = "true";
+        image.addEventListener("error", () => {
+          if (image.dataset.scoreImageFallback === "true") return;
+          image.dataset.scoreImageFallback = "true";
+          image.src = scoreImageFallbackUrl;
+        });
+      }
+
+      bindScoreImage(imageViewerImage);
 
       const mappings = [
         ["商品", "苏砚辞", "宋云舒"], ["交通", "陆知遥", "程屿安"],
@@ -1751,6 +1774,7 @@
           </div>`;
         ensureButtonLabels(article);
         chatContent.appendChild(article);
+        article.querySelectorAll("[data-score-image]").forEach(bindScoreImage);
         scrollBottom();
         return article;
       }
@@ -1996,7 +2020,7 @@
             <div class="score-task-body">
               <div class="score-task-grid">
                 <button class="score-image-button" data-open-score-image aria-label="放大查看预配置评估图片">
-                  <img src="assets/preset-image-score-seagull.jpg" alt="预配置评估图片：不露脸男生背影站在明亮的山水湖湾前，画面无海鸥">
+                  <img src="${scoreImageUrl}" data-score-image loading="eager" decoding="sync" alt="预配置评估图片：不露脸男生背影站在明亮的山水湖湾前，画面无海鸥">
                   <span class="score-image-caption">点击查看原图 · 500 × 500</span>
                 </button>
                 <div class="score-task-copy">
@@ -2248,7 +2272,8 @@
         matrixLastFocused = document.activeElement;
         matrixViewerTitle.textContent = "预配置评估图片";
         imageViewerHint.textContent = "原始尺寸 500 × 500 · 完整比例展示";
-        imageViewerImage.src = "assets/preset-image-score-seagull.jpg";
+        delete imageViewerImage.dataset.scoreImageFallback;
+        imageViewerImage.src = scoreImageUrl;
         imageViewerImage.alt = "预配置评估图片：不露脸男生背影站在明亮的山水湖湾前，画面无海鸥";
         imageViewerImage.style.width = "500px";
         matrixViewer.classList.add("open");
