@@ -2189,7 +2189,7 @@
     }
 
     #capability .project-group__items {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .featured-project .project-group .project-item {
@@ -2209,7 +2209,7 @@
     @media (min-width: 681px) {
       .project-group--data .project-item:nth-child(odd),
       .project-group:not(.project-group--data):not(#capability) .project-item:first-child,
-      #capability .project-item:not(:nth-child(3n)) {
+      #capability .project-item:not(:last-child) {
         border-right: 1px solid var(--line-soft);
       }
 
@@ -2946,16 +2946,12 @@
                 </div>
                 <div class="project-group__items">
                   <dl class="project-item">
-                    <dt>工具 / 平台</dt>
-                    <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
-                  </dl>
-                  <dl class="project-item">
                     <dt>Agent 搭建</dt>
                     <dd>豆包搜索助手：功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。</dd>
                   </dl>
                   <dl class="project-item">
                     <dt>Skill 开发能力</dt>
-                    <dd>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。</dd>
+                    <dd>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
                   </dl>
                 </div>
                 <div class="live-demo" aria-label="在线工具演示">
