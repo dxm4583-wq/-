@@ -2131,9 +2131,11 @@
       line-height: 1.45;
     }
 
-    .featured-project .project h3 {
+    .featured-project .project-name {
       margin: 0;
       font-size: 23px;
+      font-weight: 800;
+      line-height: 1.2;
     }
 
     .featured-project .project-intro {
@@ -2143,77 +2145,87 @@
       line-height: 1.62;
     }
 
-    .featured-project .project-grid {
+    .project-groups {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0;
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line-soft);
+      gap: 14px;
     }
 
-    .featured-project .project-item {
+    .project-group {
+      border: 1px solid var(--line);
+      border-top-width: 3px;
+      background: #fff;
+    }
+
+    .project-group--data {
+      grid-column: 1 / -1;
+    }
+
+    .project-group__heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0;
+      padding: 8px 11px 7px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-group__index {
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .project-group__heading h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .project-group__items {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .project-group--data .project-group__items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-project .project-group .project-item {
       display: block;
-      min-height: 106px;
-      padding: 12px 14px 11px;
-      border-right: 1px solid var(--line-soft);
+      min-height: 0;
+      padding: 9px 11px 8px;
+      border-right: 0;
       border-bottom: 1px solid var(--line-soft);
       break-inside: avoid;
     }
 
-    .featured-project .project-item dt {
+    .project-group--data .project-item:nth-child(odd) {
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .project-group__items .project-item:last-child,
+    .project-group--data .project-item:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
+    }
+
+    .featured-project .project-group .project-item dt {
       margin: 0 0 6px;
       padding-left: 8px;
-      font-size: 11.5px;
+      font-size: 10.5px;
       line-height: 1.4;
     }
 
-    .featured-project .project-item dd {
+    .featured-project .project-group .project-item dd {
       margin: 0;
-      font-size: 11.5px;
-      line-height: 1.58;
-    }
-
-    .page-2 .ai-section {
-      margin-top: 16px;
-      padding-top: 13px;
-      border-top: 2px solid var(--ink);
-    }
-
-    .page-2 .ai-section .section-heading {
-      margin-bottom: 9px;
-    }
-
-    .page-2 .ai-section .section-heading h2 {
-      font-size: 22px;
-    }
-
-    .page-2 .ai-capability {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line-soft);
-    }
-
-    .page-2 .ai-capability article {
-      display: block;
-      padding: 10px 12px;
-      border-right: 1px solid var(--line-soft);
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .page-2 .ai-capability h3 {
-      margin-bottom: 4px;
-      font-size: 11.5px;
-    }
-
-    .page-2 .ai-capability p {
       font-size: 10.5px;
       line-height: 1.48;
     }
 
     .page-2 .live-demo {
       display: grid;
+      grid-column: auto;
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-rows: auto auto;
       column-gap: 10px;
@@ -2395,8 +2407,7 @@
       .page-1 .education,
       .page-1 .detail-list,
       .page-content .detail-list,
-      .page-content .project-item dd,
-      .page-2 .ai-capability p {
+      .page-content .project-item dd {
         font-size: 13px;
         line-height: 1.7;
       }
@@ -2420,19 +2431,13 @@
       }
 
       .page-content .job,
-      .page-content .project-item,
-      .page-2 .ai-capability article {
+      .page-content .project-item {
         display: block;
       }
 
       .page-content .job-date,
-      .page-content .project-item dt,
-      .page-2 .ai-capability h3 {
+      .page-content .project-item dt {
         margin-bottom: 7px;
-      }
-
-      .page-2 .ai-capability {
-        display: block;
       }
 
       .page-2 .live-demo {
@@ -2467,7 +2472,8 @@
       }
 
       .featured-project .project-title,
-      .featured-project .project-grid {
+      .project-groups,
+      .project-group--data .project-group__items {
         display: block;
       }
 
@@ -2479,9 +2485,27 @@
         margin-bottom: 7px;
       }
 
-      .featured-project .project-item {
+      .featured-project .project-group .project-item {
         min-height: 0;
         padding: 15px 13px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .project-group + .project-group {
+        margin-top: 16px;
+      }
+
+      .project-group__items .project-item:last-child {
+        border-bottom: 0;
+      }
+
+      .project-group__heading {
+        padding: 11px 13px 10px;
+      }
+
+      .project-group__heading h3 {
+        font-size: 17px;
       }
 
       .live-demo__label,
@@ -2817,82 +2841,101 @@
             </div>
             <div class="project-title">
               <p class="project-kicker">2025.3 - 至今 · 字节跳动</p>
-              <h3>豆包大模型评测专家 - 文搜图</h3>
+              <p class="project-name">豆包大模型评测专家 - 文搜图</p>
             </div>
             <p class="project-intro">
               豆包文搜图工具（ImageSearch）主要在富媒体混排（图文混排）、超能 PPT 等场景中，出于呈现实体外观或配图排版的需要，由模型拆出尽可能前置消歧的搜索词（Query），调用搜索工具出图。目标是给用户参考实体样子，并匹配最适合插入当前排版、最美观的图片。
             </p>
-            <div class="project-grid" aria-label="重点项目十项成果">
-              <dl class="project-item">
-                <dt>数据标注与生产</dt>
-                <dd>主导 <span class="highlight-number">20+</span> 垂直场景标注项目，累计完成 <span class="highlight-number">2.45 万条</span>数据标注；人均日产能从 2 条提升至 3 条，提升 <span class="highlight-number">150%</span>。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>质量</dt>
-                <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>交付</dt>
-                <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>评估集建设</dt>
-                <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>模型 / 策略效果</dt>
-                <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>badcase 治理</dt>
-                <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>规则 / 文档</dt>
-                <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>工具 / 平台</dt>
-                <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>团队协作</dt>
-                <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
-              </dl>
-              <dl class="project-item">
-                <dt>人员与团队管理</dt>
-                <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
-              </dl>
+            <div class="project-groups" aria-label="重点项目三类成果">
+              <section class="project-group project-group--data" aria-labelledby="project-data-heading">
+                <div class="project-group__heading">
+                  <span class="project-group__index" aria-hidden="true">01</span>
+                  <h3 id="project-data-heading">数据标注与生产</h3>
+                </div>
+                <div class="project-group__items">
+                  <dl class="project-item">
+                    <dt>项目生产</dt>
+                    <dd>主导 <span class="highlight-number">20+</span> 垂直场景标注项目，累计完成 <span class="highlight-number">2.45 万条</span>数据标注；人均日产能从 2 条提升至 3 条，提升 <span class="highlight-number">150%</span>。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>质量</dt>
+                    <dd>搭建标注质检流程，标注准确率从 <span class="highlight-number">75% 提升至 95%</span>，返工率下降 10 个百分点。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>交付</dt>
+                    <dd>负责 <span class="highlight-number">70+</span> 个标注项目交付，按期交付率 <span class="highlight-number">100%</span>。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>评估集建设</dt>
+                    <dd>搭建 <span class="highlight-number">10+</span> 垂直搜索评估集，成为团队通用评测基准。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>模型 / 策略效果</dt>
+                    <dd>通过数据优化推动豆包搜索模型迭代，Top1 准确率提升 <span class="highlight-number">15%</span>，badcase 率下降 <span class="highlight-number">80%</span>。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>badcase 治理</dt>
+                    <dd>建立 badcase 分析机制，累计定位并修复 <span class="highlight-number">10+</span> 类搜索 badcase，拆 case 抛弃率下降 <span class="highlight-number">90%</span>。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>规则 / 文档</dt>
+                    <dd>输出 5 份标注规范 / SOP，深度参与文搜图评估标准从 v1.0 → v2.3 → v3.0 的全流程迭代。</dd>
+                  </dl>
+                </div>
+              </section>
+
+              <section class="project-group" aria-labelledby="project-team-heading">
+                <div class="project-group__heading">
+                  <span class="project-group__index" aria-hidden="true">02</span>
+                  <h3 id="project-team-heading">人员与团队管理</h3>
+                </div>
+                <div class="project-group__items">
+                  <dl class="project-item">
+                    <dt>团队协作</dt>
+                    <dd>跨 3 个团队协作（算法 / 产品 / 外商），推动 <span class="highlight-number">10+</span> 个联合项目落地。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>团队管理</dt>
+                    <dd>管理 <span class="highlight-number">20+ 人</span>中文及海外评估团队，负责人力配置、任务分发、培训质检及产能管理；负责 POC / 实习生带教及评估人员入项培训。</dd>
+                  </dl>
+                </div>
+              </section>
+
+              <section class="project-group" id="capability" aria-labelledby="project-ai-heading">
+                <div class="project-group__heading">
+                  <span class="project-group__index" aria-hidden="true">03</span>
+                  <h3 id="project-ai-heading">AI 能力（Vibe Coding）</h3>
+                </div>
+                <div class="project-group__items">
+                  <dl class="project-item">
+                    <dt>工具 / 平台</dt>
+                    <dd>产出 <span class="highlight-number">20+</span> 标注提效 Skill 落地，减少重复人工操作 <span class="highlight-number">10+ 小时 / 周</span>。</dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>Agent 搭建</dt>
+                    <dd>
+                      豆包搜索助手：功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。
+                      <div class="live-demo" aria-label="在线工具演示">
+                        <span class="live-demo__label">在线工具演示 / LIVE DEMO</span>
+                        <span class="live-demo__copy">豆包搜索小助手 · 在线交互演示</span>
+                        <div class="live-demo__actions">
+                          <a class="live-demo__link" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                          <a class="live-demo__qr" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开豆包搜索小助手在线演示">
+                            <img src="assets/doubao-search-assistant-qr.png" width="400" height="400" alt="豆包搜索小助手在线演示二维码">
+                            <span>扫码体验</span>
+                          </a>
+                        </div>
+                      </div>
+                    </dd>
+                  </dl>
+                  <dl class="project-item">
+                    <dt>Skill 开发能力</dt>
+                    <dd>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。</dd>
+                  </dl>
+                </div>
+              </section>
             </div>
           </article>
-        </section>
-
-        <section class="content-section ai-section" id="capability" aria-labelledby="capability-heading">
-          <div class="section-heading">
-            <h2 id="capability-heading">个人 AI 能力</h2>
-            <span class="section-number">03 / AI PRACTICE</span>
-          </div>
-          <div class="ai-capability">
-            <article>
-              <h3>Agent 搭建</h3>
-              <p>豆包搜索助手：功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。</p>
-              <div class="live-demo" aria-label="在线工具演示">
-                <span class="live-demo__label">在线工具演示 / LIVE DEMO</span>
-                <span class="live-demo__copy">豆包搜索小助手 · 在线交互演示</span>
-                <div class="live-demo__actions">
-                  <a class="live-demo__link" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
-                  <a class="live-demo__qr" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开豆包搜索小助手在线演示">
-                    <img src="assets/doubao-search-assistant-qr.png" width="400" height="400" alt="豆包搜索小助手在线演示二维码">
-                    <span>扫码体验</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-            <article>
-              <h3>Skill 开发能力</h3>
-              <p>具备自动贴图、格式转换、JSON 拆分等提效 Skill 的设计与落地能力。</p>
-            </article>
-          </div>
         </section>
 
         <p class="footer-note">OPEN TO OPPORTUNITIES · BEIJING · AVAILABLE WITHIN ONE MONTH</p>
