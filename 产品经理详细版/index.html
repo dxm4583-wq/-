@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="刁晓曼的产品经理网页简历：7 年经验，聚焦商家与商业化履约平台、CRM 与电商后台，并具备大模型评测与 AI 工具落地能力。">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>刁晓曼｜产品经理 · B 端产品 / 商业化履约</title>
+  <style>
+    :root {
+      --paper: #fff;
+      --bg: #ececea;
+      --ink: #090909;
+      --ink-soft: #474747;
+      --muted: #6b6b6b;
+      --line: #111;
+      --line-soft: #d4d4d4;
+      --orange: #c53a00;
+      --content: 840px;
+      --rail: 198px;
+      --page-w: 840px;
+      --page-h: 1188px;
+    }
+
+    * {
+      box-sizing: border-box;
+      letter-spacing: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+        "Noto Sans CJK SC", "SimHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 7px 11px;
+      color: #fff;
+      background: var(--ink);
+      transform: translateY(-180%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #d2d2cf;
+      background: rgba(236, 236, 234, .96);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar__inner {
+      width: min(calc(100% - 32px), var(--content));
+      min-height: 54px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      font-size: 14px;
+    }
+
+    .brand span {
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .nav-actions,
+    .nav-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-actions {
+      gap: 5px;
+    }
+
+    .nav-links {
+      gap: 0;
+      margin-right: 12px;
+    }
+
+    .nav-link,
+    .action {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+    }
+
+    .nav-link {
+      padding: 6px 11px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="true"] {
+      color: var(--orange);
+    }
+
+    .action {
+      gap: 7px;
+      padding: 6px 10px;
+      color: var(--ink);
+      border-color: var(--ink);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .action:hover {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .resume {
+      width: auto;
+      margin: 0;
+      animation: editorial-in .45s ease-out both;
+    }
+
+    .resume-page {
+      position: relative;
+      width: min(calc(100% - 32px), var(--page-w));
+      height: var(--page-h);
+      margin: 24px auto 30px;
+      overflow: hidden;
+      border: 1px solid #d8d8d4;
+      background: var(--paper);
+      box-shadow: 0 18px 52px rgba(18, 18, 16, .11);
+    }
+
+    .resume-page:first-child {
+      margin-top: 24px;
+    }
+
+    .resume-page:last-child {
+      margin-bottom: 72px;
+    }
+
+    .page-canvas {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .page-number {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      z-index: 2;
+      color: #8a8a84;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .eyebrow,
+    .section-label,
+    .section-number,
+    .project-kicker,
+    .job-date,
+    .page-continuation,
+    .subsection-title,
+    .demo-label {
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Page 1 ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 2px 26px;
+      padding: 26px 32px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      grid-column: 1 / -1;
+      margin: 0 0 8px;
+      color: var(--orange);
+      font-size: 9.5px;
+    }
+
+    h1 {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+      margin: 0;
+      align-self: end;
+      font-family: "SimHei", "Microsoft YaHei UI", sans-serif;
+      font-size: 52px;
+      line-height: .92;
+      font-weight: 900;
+    }
+
+    .role {
+      grid-column: 1;
+      grid-row: 4;
+      margin: 4px 0 0;
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .current-company {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      margin: 0;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .hero__lead {
+      grid-column: 2;
+      grid-row: 3;
+      margin: 4px 0 0;
+      color: var(--ink);
+      font-size: 9.6px;
+      line-height: 1.55;
+    }
+
+    .hero__lead strong {
+      color: var(--orange);
+    }
+
+    .quick-facts {
+      grid-column: 2;
+      grid-row: 4;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin: 5px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line-soft);
+      color: var(--ink-soft);
+      font-size: 9px;
+      list-style: none;
+    }
+
+    .quick-facts li {
+      padding: 3px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .sidebar {
+      min-height: 0;
+      padding: 20px 16px 30px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .sidebar section + section {
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .section-label {
+      margin: 0 0 8px;
+      color: var(--orange);
+      font-size: 9px;
+      line-height: 1.3;
+    }
+
+    .section-label span {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--ink);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5px;
+    }
+
+    .contact-list,
+    .summary-list,
+    .intent-list,
+    .skills,
+    .detail-list,
+    .numbered-list,
+    .result-list,
+    .case-list,
+    .case-sub {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li + li {
+      margin-top: 3px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 22px;
+      color: var(--ink-soft);
+      font-size: 9.6px;
+      transition: color .16s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--orange);
+    }
+
+    .intent-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 8px;
+    }
+
+    .intent-list li {
+      padding: 4px 6px;
+      border-left: 2px solid var(--orange);
+      background: #f5f5f2;
+      font-size: 9.6px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .intent-list small {
+      display: block;
+      color: var(--muted);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .summary-list {
+      font-size: 9.7px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    .summary-list li {
+      position: relative;
+      padding-left: 11px;
+    }
+
+    .summary-list li + li {
+      margin-top: 5px;
+    }
+
+    .summary-list li::before,
+    .detail-list li::before {
+      content: "▪";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--orange);
+    }
+
+    .summary-list strong {
+      color: var(--ink);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 8px;
+    }
+
+    .skills li {
+      padding: 3px 0;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink-soft);
+      font-size: 9.3px;
+      line-height: 1.35;
+    }
+
+    .education strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 10.5px;
+    }
+
+    .education span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 9.3px;
+      line-height: 1.45;
+    }
+
+    .main-content {
+      min-width: 0;
+      padding: 20px 24px 34px 20px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 102px minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      grid-column: 2;
+      margin: 0;
+      font-family: inherit;
+      font-size: 25px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .section-number {
+      grid-column: 1;
+      grid-row: 1;
+      color: var(--orange);
+      font-size: 9px;
+      line-height: 1.45;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 17px 18px;
+    }
+
+    .job {
+      padding-top: 9px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .job-date {
+      margin: 0 0 4px;
+      color: var(--orange);
+      font-size: 8.8px;
+    }
+
+    .job h3 {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      line-height: 1.32;
+    }
+
+    .job h3 span {
+      display: block;
+      margin-top: 1px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .detail-list {
+      font-size: 10.1px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    .detail-list li {
+      position: relative;
+      padding-left: 11px;
+    }
+
+    .detail-list li + li {
+      margin-top: 3px;
+    }
+
+    .detail-list strong {
+      color: var(--ink);
+    }
+
+    .num {
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-weight: 800;
+    }
+
+    .project-index {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-index__title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .project-index__title span:last-child {
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .project-index__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-index__list li {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 7px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .project-index__list time {
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 8.2px;
+      font-weight: 800;
+    }
+
+    /* ---------- Continuation pages ---------- */
+    .page-continuation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 15px 32px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--orange);
+      font-size: 8.5px;
+      letter-spacing: .05em;
+    }
+
+    .page-continuation strong {
+      color: var(--ink);
+      font-size: 9.5px;
+    }
+
+    .page-content {
+      flex: 1;
+      min-height: 0;
+      padding: 19px 32px 34px;
+    }
+
+    .page-content .section-heading {
+      margin-bottom: 11px;
+    }
+
+    .page-content .section-heading h2 {
+      font-size: 27px;
+    }
+
+    .project-block {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-block + .project-block {
+      margin-top: 16px;
+    }
+
+    .project-head {
+      display: grid;
+      grid-template-columns: 102px minmax(0, 1fr);
+      align-items: end;
+      gap: 16px;
+      padding-bottom: 7px;
+    }
+
+    .project-kicker {
+      margin: 0;
+      color: var(--orange);
+      font-size: 9.2px;
+      line-height: 1.45;
+    }
+
+    .project-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .project-role {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 9.8px;
+      font-weight: 700;
+    }
+
+    .project-intro {
+      margin: 0 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink-soft);
+      font-size: 10.4px;
+      line-height: 1.58;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .fact {
+      display: grid;
+      grid-template-columns: 102px minmax(0, 1fr);
+      gap: 16px;
+      font-size: 10.2px;
+      line-height: 1.55;
+    }
+
+    .fact dt {
+      padding-left: 8px;
+      border-left: 2px solid var(--orange);
+      font-size: 9.8px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .fact dd {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .fact dd ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fact dd li {
+      position: relative;
+      padding-left: 10px;
+    }
+
+    .fact dd li + li {
+      margin-top: 2px;
+    }
+
+    .fact dd li::before {
+      content: "▪";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--orange);
+    }
+
+    .subsection {
+      margin-top: 6px;
+    }
+
+    .subsection-title {
+      margin: 0 0 4px;
+      color: var(--orange);
+      font-size: 8.6px;
+      line-height: 1.35;
+    }
+
+    .subsection-title span {
+      color: var(--ink);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      text-transform: none;
+    }
+
+    .numbered-list {
+      font-size: 10.2px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      counter-reset: item;
+    }
+
+    .numbered-list li {
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .numbered-list li + li {
+      margin-top: 4px;
+    }
+
+    .numbered-list li::before {
+      counter-increment: item;
+      content: counter(item);
+      position: absolute;
+      top: 1px;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--line-soft);
+      color: var(--orange);
+      font-family: Consolas, monospace;
+      font-size: 7.5px;
+      font-weight: 800;
+      line-height: 10px;
+      text-align: center;
+    }
+
+    .numbered-list strong,
+    .result-list strong,
+    .case-list strong {
+      color: var(--ink);
+    }
+
+    .result-list {
+      display: grid;
+      gap: 4px;
+      font-size: 10.1px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    .result-list--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+    }
+
+    .result-list li {
+      position: relative;
+      padding-left: 11px;
+    }
+
+    .result-list li::before {
+      content: "✓";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .case-list {
+      font-size: 10.2px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .case-list > li {
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .case-list > li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .case-sub {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 12px;
+      margin-top: 3px;
+    }
+
+    .case-sub li {
+      position: relative;
+      padding-left: 8px;
+      font-size: 9.8px;
+      line-height: 1.5;
+    }
+
+    .case-sub li::before {
+      content: "·";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .live-demo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .live-demo__info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .demo-label {
+      display: block;
+      color: var(--orange);
+      font-size: 8.6px;
+      line-height: 1.35;
+    }
+
+    .demo-copy {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 9.8px;
+      line-height: 1.4;
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 2px 0;
+      border-bottom: 2px solid var(--orange);
+      color: var(--orange);
+      font-size: 10.2px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: color .16s ease, border-color .16s ease;
+    }
+
+    .demo-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .demo-qr {
+      display: grid;
+      width: 66px;
+      gap: 2px;
+      color: var(--ink);
+      font-size: 7.8px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .demo-qr img {
+      display: block;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .demo-qr:hover {
+      color: var(--orange);
+    }
+
+    /* ---------- Page 4 blocks ---------- */
+    .page-section {
+      margin-top: 15px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+    }
+
+    .education-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 4px 18px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--orange);
+    }
+
+    .education-card strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .education-card span {
+      color: var(--ink-soft);
+      font-size: 9.5px;
+    }
+
+    .education-card time {
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .impact-card {
+      padding: 9px 11px;
+      background: #fff;
+    }
+
+    .impact-card strong {
+      display: block;
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .impact-card span {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-soft);
+      font-size: 8.7px;
+      line-height: 1.4;
+    }
+
+    .footer-note {
+      margin: 14px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    @keyframes editorial-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .resume-page,
+      .resume-page:first-child,
+      .resume-page:last-child {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      .page-canvas {
+        position: static;
+        overflow: visible;
+      }
+
+      .timeline {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 96px;
+      }
+
+      body {
+        background: var(--bg);
+        font-size: 13px;
+      }
+
+      .topbar__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        width: 100%;
+        gap: 4px 10px;
+        min-height: 88px;
+        padding: 8px 12px 6px;
+      }
+
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .nav-actions {
+        display: contents;
+      }
+
+      .nav-links {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        margin: 0;
+      }
+
+      .nav-link {
+        min-height: 28px;
+        padding: 4px 4px;
+        border-top: 1px solid #c9c9c5;
+        font-size: 10.5px;
+        text-align: center;
+      }
+
+      .action {
+        grid-column: 2;
+        grid-row: 1;
+        width: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0;
+      }
+
+      .action span {
+        display: none;
+      }
+
+      .resume-page,
+      .resume-page:first-child,
+      .resume-page:last-child {
+        width: calc(100% - 16px);
+        margin: 12px auto 18px;
+        border: 1px solid #d8d8d4;
+        box-shadow: 0 8px 24px rgba(18, 18, 16, .09);
+      }
+
+      .hero {
+        display: block;
+        padding: 30px 18px 24px;
+      }
+
+      .eyebrow {
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: clamp(50px, 16vw, 72px);
+      }
+
+      .role {
+        margin-top: 9px;
+        font-size: 19px;
+      }
+
+      .current-company {
+        margin-top: 18px;
+      }
+
+      .hero__lead {
+        margin-top: 10px;
+        font-size: 12px;
+      }
+
+      .quick-facts {
+        margin-top: 14px;
+        font-size: 11px;
+      }
+
+      .quick-facts li {
+        padding: 5px 0;
+      }
+
+      .layout {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-content {
+        order: 1;
+        padding: 30px 18px 38px;
+      }
+
+      .sidebar {
+        order: 2;
+        padding: 30px 18px 38px;
+        border-top: 1px solid var(--line);
+        border-right: 0;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading h2 {
+        margin-top: 6px;
+        font-size: 30px;
+      }
+
+      .section-number {
+        font-size: 10px;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .job h3 {
+        font-size: 15px;
+      }
+
+      .job h3 span,
+      .detail-list,
+      .summary-list,
+      .contact-link,
+      .skills li,
+      .education span,
+      .intent-list li {
+        font-size: 12.5px;
+      }
+
+      .job-date,
+      .section-label,
+      .section-label span {
+        font-size: 11px;
+      }
+
+      .summary-list li + li {
+        margin-top: 8px;
+      }
+
+      .sidebar section + section {
+        margin-top: 24px;
+        padding-top: 18px;
+      }
+
+      .page-continuation {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 14px 18px 9px;
+      }
+
+      .page-content {
+        padding: 24px 18px 40px;
+      }
+
+      .page-content .section-heading h2 {
+        font-size: 30px;
+      }
+
+      .project-head,
+      .fact {
+        display: block;
+      }
+
+      .project-kicker {
+        margin-bottom: 5px;
+        font-size: 10.5px;
+      }
+
+      .project-name {
+        font-size: 21px;
+      }
+
+      .project-role,
+      .project-intro,
+      .fact dt,
+      .fact dd,
+      .numbered-list,
+      .result-list,
+      .case-list,
+      .fact dd li,
+      .demo-copy {
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .fact dt {
+        margin-bottom: 5px;
+      }
+
+      .numbered-list li + li {
+        margin-top: 6px;
+      }
+
+      .result-list--two,
+      .case-sub {
+        grid-template-columns: 1fr;
+      }
+
+      .case-sub li {
+        font-size: 11.5px;
+      }
+
+      .project-block + .project-block {
+        margin-top: 24px;
+      }
+
+      .live-demo {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+
+      .demo-label,
+      .demo-copy {
+        font-size: 11px;
+      }
+
+      .demo-actions {
+        width: 100%;
+        margin: 6px 0 0;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .demo-link {
+        min-height: 32px;
+        font-size: 12px;
+      }
+
+      .demo-qr,
+      .demo-qr img {
+        width: 110px;
+      }
+
+      .demo-qr img {
+        height: 110px;
+      }
+
+      .demo-qr {
+        font-size: 9px;
+      }
+
+      .education-card {
+        display: block;
+      }
+
+      .education-card strong {
+        font-size: 16px;
+      }
+
+      .education-card span,
+      .education-card time {
+        display: block;
+        margin-top: 4px;
+        font-size: 11.5px;
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .impact-card strong {
+        font-size: 22px;
+      }
+
+      .impact-card span {
+        font-size: 10px;
+      }
+
+      .footer-note {
+        text-align: left;
+        font-size: 9px;
+        line-height: 1.5;
+      }
+
+      .project-index__list {
+        grid-template-columns: 1fr;
+      }
+
+      .project-index__list li {
+        font-size: 11px;
+      }
+
+      .project-index__title {
+        font-size: 10px;
+      }
+
+      .project-index__list time {
+        font-size: 9.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .resume {
+        animation: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar,
+      .skip-link {
+        display: none !important;
+      }
+
+      .resume {
+        display: block;
+        width: 210mm;
+        margin: 0;
+        animation: none;
+      }
+
+      .resume-page,
+      .resume-page:first-child,
+      .resume-page:last-child {
+        position: relative;
+        display: block;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        background: #fff;
+        box-shadow: none;
+        break-inside: avoid;
+        break-after: page;
+        page-break-inside: avoid;
+        page-break-after: always;
+      }
+
+      .resume-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .page-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 840px;
+        height: 1188px;
+        overflow: hidden;
+        transform: scale(.9449);
+        transform-origin: top left;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      a[href]::after {
+        content: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar" aria-label="页面导航">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="返回简历顶部">
+        <strong>刁晓曼</strong>
+        <span>产品经理 / RESUME</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="简历分区">
+          <a class="nav-link" href="#experience">经历</a>
+          <a class="nav-link" href="#projects">项目</a>
+          <a class="nav-link" href="#impact">成果</a>
+          <a class="nav-link" href="#education">教育</a>
+        </nav>
+        <button class="action" type="button" id="printResume" aria-label="打印网页简历">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 14h10v7H7z"/>
+          </svg>
+          <span>打印网页</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="resume" id="top">
+    <!-- 第 1 页：个人信息与工作经历 -->
+    <article class="resume-page page-1" aria-label="简历第 1 页，共 4 页">
+      <div class="page-canvas">
+        <header class="hero">
+          <p class="eyebrow">Resume · 2026 / Product Manager</p>
+          <h1>刁晓曼</h1>
+          <p class="role">产品经理</p>
+          <p class="current-company">北京新氧科技有限公司</p>
+          <p class="hero__lead">
+            7 年经验，聚焦<strong>商家与商业化履约平台、CRM 与电商后台</strong>；近期负责豆包 &amp; Dola 搜索大模型评测，具备 AI 工具与 Agent 落地能力。
+          </p>
+          <ul class="quick-facts" aria-label="基本信息">
+            <li>30 岁</li>
+            <li>本科</li>
+            <li>7 年经验</li>
+            <li>北京</li>
+            <li>薪资面议</li>
+            <li>1 个月内到岗</li>
+          </ul>
+        </header>
+
+        <div class="layout">
+          <aside class="sidebar" aria-label="个人资料">
+            <section aria-labelledby="contact-heading">
+              <h2 class="section-label" id="contact-heading"><span>Contact /</span>联系方式</h2>
+              <ul class="contact-list">
+                <li>
+                  <a class="contact-link" href="tel:13260450607">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    13260450607
+                  </a>
+                </li>
+                <li>
+                  <a class="contact-link" href="mailto:894815543@qq.com">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                      <path d="m22 6-10 7L2 6"/>
+                    </svg>
+                    894815543@qq.com
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="intent-heading">
+              <h2 class="section-label" id="intent-heading"><span>Intent /</span>求职意向</h2>
+              <ul class="intent-list">
+                <li><small>岗位</small>产品经理</li>
+                <li><small>城市</small>北京</li>
+                <li><small>薪资</small>薪资面议</li>
+                <li><small>状态</small>在职看机会 · 1 个月内到岗</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="profile-heading">
+              <h2 class="section-label" id="profile-heading"><span>Profile /</span>个人优势</h2>
+              <ul class="summary-list">
+                <li><strong>大模型评测与 AI 工具落地经验。</strong>负责豆包 &amp; Dola 搜索等模型评测项目，搭建豆包搜索效果评估体系。</li>
+                <li><strong>复合型产品背景。</strong>兼具 B 端业务沉淀与 AI 产品实践。拥有 6 年产品经验，深耕 B 端业务系统建设，可独立完成 PC、App、小程序多端产品设计，熟悉电商、CRM、B 端运营、履约平台等复杂业务场景。</li>
+                <li><strong>AI 工具与工程能力。</strong>具备 Vibe Coding、Agent 搭建、Skill 开发能力；熟练使用 GitHub、豆包工作、Codex、Trae、WorkBuddy 等工具。</li>
+                <li><strong>团队管理能力。</strong>20+ BPO 团队管理。</li>
+              </ul>
+            </section>
+
+            <section id="skills" aria-labelledby="skills-heading">
+              <h2 class="section-label" id="skills-heading"><span>Skills /</span>核心能力</h2>
+              <ul class="skills">
+                <li>B 端产品规划</li>
+                <li>商家 / 履约平台</li>
+                <li>商业化年框</li>
+                <li>CRM / 电商后台</li>
+                <li>审批流与配置化</li>
+                <li>大模型评测</li>
+                <li>AI Agent / Skill</li>
+                <li>跨团队推进</li>
+              </ul>
+            </section>
+
+            <section id="education-side" aria-labelledby="education-heading">
+              <h2 class="section-label" id="education-heading"><span>Education /</span>教育经历</h2>
+              <p class="education">
+                <strong>山东农业大学</strong>
+                <span>本科 · 生物科学专业</span>
+                <span>2014.8 - 2018.6</span>
+              </p>
+            </section>
+          </aside>
+
+          <div class="main-content" id="main">
+            <section id="experience" aria-labelledby="experience-heading">
+              <div class="section-heading">
+                <span class="section-number">01 / EXPERIENCE</span>
+                <h2 id="experience-heading">工作经历</h2>
+              </div>
+
+              <div class="timeline">
+                <article class="job">
+                  <p class="job-date">2025.10 - 至今</p>
+                  <h3>字节跳动 <span>豆包 &amp; Dola 搜索大模型评测</span></h3>
+                  <ul class="detail-list">
+                    <li><strong>评测体系搭建：</strong>负责豆包、Dola 搜索业务效果评估，参与并推动搜索质量评测体系建设，搭建标准化测试数据集，制定评测标准及指标体系，覆盖幻觉率、准确率、合规率、用户点踩、竞品 GSB 对比等核心维度。</li>
+                    <li><strong>评测流程建设：</strong>建立人工评测与自动化评测相结合的评估机制，完善从测试集构建、评测执行、数据统计到结果分析的标准化流程；在业务前期缺乏专用评测系统的情况下，利用飞书及多维表格搭建轻量化评测管理工具，保障评测工作高效运转。</li>
+                    <li><strong>质量分析与优化：</strong>基于评测数据开展 Bad Case 归因分析，识别搜索结果质量问题，推动问题反馈、优化策略落地及效果验证，形成评测驱动业务质量持续提升的闭环。</li>
+                    <li><strong>工作成绩：</strong>在职期间多次获得月度高绩效，具备较强的业务理解、评测体系建设及跨团队协同推进能力。</li>
+                  </ul>
+                </article>
+
+                <article class="job">
+                  <p class="job-date">2022.8 - 2024.11</p>
+                  <h3>北京新氧科技有限公司 <span>商家产品经理</span></h3>
+                  <ul class="detail-list">
+                    <li>担任 BD 业务线产品负责人，全面负责 BD 管理系统「百灵系统」及商家履约平台「年框系统」（PC 端 &amp; 小程序端）的整体产品规划、架构设计与落地交付。</li>
+                    <li><strong>从 0 到 1 项目建设：</strong>主导并成功落地 6 个核心产品项目，涵盖销售运营平台、任务系统、审批流、目标管理、绩效管理、多团队协同 2.0，推动 BD 业务管理流程线上化、标准化，提升跨团队协作效率与业务管理能力。</li>
+                    <li><strong>核心系统升级：</strong>主导年框系统配置化转型，推动业务规则、履约要求及权益方案从固化开发向灵活配置转变，提升系统扩展性、业务适配能力及运营效率。</li>
+                    <li><strong>产品规划与交付：</strong>统筹业务需求分析、产品方案设计、项目推进及上线落地，协调研发、测试及业务团队，保障核心项目高质量交付。</li>
+                    <li><strong>个人成就：</strong>在职期间多次获得最佳 PRD 奖，连续获得 A 绩效，并获得加薪及晋升认可。</li>
+                  </ul>
+                </article>
+
+                <article class="job">
+                  <p class="job-date">2020.5 - 2022.5</p>
+                  <h3>北京东奥时代教育科技有限公司 <span>后台产品经理</span></h3>
+                  <ul class="detail-list">
+                    <li>职责是东奥商城（PC &amp; APP 双端）及销售业务线的统筹需求分析、产品设计、项目推进及上线迭代，保障业务需求高效落地。</li>
+                    <li><strong>核心系统建设：</strong>东奥 CRM 系统从 0 到 1 搭建，推动东奥电商后台（BOSS 系统）重构，完善销售业务管理及电商运营支撑能力。</li>
+                    <li><strong>业务功能建设：</strong>个人中心模块改版及持续迭代、自主开课功能从 0 到 1 建设，优化用户服务体验及课程交易链路。</li>
+                    <li><strong>平台生态与业务整合：</strong>第三方电商平台店铺搭建及运营管理，全渠道物流查询能力建设，打通多平台订单物流信息，提升商城履约服务体验。</li>
+                    <li><strong>工作业绩：</strong>入职期间获得公司「最佳新人奖」，年度获得加薪及晋升。</li>
+                  </ul>
+                </article>
+
+                <article class="job">
+                  <p class="job-date">2018.8 - 2020.5</p>
+                  <h3>高顿教育 <span>CRM 产品经理</span></h3>
+                  <ul class="detail-list">
+                    <li>作为核心人员，参与销售及班主任端的 CRM 系统 0-1 设计搭建及产品功能工具完善和产品策略规划。主要模块有：线索管理、销售管理、订单管理、商品管理、营销管理、卡券管理、学员管理、统计分析、设置、权限管理。系统服务 <span class="num">2000+</span> 名销售人员，获得年度最佳项目奖。</li>
+                    <li><strong>工作亮点：</strong>试听课 → 付费转化率 <span class="num">7.8% → 16.4%</span>（+8.6 pp）；平均线索响应时间 <span class="num">4.6h → 26 min</span>；高意向线索成交周期 <span class="num">38 天 → 27 天</span>。</li>
+                    <li>销售人效：人均月签约额由 <span class="num">9.7 万</span> 提升至 <span class="num">12.3 万</span>；市场投放 ROI 从 <span class="num">1.9</span> 提升至 <span class="num">3.4</span>。</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div class="project-index" aria-label="重点项目索引">
+                <p class="project-index__title"><span>Featured Projects / 重点项目索引</span><span>05 CASES</span></p>
+                <ul class="project-index__list">
+                  <li><time>2025.7</time><span>豆包大模型评测专家 · 字节跳动</span></li>
+                  <li><time>2024.1</time><span>BD 运营平台 · 新氧</span></li>
+                  <li><time>2022.10</time><span>年框项目 · 新氧</span></li>
+                  <li><time>2020.5</time><span>东奥会计在线项目 · 东奥</span></li>
+                  <li><time>2018.8</time><span>高顿 CRM · 高顿教育</span></li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+        <span class="page-number" aria-hidden="true">1 / 4</span>
+      </div>
+    </article>
+
+    <!-- 第 2 页：项目经验（豆包评测、BD 运营平台） -->
+    <article class="resume-page page-2" aria-label="简历第 2 页，共 4 页">
+      <div class="page-canvas">
+        <header class="page-continuation">
+          <strong>刁晓曼 · RESUME</strong>
+          <span>Selected Work / Platform &amp; AI Practice</span>
+        </header>
+
+        <div class="page-content" id="projects">
+          <div class="section-heading">
+            <span class="section-number">02 / SELECTED WORK</span>
+            <h2>项目经验</h2>
+          </div>
+
+          <article class="project-block">
+            <div class="project-head">
+              <p class="project-kicker">2025.7 - 2025.8<br>字节跳动</p>
+              <h3 class="project-name">豆包大模型评测专家<span class="project-role">文搜图（ImageSearch）评测与团队管理</span></h3>
+            </div>
+            <p class="project-intro">
+              豆包文搜图工具（ImageSearch）主要在富媒体混排（图文混排）、超能 PPT 等场景中，出于呈现实体外观或配图排版的需要，由模型拆出尽可能前置消歧的搜索词（Query），调用搜索工具出图。模型使用工具的目标：给用户参考实体样子；匹配最适合插入当前排版最美观的图片。
+            </p>
+
+            <dl class="fact-list">
+              <div class="fact">
+                <dt>人员与团队管理</dt>
+                <dd>
+                  <ul>
+                    <li>管理 <span class="num">20+ 人</span>中文及海外评估团队，负责人员配置、任务分发、培训质检及产能管理，保障多项目并行下的评估质量与交付周期。</li>
+                    <li>POC / 实习生带教，评估人员入项培训。</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="fact">
+                <dt>提效工具<br>Vibe Coding</dt>
+                <dd>
+                  <ul>
+                    <li><strong>Agent 搭建（豆包搜索助手）：</strong>功能涵盖题目分发、质量检查、结论生成、准确率报告、智能答疑等。</li>
+                    <li><strong>Skills 开发能力：</strong>自动贴图、格式转换、JSON 拆分等。</li>
+                    <li>通过 AI 工具减少重复人工操作 <span class="num">10+ 小时 / 周</span>。</li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="live-demo">
+              <div class="live-demo__info">
+                <span class="demo-label">Live Demo / 扫码体验功能</span>
+                <span class="demo-copy">豆包搜索小助手 · 题目分发 / 质量检查 / 结论生成 / 准确率报告 / 智能答疑</span>
+              </div>
+              <div class="demo-actions">
+                <a class="demo-link" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                <a class="demo-qr" href="https://dxm4583-wq.github.io/-/%E8%B1%86%E5%8C%85%E6%90%9C%E7%B4%A2%E5%B0%8F%E5%8A%A9%E6%89%8B/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开豆包搜索小助手在线演示">
+                  <img src="assets/qr-doubao.png" width="516" height="516" alt="豆包搜索小助手在线演示二维码">
+                  <span>扫码体验</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-block">
+            <div class="project-head">
+              <p class="project-kicker">2024.1 - 2024.4<br>新氧 · BD 运营平台</p>
+              <h3 class="project-name">新氧 · BD 运营平台<span class="project-role">产品经理 · 机构分层 / 机构诊断 / 生态分析 / 商品分析</span></h3>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Background / <span>项目背景</span></p>
+              <p class="project-intro">
+                随着公司业务战略由营销驱动向精细化运营转型，传统 BD 作业模式逐渐暴露出运营工具单一、机构经营数据分散、业务问题定位困难、运营动作缺乏数据支撑等问题。为提升 BD 机构运营效率及业务经营能力，主导建设 BD 机构精细化运营赋能平台，通过数据产品与运营工具赋能一线 BD，实现机构经营诊断、区域生态分析及商品投放分析，推动 BD 从传统营销模式向数据驱动的精细化运营模式转型。项目分四期建设：机构分层、机构诊断、生态分析、商品分析。
+              </p>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Responsibilities / <span>主要职责</span></p>
+              <ol class="numbered-list">
+                <li><strong>业务调研与需求分析：</strong>深入开展 BDM 及一线 BD 抽样调研，梳理 BD 日常机构运营场景、业务痛点及管理诉求，明确产品建设方向与核心需求。</li>
+                <li><strong>产品规划与方案推进：</strong>作为项目核心负责人，主导项目整体规划及四期建设方案设计，统筹需求优先级、项目排期及关键节点，推动项目分阶段落地。</li>
+                <li><strong>跨部门协同：</strong>协调商业分析、数据及业务等多个部门，推动数据口径、分析模型、业务规则及产品方案达成一致，打通数据生产、产品呈现到业务应用的完整链路。</li>
+                <li><strong>产品设计与落地推广：</strong>牵头产品架构、功能设计及项目交付，推动机构诊断、生态分析、商品分析等核心模块上线，并组织 BD 培训及使用推广，促进产品融入 BD 日常运营流程。</li>
+              </ol>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Results / <span>项目成果</span></p>
+              <ul class="result-list">
+                <li>BD 侧解决 BD 周度复盘、月度复盘等业务数据问题；增加商家运营工具；管理侧明确 BD 运营链路及跟进动作。</li>
+                <li><strong>BD 运营效率提升：</strong>建立机构经营数据分析及运营工具体系，解决 BD 周度 / 月度复盘的数据获取与分析问题；为 BD 提供机构诊断、商家运营等工具，同时帮助管理层明确 BD 机构运营链路、关键跟进动作及过程管理标准。</li>
+                <li><strong>机构诊断：</strong>覆盖平台 <span class="num">4,000+</span> 在线医美机构、<span class="num">2 万+</span> 注册医美机构，月均诊断次数达 <span class="num">24,135 次</span>，实现机构经营问题的精准识别与运营痛点定位。</li>
+                <li><strong>生态分析：</strong>建立全国 <span class="num">5 个 T 级生态</span>及 <span class="num">32 个省份</span>的生态数据分析体系，实现数据每日更新及投放建议推送，帮助 BD 精准掌握区域市场趋势与城市热销商品；<span class="num">2024 年推动广告充值规模增长 1 亿元</span>。</li>
+                <li><strong>商品分析：</strong>覆盖 <span class="num">10 万+</span> 商品生态分析，帮助 BD 识别商品竞争力及投放机会，推动商家商品投放月度 ROI 环比提升 <span class="num">1.3</span>。</li>
+              </ul>
+            </div>
+
+            <div class="live-demo">
+              <div class="live-demo__info">
+                <span class="demo-label">Live Demo / 体验营运平台</span>
+                <span class="demo-copy">百灵系统 · BD 运营平台在线演示</span>
+              </div>
+              <div class="demo-actions">
+                <a class="demo-link" href="https://dxm4583-wq.github.io/-/%E7%99%BE%E7%81%B5%E7%B3%BB%E7%BB%9F/#/dashboard" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                <a class="demo-qr" href="https://dxm4583-wq.github.io/-/%E7%99%BE%E7%81%B5%E7%B3%BB%E7%BB%9F/#/dashboard" target="_blank" rel="noopener noreferrer" aria-label="扫码打开百灵系统在线演示">
+                  <img src="assets/qr-bailing.png" width="516" height="516" alt="百灵系统 BD 运营平台在线演示二维码">
+                  <span>扫码体验</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <span class="page-number" aria-hidden="true">2 / 4</span>
+      </div>
+    </article>
+
+    <!-- 第 3 页：项目经验（年框、东奥） -->
+    <article class="resume-page page-3" aria-label="简历第 3 页，共 4 页">
+      <div class="page-canvas">
+        <header class="page-continuation">
+          <strong>刁晓曼 · RESUME</strong>
+          <span>Selected Work / Commercial Platform &amp; E-commerce</span>
+        </header>
+
+        <div class="page-content">
+          <div class="section-heading">
+            <span class="section-number">03 / CASE STUDIES</span>
+            <h2>项目经验（续）</h2>
+          </div>
+
+          <article class="project-block">
+            <div class="project-head">
+              <p class="project-kicker">2022.10 - 2024.5<br>新氧 · 年框项目</p>
+              <h3 class="project-name">新氧 · 年框项目<span class="project-role">商家产品经理 · 签约 / 履约监控 / 权益发放 / 违约惩罚</span></h3>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Overview / <span>项目描述</span></p>
+              <p class="project-intro">
+                年框是新氧 APP 面向医美机构的核心广告商业化策略，也是平台主要收入来源。2023 年年框充值规模约 <span class="num">4 亿元</span>，2024 年预计达 <span class="num">5 亿元</span>。随着年度商业策略持续迭代，原有系统难以灵活支撑年框签约、权益配置、机构履约及违规惩罚等复杂业务需求。为此，主导年框管理系统升级及配置化建设，推动年框业务从人工运营向系统化、精细化管理转型。
+              </p>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Responsibilities / <span>主要职责</span></p>
+              <ol class="numbered-list">
+                <li><strong>年框业务全流程建设：</strong>负责 2023、2024 年框版本升级，梳理并设计年框签约、月度履约、未履约惩罚、广告权益发放等核心业务流程，实现年框业务全生命周期线上化管理。</li>
+                <li><strong>履约监控体系建设：</strong>搭建年框履约监控看板，建立机构月度履约指标及异常监控机制，支持业务实时掌握机构履约情况；协同业务团队设计连续未达标惩罚机制，推动履约管理从人工跟进向规则化、自动化转型。</li>
+                <li><strong>商业权益线上化：</strong>协同广告、商业化及数仓团队，梳理年框权益核算规则，推动权益数据核对、跨系统对接及线上自动化发放，提升权益管理效率与准确性。</li>
+                <li><strong>系统配置化改造：</strong>自主规划并设计年框可配置化项目，将年框梯度、权益方案及履约规则等核心业务策略抽象为可配置能力，降低年度策略调整对研发资源的依赖，实现业务配置后快速上线。</li>
+              </ol>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Results / <span>项目成果</span></p>
+              <ul class="result-list result-list--two">
+                <li><strong>履约提升：</strong>通过履约监控及未履约惩罚机制建设，2023—2024 年框履约率提升 <span class="num">11%</span>。</li>
+                <li><strong>机构规模增长：</strong>年框签约机构连续两年增长超过 <span class="num">23%</span>，累计新增签约机构 <span class="num">210 家</span>，签约机构总数达到 <span class="num">610 家</span>。</li>
+                <li><strong>商业化收入增长：</strong>2024 年年框签约金额达到约 <span class="num">5 亿元</span>，较上一年度增加约 <span class="num">1 亿元</span>。</li>
+                <li><strong>研发效率提升：</strong>推动年框系统从定制化开发向配置化转型，单次策略迭代预计节省研发投入约 <span class="num">100 人日</span>，实现核心业务规则配置后即可上线。</li>
+              </ul>
+            </div>
+
+            <div class="live-demo">
+              <div class="live-demo__info">
+                <span class="demo-label">Live Demo / 体验年框项目</span>
+                <span class="demo-copy">新氧年框 App 端 · 签约 / 审批 / 履约演示</span>
+              </div>
+              <div class="demo-actions">
+                <a class="demo-link" href="https://dxm4583-wq.github.io/-/%E6%96%B0%E6%B0%A7%E5%B9%B4%E6%A1%86app%E7%AB%AF/dist/?v=6174429#/app" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                <a class="demo-qr" href="https://dxm4583-wq.github.io/-/%E6%96%B0%E6%B0%A7%E5%B9%B4%E6%A1%86app%E7%AB%AF/dist/?v=6174429#/app" target="_blank" rel="noopener noreferrer" aria-label="扫码打开新氧年框 App 端在线演示">
+                  <img src="assets/qr-niankuang.png" width="564" height="564" alt="新氧年框 App 端在线演示二维码">
+                  <span>扫码体验</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-block">
+            <div class="project-head">
+              <p class="project-kicker">2020.5 - 2022.5<br>东奥会计在线</p>
+              <h3 class="project-name">东奥会计在线项目<span class="project-role">电商产品经理 · BOSS 后台 / CRM / 个人中心 / 电商交易</span></h3>
+            </div>
+            <p class="project-intro">
+              担任电商 &amp; B 端产品经理，负责东奥教学、电商及销售业务线的产品规划与建设，覆盖 BOSS 后台、CRM 销售管理系统、用户个人中心及电商交易等业务场景。主导需求调研、业务流程梳理、产品架构设计及项目落地，协调 UI、研发、测试等团队推进项目交付，持续优化业务流程、运营效率及用户体验。
+            </p>
+
+            <div class="subsection">
+              <p class="subsection-title">Key Projects / <span>主要项目</span></p>
+              <ol class="case-list">
+                <li><strong>BOSS 后台 2.0 重构：</strong>针对原有系统模块冗余、功能重复、架构复杂等问题，通过用户调研及业务流程梳理，重新规划系统功能架构，整合为 7 大业务模块。主导产品方案设计、研发协同及项目交付，下线 4 个闲置模块、39 项闲置功能，清理 3 亿余份过期卡券数据；商品快搜功能满意度达 <span class="num">98%</span>，系统整体用户满意度达 <span class="num">95%</span>。</li>
+                <li><strong>CRM 系统 0-1 建设：</strong>针对销售团队依赖 Excel 管理线索、客户跟进效率低、资源流转困难等问题，从 0 到 1 搭建 CRM 系统，主导业务流程梳理、MVP 版本规划及客服、销售、VIP、订单、业绩分析等核心模块设计，并完成外呼系统集成。系统上线后，销售人均每日有效通话量达 <span class="num">300 通</span>，效率提升 <span class="num">200%</span>；月度新增线索转化率提升 <span class="num">23%</span>，老线索月均成交率提升 <span class="num">10%</span> 以上。</li>
+                <li><strong>全渠道物流查询：</strong>针对图书拆分发货导致物流信息查询困难、客服咨询量激增的问题，设计并落地全渠道物流自主查询功能，打通订单与物流信息查询链路。上线后非高峰期月均提供近 <span class="num">4 万次</span>查询服务，双十一发货高峰期月 UV 达 <span class="num">20 万</span>、PV 达 <span class="num">63 万</span>，有效分流客服咨询压力。</li>
+                <li><strong>个人中心改版与电商业务建设：</strong>针对原有个人中心功能分散、用户服务入口不统一、商城与教学服务衔接不足等问题，主导个人中心功能改版及电商业务功能优化。
+                  <ul class="case-sub">
+                    <li><strong>个人中心改版：</strong>重新规划用户中心信息架构，整合个人资料、我的订单、我的课程、我的优惠券、物流查询、售后服务等功能，优化用户操作路径及信息展示，提升用户服务体验。</li>
+                    <li><strong>电商业务建设：</strong>围绕图书及课程商品交易场景，完善商品展示、订单管理、支付、退款及售后等业务流程，推动商城 PC 端、APP 端及第三方电商平台业务协同。</li>
+                    <li><strong>产品迭代优化：</strong>结合用户反馈及业务运营需求，持续优化订单状态展示、交易信息查询及用户服务流程，完善从商品购买到订单履约、售后服务的用户体验闭环。</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </div>
+        <span class="page-number" aria-hidden="true">3 / 4</span>
+      </div>
+    </article>
+
+    <!-- 第 4 页：项目经验（高顿 CRM）、教育经历与代表成果 -->
+    <article class="resume-page page-4" aria-label="简历第 4 页，共 4 页">
+      <div class="page-canvas">
+        <header class="page-continuation">
+          <strong>刁晓曼 · RESUME</strong>
+          <span>Selected Work / CRM &amp; Digital Management</span>
+        </header>
+
+        <div class="page-content">
+          <div class="section-heading">
+            <span class="section-number">04 / CASE STUDIES</span>
+            <h2>项目经验（续）</h2>
+          </div>
+
+          <article class="project-block">
+            <div class="project-head">
+              <p class="project-kicker">2018.8 - 2020.5<br>高顿教育</p>
+              <h3 class="project-name">高顿 CRM<span class="project-role">CRM 产品经理 · 线索 / 销售 / 客户 / 订单 / 权限</span></h3>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Overview / <span>项目描述</span></p>
+              <p class="project-intro">
+                原有客户管理体系依赖第三方 ERP，随着公司业务扩张及销售团队规模增长至 <span class="num">5000 人</span>，原系统在客户资源管理、线索分配、销售过程管控及数据分析等方面逐渐无法满足业务需求。2018 年启动自研 CRM 项目，2019 年 3 月正式上线，通过销售业务流程数字化及客户资源精细化管理，提升销售团队管理效率与客户转化能力。
+              </p>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Responsibilities / <span>主要职责</span></p>
+              <ol class="numbered-list">
+                <li><strong>业务调研与流程梳理：</strong>深入调研销售、运营等业务部门，梳理线索获取、分配、跟进、转化及客户维护全流程 SOP，识别原有 ERP 系统痛点，规划 CRM 整体产品架构及 MVP 版本。</li>
+                <li><strong>核心模块设计：</strong>主导 CRM 核心功能设计，涵盖线索管理、销售管理、客户管理、订单管理、商品管理、营销管理、卡券管理、学员管理、统计分析及权限管理等模块，完成产品原型及 PRD 编写。</li>
+                <li><strong>资源分配机制设计：</strong>设计公海资源池及线索分配机制，推动资源分配从人工分配向系统自动分配、基于销售业绩的差异化分配迭代，提升客户资源利用效率。</li>
+                <li><strong>项目管理与落地：</strong>组织需求评审，协调 UI、研发、测试团队推进项目开发、测试验收及上线交付，编写用户操作手册并组织系统推广。</li>
+              </ol>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection-title">Results / <span>项目成果</span></p>
+              <ul class="result-list result-list--two">
+                <li><strong>资源利用率提升：</strong>建立客户公海资源池及回收机制，公海资源利用率较原 ERP 提升 <span class="num">63%</span>，促进客户资源循环利用。</li>
+                <li><strong>销售转化提升：</strong>建立基于销售业绩的差异化线索分配机制，实现优质资源与高绩效销售精准匹配，线索转化率提升 <span class="num">20%</span>。</li>
+                <li><strong>销售过程管控：</strong>将客户管理流程及业务规则固化至系统，通过关键节点提醒及跟进预警机制，提升销售跟进及时性，转化率提升 <span class="num">10%</span> 以上。</li>
+                <li><strong>管理数字化：</strong>实现客户信息、销售行为及业务数据统一管理，提升销售过程透明度与团队管理效率。</li>
+                <li><strong>项目荣誉：</strong>项目获得公司 2019-2020 年度优秀项目奖。</li>
+              </ul>
+            </div>
+
+            <div class="live-demo">
+              <div class="live-demo__info">
+                <span class="demo-label">Live Demo / 体验高顿 CRM</span>
+                <span class="demo-copy">高顿 CRM 系统在线演示</span>
+              </div>
+              <div class="demo-actions">
+                <a class="demo-link" href="https://dxm4583-wq.github.io/SaaS--/#/" target="_blank" rel="noopener noreferrer">点击体验 →</a>
+                <a class="demo-qr" href="https://dxm4583-wq.github.io/SaaS--/#/" target="_blank" rel="noopener noreferrer" aria-label="扫码打开高顿 CRM 在线演示">
+                  <img src="assets/qr-gaodun.png" width="420" height="420" alt="高顿 CRM 在线演示二维码">
+                  <span>扫码体验</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <section class="page-section" id="education" aria-labelledby="education-detail-heading">
+            <div class="section-heading">
+              <span class="section-number">05 / EDUCATION</span>
+              <h2 id="education-detail-heading">教育经历</h2>
+            </div>
+            <div class="education-card">
+              <div>
+                <strong>山东农业大学</strong>
+                <span>本科 · 生物科学专业</span>
+              </div>
+              <time datetime="2014-08">2014.8 - 2018.6</time>
+            </div>
+          </section>
+
+          <section class="page-section" id="impact" aria-labelledby="impact-heading">
+            <div class="section-heading">
+              <span class="section-number">06 / SELECTED IMPACT</span>
+              <h2 id="impact-heading">代表成果</h2>
+            </div>
+            <div class="impact-grid">
+              <div class="impact-card"><strong>5 亿元</strong><span>2024 年年框签约金额</span></div>
+              <div class="impact-card"><strong>610 家</strong><span>年框签约机构总数</span></div>
+              <div class="impact-card"><strong>+11%</strong><span>2023—2024 年框履约率提升</span></div>
+              <div class="impact-card"><strong>+1 亿元</strong><span>2024 年广告充值规模增长</span></div>
+              <div class="impact-card"><strong>+1.3</strong><span>商品投放月度 ROI 环比提升</span></div>
+              <div class="impact-card"><strong>2000+ 名</strong><span>高顿 CRM 服务销售人员</span></div>
+            </div>
+            <p class="footer-note">Open to Product Opportunities · Beijing · Available Within One Month</p>
+          </section>
+        </div>
+        <span class="page-number" aria-hidden="true">4 / 4</span>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var printButton = document.getElementById("printResume");
+      if (printButton) {
+        printButton.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      var links = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+      var targets = links
+        .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (link) {
+              link.removeAttribute("aria-current");
+              if (link.getAttribute("href") === "#" + entry.target.id) {
+                link.setAttribute("aria-current", "true");
+              }
+            });
+          });
+        }, { rootMargin: "-20% 0px -70% 0px" });
+
+        targets.forEach(function (target) { observer.observe(target); });
+      }
+    }());
+  </script>
+</body>
+</html>
