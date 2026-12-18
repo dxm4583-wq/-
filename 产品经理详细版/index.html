@@ -1819,38 +1819,61 @@
         content: none !important;
       }
 
-      /* ---- A4 打印纵向平衡：仅打印生效，不影响屏幕版 ---- */
-      .page-2 .page-content,
-      .page-4 .page-content {
-        display: flex;
-        flex-direction: column;
-      }
+      /* ---- A4 打印纵向节奏：自然流式，把留白分散到行距与卡片高度，不使用 flex 拉伸 ---- */
 
-      /* 第 2 页：标题 + 两个项目块均匀分布，消除底部大块留白 */
-      .page-2 .page-content {
-        justify-content: space-between;
+      /* 第 2 页：加大项目块间距与列表行距，让两块内容舒展填充 */
+      .page-2 .page-content .section-heading {
+        margin-bottom: 16px;
       }
 
       .page-2 .project-block + .project-block {
-        margin-top: 0;
+        margin-top: 34px;
       }
 
-      /* 第 4 页：代表成果锚定页底，作为总结带，项目区自然留白 */
+      .page-2 .numbered-list li + li,
+      .page-2 .result-list li {
+        margin-top: 8px;
+      }
+
+      .page-2 .live-demo {
+        margin-top: 14px;
+        padding-top: 10px;
+      }
+
+      /* 第 4 页：取消锚底，把原集中空隙分散到项目行距与成果区高度 */
       .page-4 .page-content #impact {
-        margin-top: auto;
-        padding-top: 16px;
+        margin-top: 30px;
+        padding-top: 0;
+      }
+
+      .page-4 .numbered-list li + li,
+      .page-4 .result-list li {
+        margin-top: 8px;
+      }
+
+      .page-4 .live-demo {
+        margin-top: 14px;
+        padding-top: 10px;
       }
 
       .page-4 .impact-grid {
         gap: 10px;
+        border: 0;
+        background: transparent;
       }
 
       .page-4 .impact-card {
-        padding: 16px 12px;
+        padding: 18px 14px;
+        border: 1px solid var(--line);
+      }
+
+      .page-4 .impact-card span {
+        margin-top: 6px;
       }
 
       .page-4 .closing-statement {
-        margin-top: 20px;
+        margin-top: 22px;
+        padding: 14px 16px;
       }
     }
   </style>
