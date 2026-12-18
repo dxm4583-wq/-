@@ -1852,6 +1852,40 @@
       a[href]::after {
         content: none !important;
       }
+
+      /* ---- A4 打印纵向平衡：仅打印生效，不影响屏幕版 ---- */
+      .page-2 .page-content,
+      .page-4 .page-content {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* 第 2 页：标题 + 两个项目块均匀分布，消除底部大块留白 */
+      .page-2 .page-content {
+        justify-content: space-between;
+      }
+
+      .page-2 .project-block + .project-block {
+        margin-top: 0;
+      }
+
+      /* 第 4 页：代表成果锚定页底，作为总结带，项目区自然留白 */
+      .page-4 .page-content #impact {
+        margin-top: auto;
+        padding-top: 16px;
+      }
+
+      .page-4 .impact-grid {
+        gap: 10px;
+      }
+
+      .page-4 .impact-card {
+        padding: 16px 12px;
+      }
+
+      .page-4 .closing-statement {
+        margin-top: 20px;
+      }
     }
   </style>
 </head>
