@@ -1875,6 +1875,28 @@
         margin-top: 22px;
         padding: 14px 16px;
       }
+
+      /* 第 4 页末尾教育经历：紧凑呈现，避免溢出 A4 */
+      .page-4 .education-end {
+        margin-top: 18px;
+        padding-top: 10px;
+      }
+
+      .page-4 .education-end .section-heading {
+        margin-bottom: 8px;
+      }
+
+      .page-4 .education-end .section-heading h2 {
+        font-size: 21px;
+      }
+
+      .page-4 .education-end .education-card {
+        padding: 8px 12px;
+      }
+
+      .page-4 > .page-canvas > .page-content > .footer-note {
+        margin-top: 12px;
+      }
     }
   </style>
 </head>
@@ -2330,8 +2352,23 @@
               <div class="impact-card"><strong>63 万</strong><span>应用月 PV · 峰值</span></div>
             </div>
             <p class="closing-statement">8 年 B 端产品经验，擅长把复杂业务规则产品化，用系统与数据驱动业务增长。</p>
-            <p class="footer-note">Open to Product Opportunities · Beijing · Available Within One Month</p>
           </section>
+
+          <section class="page-section education-end" aria-labelledby="education-end-heading">
+            <div class="section-heading">
+              <span class="section-number">06 / EDUCATION</span>
+              <h2 id="education-end-heading">教育经历</h2>
+            </div>
+            <div class="education-card">
+              <div>
+                <strong>山东农业大学</strong>
+                <span>本科 · 生物科学专业</span>
+              </div>
+              <time datetime="2018-06">2014.8 - 2018.6</time>
+            </div>
+          </section>
+
+          <p class="footer-note">Open to Product Opportunities · Beijing · Available Within One Month</p>
         </div>
         <span class="page-number" aria-hidden="true">4 / 4</span>
       </div>
