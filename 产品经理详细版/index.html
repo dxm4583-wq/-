@@ -1019,6 +1019,396 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ---------- Design refresh: larger type, clearer hierarchy ---------- */
+    .topbar__inner {
+      min-height: 58px;
+    }
+
+    .brand strong {
+      font-size: 15px;
+    }
+
+    .brand span {
+      font-size: 10.5px;
+    }
+
+    .nav-link,
+    .action {
+      font-size: 12px;
+    }
+
+    .page-number {
+      font-size: 9.5px;
+    }
+
+    .hero {
+      grid-template-columns: minmax(0, 1fr) 258px;
+      gap: 2px 28px;
+      padding: 28px 32px 22px;
+    }
+
+    .eyebrow {
+      margin-bottom: 9px;
+      font-size: 10px;
+    }
+
+    h1 {
+      font-size: 54px;
+    }
+
+    .role {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .current-company {
+      padding-top: 8px;
+      font-size: 11.2px;
+    }
+
+    .hero__lead {
+      margin-top: 5px;
+      font-size: 10.5px;
+      line-height: 1.6;
+    }
+
+    .quick-facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px 0;
+      margin-top: 6px;
+      padding: 6px 0 0;
+      border-top: 1px solid var(--line-soft);
+      font-size: 9.8px;
+    }
+
+    .quick-facts li {
+      padding: 0;
+      border: 0;
+    }
+
+    .quick-facts li + li::before {
+      content: "·";
+      margin: 0 6px;
+      color: #b8b8b0;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px 30px 24px;
+    }
+
+    .sidebar #education {
+      margin-top: auto;
+    }
+
+    .section-label {
+      margin-bottom: 9px;
+      font-size: 10px;
+    }
+
+    .section-label span {
+      font-size: 10px;
+    }
+
+    .contact-link {
+      gap: 7px;
+      min-height: 24px;
+      font-size: 10.3px;
+    }
+
+    .summary-list {
+      font-size: 10.5px;
+      line-height: 1.6;
+    }
+
+    .summary-list li {
+      padding-left: 12px;
+    }
+
+    .summary-list li + li {
+      margin-top: 7px;
+    }
+
+    .skills li {
+      padding: 4px 0;
+      font-size: 10.1px;
+    }
+
+    .education strong {
+      font-size: 11.2px;
+    }
+
+    .education span {
+      font-size: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 29px;
+    }
+
+    .section-number {
+      font-size: 9.8px;
+    }
+
+    .timeline {
+      gap: 18px;
+    }
+
+    .job {
+      padding-top: 10px;
+    }
+
+    .job-date {
+      margin-bottom: 5px;
+      font-size: 10px;
+    }
+
+    .job h3 {
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    .job h3 span {
+      font-size: 10.8px;
+    }
+
+    .detail-list {
+      font-size: 11.5px;
+      line-height: 1.62;
+    }
+
+    .detail-list li {
+      padding-left: 13px;
+    }
+
+    .detail-list li + li {
+      margin-top: 5px;
+    }
+
+    .highlight-band {
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .highlight-band__title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 6px;
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .highlight-band__title span:last-child {
+      color: var(--muted);
+      font-size: 8.8px;
+    }
+
+    .highlight-band__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .highlight-band__grid > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 9px;
+      background: #fff;
+    }
+
+    .highlight-band__grid strong {
+      display: block;
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 20px;
+      line-height: 1.05;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .highlight-band__grid span {
+      display: block;
+      margin-top: 0;
+      color: var(--ink-soft);
+      font-size: 9.2px;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    .page-continuation {
+      min-height: 46px;
+      padding: 16px 32px 9px;
+      font-size: 9.3px;
+    }
+
+    .page-continuation strong {
+      font-size: 10.3px;
+    }
+
+    .page-content {
+      padding: 20px 32px 34px;
+    }
+
+    .page-content .section-heading h2 {
+      font-size: 29px;
+    }
+
+    .project-kicker {
+      font-size: 9.9px;
+    }
+
+    .project-name {
+      font-size: 21.5px;
+    }
+
+    .project-role {
+      margin-top: 3px;
+      font-size: 10.5px;
+    }
+
+    .project-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 7px;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 9.8px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .project-highlight strong {
+      color: var(--orange);
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .project-highlight i {
+      color: var(--line-soft);
+      font-style: normal;
+    }
+
+    .project-intro {
+      margin-bottom: 9px;
+      padding-bottom: 9px;
+      font-size: 11.2px;
+      line-height: 1.62;
+    }
+
+    .fact {
+      grid-template-columns: 106px minmax(0, 1fr);
+      gap: 7px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .fact dt {
+      font-size: 10.4px;
+    }
+
+    .subsection-title {
+      font-size: 9.2px;
+    }
+
+    .numbered-list {
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .numbered-list li {
+      padding-left: 16px;
+    }
+
+    .numbered-list li + li {
+      margin-top: 5px;
+    }
+
+    .result-list {
+      gap: 5px;
+      font-size: 10.9px;
+      line-height: 1.58;
+    }
+
+    .case-list {
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .case-list > li {
+      padding: 4px 0;
+    }
+
+    .case-sub li {
+      font-size: 10.3px;
+      line-height: 1.5;
+    }
+
+    .demo-label {
+      font-size: 9.2px;
+    }
+
+    .demo-copy {
+      font-size: 10.4px;
+    }
+
+    .demo-link {
+      font-size: 10.8px;
+    }
+
+    .demo-qr {
+      width: 70px;
+      font-size: 8.2px;
+    }
+
+    .demo-qr img {
+      width: 70px;
+      height: 70px;
+    }
+
+    .impact-card {
+      padding: 12px;
+    }
+
+    .impact-card strong {
+      font-size: 24px;
+    }
+
+    .impact-card span {
+      font-size: 9.5px;
+    }
+
+    .closing-statement {
+      margin: 16px 0 0;
+      padding: 11px 14px;
+      border-left: 3px solid var(--orange);
+      background: #f6f6f3;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      padding-top: 11px;
+      font-size: 9.2px;
+    }
+
     @media (max-width: 900px) {
       .resume-page,
       .resume-page:first-child,
@@ -1554,6 +1944,16 @@
               </ul>
             </section>
 
+            <div class="highlight-band" aria-label="核心成果">
+              <p class="highlight-band__title"><span>Impact / 核心成果</span><span>2022 — 2024</span></p>
+              <div class="highlight-band__grid">
+                <div><strong>5 亿元</strong><span>年框签约金额</span></div>
+                <div><strong>610 家</strong><span>签约机构总数</span></div>
+                <div><strong>+11%</strong><span>年框履约率提升</span></div>
+                <div><strong>20+ 人</strong><span>BPO 团队管理</span></div>
+              </div>
+            </div>
+
             <section id="education" aria-labelledby="education-heading">
               <h2 class="section-label" id="education-heading"><span>Education /</span>教育经历</h2>
               <p class="education">
@@ -1617,17 +2017,6 @@
                   </ul>
                 </article>
               </div>
-
-              <div class="project-index" aria-label="重点项目索引">
-                <p class="project-index__title"><span>Featured Projects / 重点项目索引</span><span>05 CASES</span></p>
-                <ul class="project-index__list">
-                  <li><time>2025.7</time><span>豆包大模型评测专家 · 字节跳动</span></li>
-                  <li><time>2024.1</time><span>BD 运营平台 · 新氧</span></li>
-                  <li><time>2022.10</time><span>年框项目 · 新氧</span></li>
-                  <li><time>2020.5</time><span>东奥会计在线项目 · 东奥</span></li>
-                  <li><time>2018.8</time><span>高顿 CRM · 高顿教育</span></li>
-                </ul>
-              </div>
             </section>
           </div>
         </div>
@@ -1652,7 +2041,7 @@
           <article class="project-block">
             <div class="project-head">
               <p class="project-kicker">2025.7 - 2025.8<br>字节跳动</p>
-              <h3 class="project-name">豆包大模型评测专家<span class="project-role">文搜图（ImageSearch）评测与团队管理</span></h3>
+              <h3 class="project-name">豆包大模型评测专家<span class="project-role">文搜图（ImageSearch）评测与团队管理</span><span class="project-highlight"><strong>20+ 人</strong> 团队管理 <i>·</i> <strong>10+ 小时/周</strong> 提效</span></h3>
             </div>
             <p class="project-intro">
               豆包文搜图工具（ImageSearch）主要在富媒体混排（图文混排）、超能 PPT 等场景中，出于呈现实体外观或配图排版的需要，由模型拆出尽可能前置消歧的搜索词（Query），调用搜索工具出图。模型使用工具的目标：给用户参考实体样子；匹配最适合插入当前排版最美观的图片。
@@ -1698,7 +2087,7 @@
           <article class="project-block">
             <div class="project-head">
               <p class="project-kicker">2024.1 - 2024.4<br>新氧 · BD 运营平台</p>
-              <h3 class="project-name">新氧 · BD 运营平台<span class="project-role">产品经理 · 机构分层 / 机构诊断 / 生态分析 / 商品分析</span></h3>
+              <h3 class="project-name">新氧 · BD 运营平台<span class="project-role">产品经理 · 机构分层 / 机构诊断 / 生态分析 / 商品分析</span><span class="project-highlight"><strong>+1 亿元</strong> 广告充值 <i>·</i> <strong>24,135 次/月</strong> 机构诊断</span></h3>
             </div>
 
             <div class="subsection">
@@ -1765,7 +2154,7 @@
           <article class="project-block">
             <div class="project-head">
               <p class="project-kicker">2022.10 - 2024.5<br>新氧 · 年框项目</p>
-              <h3 class="project-name">新氧 · 年框项目<span class="project-role">商家产品经理 · 签约 / 履约监控 / 权益发放 / 违约惩罚</span></h3>
+              <h3 class="project-name">新氧 · 年框项目<span class="project-role">商家产品经理 · 签约 / 履约监控 / 权益发放 / 违约惩罚</span><span class="project-highlight"><strong>5 亿元</strong> 签约金额 <i>·</i> <strong>+11%</strong> 履约率提升</span></h3>
             </div>
 
             <div class="subsection">
@@ -1813,7 +2202,7 @@
           <article class="project-block">
             <div class="project-head">
               <p class="project-kicker">2020.5 - 2022.5<br>东奥会计在线</p>
-              <h3 class="project-name">东奥会计在线项目<span class="project-role">电商产品经理 · BOSS 后台 / CRM / 个人中心 / 电商交易</span></h3>
+              <h3 class="project-name">东奥会计在线项目<span class="project-role">电商产品经理 · BOSS 后台 / CRM / 个人中心 / 电商交易</span><span class="project-highlight"><strong>95%</strong> 系统满意度 <i>·</i> <strong>63 万</strong> 物流 PV</span></h3>
             </div>
             <p class="project-intro">
               担任电商 &amp; B 端产品经理，负责东奥教学、电商及销售业务线的产品规划与建设，覆盖 BOSS 后台、CRM 销售管理系统、用户个人中心及电商交易等业务场景。主导需求调研、业务流程梳理、产品架构设计及项目落地，协调 UI、研发、测试等团队推进项目交付，持续优化业务流程、运营效率及用户体验。
@@ -1857,7 +2246,7 @@
           <article class="project-block">
             <div class="project-head">
               <p class="project-kicker">2018.8 - 2020.5<br>高顿教育</p>
-              <h3 class="project-name">高顿 CRM<span class="project-role">CRM 产品经理 · 线索 / 销售 / 客户 / 订单 / 权限</span></h3>
+              <h3 class="project-name">高顿 CRM<span class="project-role">CRM 产品经理 · 线索 / 销售 / 客户 / 订单 / 权限</span><span class="project-highlight"><strong>+20%</strong> 线索转化 <i>·</i> <strong>+63%</strong> 资源利用率</span></h3>
             </div>
 
             <div class="subsection">
@@ -1918,6 +2307,7 @@
               <div class="impact-card"><strong>20 万</strong><span>应用月 UV · 峰值</span></div>
               <div class="impact-card"><strong>63 万</strong><span>应用月 PV · 峰值</span></div>
             </div>
+            <p class="closing-statement">7 年 B 端产品经验，擅长把复杂业务规则产品化，用系统与数据驱动业务增长。</p>
             <p class="footer-note">Open to Product Opportunities · Beijing · Available Within One Month</p>
           </section>
         </div>
