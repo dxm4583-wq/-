@@ -160,7 +160,7 @@ export default function AppLayout() {
             </div>
           </div>
           <Space size={18} className="header-actions">
-            <Select value={selectedYear} onChange={setSelectedYear} options={[2026, 2027].map((value) => ({ value, label: `${value}年度` }))} />
+            <Select value={selectedYear} onChange={setSelectedYear} options={[2024, 2025, 2026, 2027].map((value) => ({ value, label: `${value}年度` }))} />
             <Tooltip title="重置演示数据">
               <Button type="text" icon={<ReloadOutlined />} onClick={handleReset} />
             </Tooltip>

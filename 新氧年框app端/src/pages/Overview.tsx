@@ -33,7 +33,7 @@ export default function Overview() {
       actual: items.reduce((sum, item) => sum + item.actual, 0),
     }
   })
-  const dataCutoffMonth = selectedYear === 2026 ? 12 : 12
+  const dataCutoffMonth = selectedYear === 2026 ? 10 : 12
   const signedMonths = yearContracts.map((item, index) => {
     const [createdYear, createdMonth] = item.createdAt.slice(0, 7).split('-').map(Number)
     if (createdYear === selectedYear && createdMonth <= dataCutoffMonth) return createdMonth
@@ -65,7 +65,7 @@ export default function Overview() {
     { title: '权益待发放', count: benefits.filter((item) => item.state === '待发放').length, path: '/benefits/plans', icon: <ClockCircleFilled />, color: '#fa8c16' },
     { title: '即将违约', count: warnings.filter((item) => item.level === '高' && item.status !== '已完成').length, path: '/penalties/institutions', icon: <ExclamationCircleFilled />, color: '#f04438' },
     { title: '合约异常', count: yearContracts.filter((item) => item.status === '履约预警').length, path: '/performance/warnings', icon: <ExclamationCircleFilled />, color: '#f79009' },
-    { title: '即将到期', count: yearContracts.filter((item) => item.endDate <= `${selectedYear}-12-31`).length, path: '/contracts/renewals', icon: <CheckCircleFilled />, color: '#12b76a' },
+    { title: '即将到期', count: yearContracts.filter((item) => item.endDate <= '2026-12-31').length, path: '/contracts/renewals', icon: <CheckCircleFilled />, color: '#12b76a' },
   ]
   const lifecycleStages = [
     { label: '签约建档', count: yearContracts.length, hint: '年度合同', path: '/signing/contracts', state: 'active' },
@@ -88,7 +88,7 @@ export default function Overview() {
       <PageHeader
         title={`${selectedYear} 年度策略总览`}
         description="从签约、权益到履约风险，掌握年度广告策略经营全貌"
-        extra={<><Tag color="blue">{selectedYear === 2026 ? '数据更新至 2026-12-17' : '2027 年签约准备期'}</Tag><Button type="primary" onClick={() => navigate('/signing/create')}>新建年度合约</Button></>}
+        extra={<><Tag color="blue">数据更新至 2026-10-31</Tag><Button type="primary" onClick={() => navigate('/signing/create')}>新建年度合约</Button></>}
       />
       <Card className="annual-command">
         <div className="command-head">

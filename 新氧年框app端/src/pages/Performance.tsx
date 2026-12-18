@@ -23,14 +23,13 @@ function usePerformanceData() {
 
 export function PerformanceOverview() {
   const { institutions, contracts, performances, institutionMap } = usePerformanceData()
-  const selectedYear = useAppStore((state) => state.selectedYear)
-  const active = performances.filter((item) => item.year === selectedYear && item.actual > 0)
-  const latestMonth = Math.max(0, ...active.map((item) => item.month))
+  const active = performances.filter((item) => item.actual > 0)
+  const latestMonth = Math.max(...active.map((item) => item.month))
   const current = active.filter((item) => item.month === latestMonth)
   const target = active.reduce((sum, item) => sum + item.target, 0)
   const actual = active.reduce((sum, item) => sum + item.actual, 0)
   const rate = target ? actual / target * 100 : 0
-  const monthData = Array.from({ length: 12 }, (_, index) => {
+  const monthData = Array.from({ length: 10 }, (_, index) => {
     const rows = active.filter((item) => item.month === index + 1)
     return { month: `${index + 1}月`, target: rows.reduce((s, i) => s + i.target, 0), actual: rows.reduce((s, i) => s + i.actual, 0), rate: rows.reduce((s, i) => s + i.actual, 0) / Math.max(rows.reduce((s, i) => s + i.target, 0), 1) * 100 }
   })
@@ -44,7 +43,7 @@ export function PerformanceOverview() {
 
   return (
     <>
-      <PageHeader title="履约总览" description={latestMonth ? `截至 ${selectedYear} 年 ${latestMonth} 月，监控目标、实际、风险与城市表现` : `${selectedYear} 年合同尚未进入履约期，当前展示签约准备数据`} />
+      <PageHeader title="履约总览" description={`截至 2026 年 ${latestMonth} 月，监控目标、实际、风险与城市表现`} />
       <Row gutter={16} className="metric-grid">
         <Col span={4}><MetricCard title="累计目标消耗" value={(target / 10000).toFixed(1)} suffix="万元" /></Col>
         <Col span={4}><MetricCard title="累计实际消耗" value={(actual / 10000).toFixed(1)} suffix="万元" tone="green" /></Col>
