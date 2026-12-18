@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>结论卡片工作台</title>
+  <style>
+    :root {
+      --bg: #f2f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafb;
+      --border: #d9e0e5;
+      --border-strong: #c8d2d9;
+      --text: #17212b;
+      --muted: #566570;
+      --subtle: #65737e;
+      --green: #087a56;
+      --green-dark: #056344;
+      --green-soft: #e5f5ee;
+      --green-pale: #dcefe5;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --red: #c74343;
+      --red-soft: #fff1f1;
+      --editor: #171e27;
+      --editor-top: #202936;
+      --editor-text: #dce7e2;
+      --editor-muted: #71808e;
+      --editor-line: #26313d;
+      --shadow: 0 10px 30px rgba(39, 57, 69, .08);
+      --ui: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,0) 220px),
+        var(--bg);
+      font-family: var(--ui);
+      font-size: 14px;
+    }
+
+    button, textarea, input { font: inherit; }
+
+    button {
+      border: 0;
+      color: inherit;
+    }
+
+    button:focus-visible, textarea:focus-visible, input:focus-visible {
+      outline: 2px solid rgba(11, 159, 110, .34);
+      outline-offset: 2px;
+    }
+
+    .app-header {
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.94);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--green);
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,.12);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .local-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--green-soft);
+    }
+
+    main {
+      height: calc(100vh - 64px);
+      min-height: 600px;
+      padding: 18px 20px 20px;
+    }
+
+    .workbench {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(460px, 1.1fr) minmax(420px, .9fr);
+      gap: 16px;
+    }
+
+    .left-workspace {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      scrollbar-color: #aebdb6 transparent;
+      scrollbar-width: thin;
+    }
+
+    .workspace-panel {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      animation: panel-in .34s ease both;
+    }
+
+    .preview-panel { animation-delay: .06s; }
+
+    .editor-panel {
+      flex: 0 0 clamp(500px, 62vh, 590px);
+    }
+
+    .send-panel {
+      flex: 0 0 auto;
+      overflow: visible;
+      animation-delay: .03s;
+    }
+
+    @keyframes panel-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    .panel-head {
+      min-height: 56px;
+      padding: 10px 14px 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+    }
+
+    .step {
+      color: var(--green-dark);
+      font: 700 11px/1 var(--mono);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .parse-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: var(--green-dark);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .parse-state::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .parse-state.error { color: var(--red); }
+    .parse-state.empty { color: var(--subtle); }
+
+    .byte-count {
+      padding-right: 2px;
+      color: #596873;
+      font: 11px/1 var(--mono);
+      white-space: nowrap;
+    }
+
+    .tool-button, .icon-button, .refresh-button {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      color: #334450;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s, transform .15s;
+    }
+
+    .tool-button {
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .tool-button:hover, .icon-button:hover {
+      border-color: #91a59c;
+      color: var(--green-dark);
+      background: #f7fcf9;
+    }
+
+    .tool-button:active, .icon-button:active, .refresh-button:active {
+      transform: translateY(1px);
+    }
+
+    .icon-button {
+      width: 32px;
+      padding: 0;
+    }
+
+    .icon-button svg, .refresh-button svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mode-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #f3f6f7;
+    }
+
+    .mode-button {
+      min-width: 50px;
+      height: 30px;
+      padding: 0 9px;
+      color: #5f6c77;
+      background: transparent;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .mode-button + .mode-button { border-left: 1px solid var(--border-strong); }
+
+    .mode-button.active {
+      color: var(--green-dark);
+      background: #fff;
+      box-shadow: inset 0 -2px 0 var(--green);
+      font-weight: 700;
+    }
+
+    .editor-shell {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      overflow: hidden;
+      background: var(--editor);
+    }
+
+    .validity-line {
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--green);
+      transition: background .18s;
+    }
+
+    .validity-line.error { background: var(--red); }
+    .validity-line.empty { background: var(--editor-muted); }
+
+    .line-gutter {
+      margin: 0;
+      padding: 17px 10px 36px 0;
+      overflow: hidden;
+      border-right: 1px solid var(--editor-line);
+      color: #96a6b4;
+      background: #151c24;
+      font: 12px/20px var(--mono);
+      text-align: right;
+      user-select: none;
+      white-space: pre;
+    }
+
+    #jsonEditor {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+      padding: 17px 18px 36px;
+      resize: none;
+      overflow: auto;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      color: var(--editor-text);
+      caret-color: #70ddb0;
+      background: var(--editor);
+      font: 12px/20px var(--mono);
+      tab-size: 2;
+      white-space: pre;
+    }
+
+    #jsonEditor::selection { background: rgba(50, 176, 127, .34); }
+
+    .editor-error {
+      min-height: 38px;
+      padding: 9px 16px;
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      border-top: 1px solid #462a31;
+      color: #ffb6b6;
+      background: #291d23;
+      font: 11px/18px var(--mono);
+    }
+
+    .editor-error.visible { display: flex; }
+
+    .error-mark {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #b56168;
+      border-radius: 50%;
+      font: 700 10px/1 var(--ui);
+    }
+
+    .editor-foot {
+      min-height: 42px;
+      padding: 8px 14px 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 11px;
+    }
+
+    .schema-hint {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #626f79;
+    }
+
+    .schema-hint code {
+      color: #52636e;
+      font-family: var(--mono);
+    }
+
+    .shortcut {
+      flex: 0 0 auto;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    kbd {
+      padding: 1px 4px;
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 3px;
+      color: #50606b;
+      background: #fff;
+      font: 10px/1.4 var(--mono);
+    }
+
+    .config-status {
+      color: var(--subtle);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .config-status.saved { color: var(--green-dark); }
+
+    .send-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: #f5f7f8;
+    }
+
+    .send-tab {
+      position: relative;
+      min-height: 42px;
+      padding: 0 14px;
+      color: #566671;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .send-tab:hover { color: var(--green-dark); background: #f9fbfa; }
+
+    .send-tab[aria-selected="true"] {
+      color: var(--green-dark);
+      background: #fff;
+    }
+
+    .send-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      right: 18%;
+      bottom: -1px;
+      left: 18%;
+      height: 2px;
+      background: var(--green);
+    }
+
+    .send-tab.private[aria-selected="true"] { color: var(--blue-dark); }
+    .send-tab.private[aria-selected="true"]::after { background: var(--blue); }
+
+    .send-form {
+      padding: 14px 16px 15px;
+    }
+
+    .send-form[hidden] { display: none; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-label {
+      color: #30414d;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .required-mark { color: var(--red); }
+
+    .form-control {
+      width: 100%;
+      min-height: 36px;
+      padding: 8px 10px;
+      resize: vertical;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      outline: 0;
+      color: var(--text);
+      background: #fff;
+      font-size: 12px;
+      line-height: 1.55;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    textarea.form-control { min-height: 76px; }
+    #sendFormat { min-height: 68px; }
+
+    .form-control:hover { border-color: #a9b7c0; }
+    .form-control:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(11, 159, 110, .09);
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: var(--red);
+      background: #fffafa;
+    }
+
+    .field-help {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .field-error {
+      min-height: 0;
+      color: var(--red);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .field-error:empty { display: none; }
+
+    .send-actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: auto minmax(220px, 1fr);
+      gap: 8px;
+    }
+
+    .send-button, .lookup-button, .save-config-button, .clear-config-button {
+      min-height: 38px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .15s, border-color .15s, transform .15s, opacity .15s;
+    }
+
+    .send-button:active, .lookup-button:active, .save-config-button:active {
+      transform: translateY(1px);
+    }
+
+    .send-button {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .send-button:hover { background: var(--green-dark); }
+    .send-button.private { background: var(--blue); }
+    .send-button.private:hover { background: var(--blue-dark); }
+
+    .send-button:disabled, .lookup-button:disabled {
+      cursor: wait;
+      opacity: .62;
+      transform: none;
+    }
+
+    .lookup-button, .save-config-button {
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      color: #40515d;
+      background: #fff;
+    }
+
+    .lookup-button:hover, .save-config-button:hover {
+      border-color: #91a59c;
+      color: var(--green-dark);
+      background: #f7fcf9;
+    }
+
+    .send-feedback {
+      min-height: 19px;
+      margin-top: 10px;
+      padding: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .send-feedback:empty { min-height: 0; margin-top: 0; }
+    .send-feedback.error { color: var(--red); }
+    .send-feedback.success { color: var(--green-dark); }
+    .send-feedback.info { color: #3b5f77; }
+
+    .send-footer {
+      min-height: 48px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .save-config-button { min-height: 32px; }
+
+    .clear-config-button {
+      min-height: 32px;
+      padding: 0;
+      color: var(--red);
+      background: transparent;
+      font-weight: 600;
+    }
+
+    .clear-config-button:hover { color: #a82f2f; text-decoration: underline; }
+
+    .recent-send {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .preview-body {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 18px;
+      overflow: auto;
+      background-color: #edf2f4;
+      background-image:
+        linear-gradient(rgba(118, 137, 149, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(118, 137, 149, .06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .preview-meta {
+      position: sticky;
+      z-index: 5;
+      top: -18px;
+      margin: -18px -18px 14px;
+      padding: 8px 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(201, 211, 217, .9);
+      color: var(--muted);
+      background: rgba(247, 250, 251, .95);
+      font-size: 11px;
+      backdrop-filter: blur(6px);
+    }
+
+    .update-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .update-time::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .preview-state-note {
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    .card-host {
+      width: min(100%, 680px);
+      margin: 0 auto;
+    }
+
+    .preview-scroll-shell {
+      width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-color: #aebdb6 transparent;
+      scrollbar-width: thin;
+    }
+
+    .preview-overflow-hint {
+      display: none;
+    }
+
+    .rendered-card {
+      overflow: hidden;
+      border: 1px solid #dfe5e1;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(44, 66, 78, .10);
+      animation: card-update .24s ease;
+    }
+
+    @keyframes card-update {
+      from { opacity: .6; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      padding: 17px 20px 15px;
+      border-bottom: 1px solid #c9ded3;
+      background: var(--green-pale);
+    }
+
+    .card-header-title {
+      margin: 0;
+      color: #107552;
+      font-size: 23px;
+      line-height: 1.28;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .card-header-subtitle {
+      margin-top: 6px;
+      color: #3b6252;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .card-content {
+      padding: 6px 20px 15px;
+      color: #17251f;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .card-markdown {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .card-markdown strong { font-weight: 800; }
+    .card-markdown + .card-markdown { margin-top: 6px; }
+
+    .card-rule {
+      height: 1px;
+      margin: 9px 0;
+      border: 0;
+      background: #dce3df;
+    }
+
+    .card-columns {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+      align-items: stretch;
+      border-bottom: 1px solid #dfe5e1;
+    }
+
+    .card-columns:last-child { border-bottom: 0; }
+
+    .card-column {
+      min-width: 0;
+      padding: 8px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-column:first-child { padding-left: 4px; }
+    .card-column:last-child { padding-right: 4px; }
+    .align-center { text-align: center; align-items: center; }
+    .align-right { text-align: right; align-items: flex-end; }
+
+    .metric-group { margin: 2px 0 8px; }
+
+    .metric-group-title .card-column {
+      padding-top: 10px;
+      padding-bottom: 8px;
+      color: #142b21;
+      font-weight: 800;
+    }
+
+    .metric-row .card-column:first-child {
+      color: #263b32;
+      font-weight: 650;
+    }
+
+    .metric-row .card-column:not(:first-child),
+    .metric-group-title .card-column:not(:first-child) {
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .metric-row:hover { background: #f7fbf9; }
+
+    .card-div { padding: 6px 0; }
+
+    .card-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 16px;
+      margin-top: 6px;
+    }
+
+    .card-note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-left: 2px solid #9ab9aa;
+      color: #5d6d65;
+      background: #f6f8f7;
+      font-size: 11px;
+    }
+
+    .unsupported-node {
+      margin: 6px 0;
+      padding: 6px 8px;
+      border: 1px dashed #c9d2cd;
+      color: #77857d;
+      background: #fafbfa;
+      font-size: 10px;
+    }
+
+    .empty-preview {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      border: 1px dashed #cbd5da;
+      border-radius: 7px;
+      color: var(--muted);
+      background: rgba(255,255,255,.72);
+      text-align: center;
+    }
+
+    .empty-inner { max-width: 260px; padding: 32px 20px; }
+
+    .empty-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #cbd7d1;
+      border-radius: 7px;
+      color: var(--green-dark);
+      background: #fff;
+      font: 700 16px/1 var(--mono);
+    }
+
+    .empty-title { margin-bottom: 5px; color: #46555f; font-weight: 700; }
+    .empty-desc { font-size: 12px; line-height: 1.65; }
+
+    .refresh-button {
+      padding: 0 11px;
+      color: #fff;
+      border-color: var(--green);
+      background: var(--green);
+      font-size: 12px;
+    }
+
+    .refresh-button:hover { background: var(--green-dark); }
+    .refresh-button[hidden] { display: none; }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      right: 22px;
+      bottom: 20px;
+      padding: 9px 13px;
+      border: 1px solid #bdd8cb;
+      border-radius: 5px;
+      color: #176646;
+      background: #f5fcf8;
+      box-shadow: 0 8px 22px rgba(24, 55, 42, .16);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .18s, transform .18s;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        height: auto;
+        min-height: calc(100vh - 64px);
+        padding: 14px;
+      }
+      .workbench {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+      .left-workspace {
+        overflow: visible;
+      }
+      .editor-panel {
+        flex-basis: auto;
+        height: clamp(520px, 60vh, 580px);
+        min-height: 0;
+      }
+      .send-panel { overflow: hidden; }
+      .preview-panel { min-height: 680px; }
+    }
+
+    @media (max-width: 600px) {
+      .app-header {
+        height: 58px;
+        padding: 0 14px;
+      }
+      .brand-mark { width: 30px; height: 30px; }
+      h1 { font-size: 16px; }
+      .brand-subtitle { display: none; }
+      .local-status { font-size: 11px; }
+      main {
+        height: auto;
+        min-height: calc(100vh - 58px);
+        padding: 10px;
+      }
+      .workbench { gap: 10px; }
+      .left-workspace { gap: 10px; }
+      .workspace-panel { border-radius: 6px; }
+      .editor-panel {
+        height: clamp(500px, 68vh, 550px);
+        min-height: 0;
+      }
+      .preview-panel { min-height: 620px; }
+      .panel-head {
+        min-height: 96px;
+        padding: 11px 12px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .toolbar {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .editor-panel .toolbar {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .editor-panel .parse-state {
+        grid-column: 1 / 4;
+        margin: 0;
+      }
+      .editor-panel .byte-count {
+        grid-column: 4 / 7;
+        text-align: right;
+      }
+      .editor-panel .tool-button {
+        width: 100%;
+        grid-column: span 2;
+        padding-inline: 6px;
+      }
+      .send-panel .panel-head {
+        min-height: 56px;
+        align-items: center;
+        flex-direction: row;
+      }
+      .editor-shell { grid-template-columns: 38px minmax(0, 1fr); }
+      .line-gutter { padding-right: 7px; }
+      #jsonEditor { padding-right: 12px; padding-left: 12px; }
+      .editor-foot { align-items: flex-start; }
+      .shortcut { display: none; }
+      .send-form { padding: 12px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+      .send-actions { grid-template-columns: 1fr; }
+      .lookup-button, .send-button { width: 100%; min-height: 42px; }
+      .send-footer {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        padding: 9px 12px;
+      }
+      .save-config-button { min-height: 38px; }
+      .clear-config-button { min-height: 38px; }
+      .recent-send {
+        flex-basis: 100%;
+        margin-left: 0;
+        text-align: left;
+      }
+      .preview-body { padding: 10px; }
+      .preview-meta {
+        top: -10px;
+        margin: -10px -10px 10px;
+        padding: 8px 10px;
+      }
+      .preview-overflow-hint {
+        width: max-content;
+        margin: 0 0 8px auto;
+        padding: 3px 7px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid #cbd7d1;
+        border-radius: 4px;
+        color: #5e7067;
+        background: rgba(255,255,255,.88);
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      .preview-overflow-hint svg {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .card-header { padding: 14px 14px 12px; }
+      .card-host { min-width: 540px; }
+      .card-header-title { font-size: 19px; }
+      .card-content { padding: 5px 12px 12px; font-size: 11px; }
+      .card-column { padding-right: 3px; padding-left: 3px; }
+      .metric-row .card-column:not(:first-child),
+      .metric-group-title .card-column:not(:first-child) { font-size: 10.5px; }
+      .card-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M5 4.5h6.5L15 8v7.5H5z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M11.5 4.5V8H15M7.5 11h5M7.5 13.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <h1>结论卡片工作台</h1>
+        <span class="brand-subtitle">JSON 实时预览</span>
+      </div>
+    </div>
+    <div class="local-status"><span class="status-dot"></span>本地解析</div>
+  </header>
+
+  <main>
+    <section class="workbench" aria-label="卡片 JSON 工作台">
+      <div class="left-workspace">
+        <section class="workspace-panel editor-panel" aria-labelledby="editorTitle">
+          <header class="panel-head">
+            <div class="panel-title">
+              <span class="step">01</span>
+              <h2 id="editorTitle">卡片 JSON</h2>
+            </div>
+            <div class="toolbar">
+              <span id="parseState" class="parse-state" aria-live="polite">JSON 有效</span>
+              <span id="byteCount" class="byte-count">0 bytes</span>
+              <button id="sampleButton" class="tool-button" type="button">载入示例</button>
+              <button id="formatButton" class="tool-button" type="button">格式化</button>
+              <button id="copyButton" class="tool-button" type="button">复制</button>
+            </div>
+          </header>
+
+          <div class="editor-shell">
+            <div id="validityLine" class="validity-line"></div>
+            <pre id="lineGutter" class="line-gutter" aria-hidden="true">1</pre>
+            <textarea id="jsonEditor" aria-label="卡片 JSON 编辑器" spellcheck="false" wrap="off"></textarea>
+          </div>
+          <div id="editorError" class="editor-error" role="alert">
+            <span class="error-mark">!</span>
+            <span id="errorText"></span>
+          </div>
+          <footer class="editor-foot">
+            <span class="schema-hint">支持 <code>header</code>、<code>markdown</code>、<code>column_set</code>、<code>div</code>、<code>note</code></span>
+            <span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 刷新</span>
+          </footer>
+        </section>
+
+        <section class="workspace-panel send-panel" aria-labelledby="sendTitle">
+          <header class="panel-head">
+            <div class="panel-title">
+              <span class="step">02</span>
+              <h2 id="sendTitle">发送配置</h2>
+            </div>
+            <span id="configStatus" class="config-status">未保存</span>
+          </header>
+
+          <div class="send-tabs" role="tablist" aria-label="发送方式">
+            <button id="groupTab" class="send-tab" type="button" role="tab" aria-selected="true" aria-controls="groupPanel" tabindex="0">发送到群聊</button>
+            <button id="privateTab" class="send-tab private" type="button" role="tab" aria-selected="false" aria-controls="privatePanel" tabindex="-1">按邮箱私聊</button>
+          </div>
+
+          <div id="groupPanel" role="tabpanel" aria-labelledby="groupTab">
+            <form id="groupForm" class="send-form" novalidate>
+              <div class="form-grid">
+              <div class="form-field full">
+                <label class="form-label" for="chatId">目标群 Chat ID <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="chatId" class="form-control" type="text" autocomplete="off" aria-describedby="chatIdError" placeholder="例如：oc_a1b2c3d4e5">
+                <span id="chatIdError" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="followEmails">关注人邮箱</label>
+                <textarea id="followEmails" class="form-control" aria-describedby="followEmailsError" placeholder="zhangsan@example.com&#10;lisi@example.com"></textarea>
+                <span id="followEmailsError" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ccEmails">抄送人邮箱</label>
+                <textarea id="ccEmails" class="form-control" aria-describedby="ccEmailsError" placeholder="wangwu@example.com"></textarea>
+                <span id="ccEmailsError" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field full">
+                <label class="form-label" for="sendFormat">发送格式（{{关注人}} / {{抄送人}}）</label>
+                <textarea id="sendFormat" class="form-control" aria-describedby="sendFormatHelp"></textarea>
+                <span id="sendFormatHelp" class="field-help">收件人占位符将按填写顺序替换为模拟 Open ID。</span>
+              </div>
+              </div>
+              <div class="send-actions">
+                <button id="lookupButton" class="lookup-button" type="button">查询 Open ID</button>
+                <button id="groupSendButton" class="send-button" type="submit">发送到飞书群</button>
+              </div>
+              <div id="groupFeedback" class="send-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div id="privatePanel" role="tabpanel" aria-labelledby="privateTab" hidden>
+            <form id="privateForm" class="send-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="targetEmails">目标人员邮箱 <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="targetEmails" class="form-control" aria-describedby="targetEmailsHelp targetEmailsError" placeholder="支持逗号、分号、空格或换行分隔"></textarea>
+                <span id="targetEmailsError" class="field-error" aria-live="polite"></span>
+                <span id="targetEmailsHelp" class="field-help">系统将邮箱转换为模拟飞书 Open ID，并以机器人私聊卡片的形式逐人发送。</span>
+              </div>
+              <div class="send-actions" style="grid-template-columns:1fr">
+                <button id="privateSendButton" class="send-button private" type="submit">发送卡片给对应人员</button>
+              </div>
+              <div id="privateFeedback" class="send-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <footer class="send-footer">
+            <button id="saveConfigButton" class="save-config-button" type="button">保存当前配置</button>
+            <button id="clearConfigButton" class="clear-config-button" type="button">清除配置</button>
+            <span id="recentSend" class="recent-send">最近发送：暂无</span>
+          </footer>
+        </section>
+      </div>
+
+      <section class="workspace-panel preview-panel" aria-labelledby="previewTitle">
+        <header class="panel-head">
+          <div class="panel-title">
+            <span class="step">03</span>
+            <h2 id="previewTitle">卡片预览</h2>
+          </div>
+          <div class="toolbar">
+            <div class="mode-switch" role="group" aria-label="预览更新模式">
+              <button id="realtimeMode" class="mode-button active" type="button" aria-pressed="true">实时</button>
+              <button id="manualMode" class="mode-button" type="button" aria-pressed="false">手动</button>
+            </div>
+            <button id="refreshButton" class="refresh-button" type="button" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M18.2 15a7 7 0 1 1-1.1-7.7L20 11"/></svg>
+              刷新预览
+            </button>
+            <button id="iconRefreshButton" class="icon-button" type="button" aria-label="刷新预览" title="刷新预览">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M18.2 15a7 7 0 1 1-1.1-7.7L20 11"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="preview-body">
+          <div class="preview-meta">
+            <span id="updateTime" class="update-time">等待解析</span>
+            <span id="previewStateNote" class="preview-state-note">实时同步</span>
+          </div>
+          <div class="preview-overflow-hint" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M3 10h14M6 7l-3 3 3 3M14 7l3 3-3 3"/></svg>
+            横向滑动查看
+          </div>
+          <div class="preview-scroll-shell" role="region" tabindex="0" aria-label="卡片预览，可横向滚动">
+            <div id="cardHost" class="card-host" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_CONTENT = "conclusion-card-json";
+      const STORAGE_MODE = "conclusion-card-realtime";
+      const STORAGE_SEND_CONFIG = "conclusion-card-send-config";
+      const DEFAULT_SEND_FORMAT = "第一次工具流式结论 辛苦 {{关注人}} 确认～ cc{{抄送人}}";
+      const colorMap = {
+        green: "#087a56",
+        red: "#c74343",
+        orange: "#b86c18",
+        blue: "#3272a8",
+        grey: "#687682",
+        gray: "#687682",
+        cv_link: "#087a56",
+        cv_text: "#17212b"
+      };
+
+      const sampleData = {
+        config: { wide_screen_mode: true },
+        header: {
+          template: "green",
+          title: { tag: "plain_text", content: "豆包搜索文搜图工具到端流式-1127" },
+          subtitle: { tag: "plain_text", content: "评估日期：1114-1127　评估环境：豆包文搜图线上　评估文档：V3.0" }
+        },
+        elements: [
+          {
+            tag: "column_set",
+            style: "group-title",
+            columns: [
+              { tag: "column", width: "weighted", weight: 1.35, elements: [{ tag: "markdown", content: "**prompt 粒度指标**" }] },
+              { tag: "column", width: "weighted", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**1114-1127**" }] },
+              { tag: "column", width: "weighted", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**1031-1113**" }] },
+              { tag: "column", width: "weighted", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**季度基线**" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**端到端 劝退doc 透出率**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "3.64%（4/110）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "6.32%（6/95）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "11.00%（11/100）" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**端到端张冠李戴率**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "0.00%（0/110）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "0.00%（0/95）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "2.00%（2/100）" }] }
+            ]
+          },
+          { tag: "hr" },
+          {
+            tag: "column_set",
+            style: "group-title",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**搜索过程指标**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**1114-1127**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**1031-1113**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**季度基线**" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**Top6 可用率**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "<font color=\"green\">78.91%</font>（232/294）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "86.84%（264/304）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "92.95%（211/227）" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**Top6 劝退率**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "38.44%（113/294）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "28.62%（87/304）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "33.92%（77/227）" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**Top6 张冠李戴率**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "5.78%（17/294）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "3.62%（11/304）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "4.85%（11/227）" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**空搜率**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "0.00%（0/81）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "0.00%（0/304）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "0.00%（0/227）" }] }
+            ]
+          },
+          { tag: "hr" },
+          {
+            tag: "column_set",
+            style: "group-title",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**doc 粒度指标**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**1114-1127**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**1031-1113**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "**季度基线**" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**劝退 doc 占比**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "17.99%（314/1745）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "13.28%（240/1807）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "14.39%（193/1341）" }] }
+            ]
+          },
+          {
+            tag: "column_set",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**张冠李戴 doc 占比**" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "2.10%（37/1745）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "1.15%（21/1807）" }] },
+              { tag: "column", weight: 1, horizontal_align: "center", elements: [{ tag: "markdown", content: "1.94%（26/1341）" }] }
+            ]
+          },
+          {
+            tag: "note",
+            elements: [{ tag: "plain_text", content: "数据口径：结果按线上评估样本统计，括号内为命中数 / 样本数。" }]
+          }
+        ]
+      };
+
+      const editor = document.getElementById("jsonEditor");
+      const gutter = document.getElementById("lineGutter");
+      const parseState = document.getElementById("parseState");
+      const byteCount = document.getElementById("byteCount");
+      const validityLine = document.getElementById("validityLine");
+      const editorError = document.getElementById("editorError");
+      const errorText = document.getElementById("errorText");
+      const cardHost = document.getElementById("cardHost");
+      const updateTime = document.getElementById("updateTime");
+      const previewStateNote = document.getElementById("previewStateNote");
+      const realtimeMode = document.getElementById("realtimeMode");
+      const manualMode = document.getElementById("manualMode");
+      const refreshButton = document.getElementById("refreshButton");
+      const toast = document.getElementById("toast");
+      const groupTab = document.getElementById("groupTab");
+      const privateTab = document.getElementById("privateTab");
+      const groupPanel = document.getElementById("groupPanel");
+      const privatePanel = document.getElementById("privatePanel");
+      const groupForm = document.getElementById("groupForm");
+      const privateForm = document.getElementById("privateForm");
+      const configStatus = document.getElementById("configStatus");
+      const chatId = document.getElementById("chatId");
+      const followEmails = document.getElementById("followEmails");
+      const ccEmails = document.getElementById("ccEmails");
+      const sendFormat = document.getElementById("sendFormat");
+      const targetEmails = document.getElementById("targetEmails");
+      const lookupButton = document.getElementById("lookupButton");
+      const groupSendButton = document.getElementById("groupSendButton");
+      const privateSendButton = document.getElementById("privateSendButton");
+      const groupFeedback = document.getElementById("groupFeedback");
+      const privateFeedback = document.getElementById("privateFeedback");
+      const recentSend = document.getElementById("recentSend");
+
+      let realtime = localStorage.getItem(STORAGE_MODE) !== "false";
+      let sendMode = "group";
+      let debounceTimer = 0;
+      let toastTimer = 0;
+      let lastValidData = null;
+      let sendPending = false;
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function limitedMarkdown(value) {
+        let safe = escapeHtml(value);
+        safe = safe.replace(
+          /&lt;font\s+color=&quot;([a-zA-Z0-9_#-]+)&quot;&gt;([\s\S]*?)&lt;\/font&gt;/gi,
+          (_, color, content) => {
+            const normalized = colorMap[color.toLowerCase()] || (/^#[0-9a-f]{3,6}$/i.test(color) ? color : colorMap.cv_text);
+            return '<span style="color:' + normalized + '">' + content + "</span>";
+          }
+        );
+        safe = safe.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+        return safe.replace(/\r?\n/g, "<br>");
+      }
+
+      function textContent(node) {
+        if (node == null) return "";
+        if (typeof node === "string" || typeof node === "number") return String(node);
+        return node.content ?? node.text ?? "";
+      }
+
+      function renderMarkdown(node) {
+        return '<div class="card-markdown">' + limitedMarkdown(textContent(node)) + "</div>";
+      }
+
+      function renderColumn(node) {
+        const weight = Math.max(.2, Number(node.weight) || 1);
+        const align = node.horizontal_align === "right" ? "align-right" : node.horizontal_align === "center" ? "align-center" : "";
+        const children = Array.isArray(node.elements) ? node.elements.map(renderNode).join("") : "";
+        return '<div class="card-column ' + align + '" style="flex:' + weight + ' 1 0">' + children + "</div>";
+      }
+
+      function renderNode(node) {
+        if (node == null) return "";
+        if (typeof node === "string" || typeof node === "number") return renderMarkdown({ content: node });
+
+        switch (node.tag) {
+          case "markdown":
+          case "plain_text":
+            return renderMarkdown(node);
+          case "hr":
+            return '<hr class="card-rule">';
+          case "column_set": {
+            const style = node.style === "group-title" ? "metric-group-title" : "metric-row";
+            const columns = Array.isArray(node.columns) ? node.columns.map(renderColumn).join("") : "";
+            return '<div class="card-columns ' + style + '">' + columns + "</div>";
+          }
+          case "column":
+            return renderColumn(node);
+          case "div": {
+            const main = node.text ? renderNode(node.text) : "";
+            const fields = Array.isArray(node.fields)
+              ? '<div class="card-fields">' + node.fields.map(renderNode).join("") + "</div>"
+              : "";
+            return '<div class="card-div">' + main + fields + "</div>";
+          }
+          case "note": {
+            const note = Array.isArray(node.elements) ? node.elements.map(renderNode).join("") : "";
+            return '<div class="card-note">' + note + "</div>";
+          }
+          default: {
+            const visibleContent = textContent(node);
+            if (visibleContent) return renderMarkdown({ content: visibleContent });
+            if (Array.isArray(node.elements)) return node.elements.map(renderNode).join("");
+            return '<div class="unsupported-node">暂不支持的可见节点：' + escapeHtml(node.tag || "unknown") + "</div>";
+          }
+        }
+      }
+
+      function renderConvenience(data) {
+        const header = {
+          title: { content: data.title || "未命名结论卡片" },
+          subtitle: { content: data.subtitle || "" }
+        };
+        const elements = [];
+        (data.sections || []).forEach(section => {
+          const columnNames = Array.isArray(section.columns) ? section.columns : [];
+          elements.push({
+            tag: "column_set",
+            style: "group-title",
+            columns: [
+              { tag: "column", weight: 1.35, elements: [{ tag: "markdown", content: "**" + (section.title || "指标") + "**" }] },
+              ...columnNames.map(name => ({ tag: "column", horizontal_align: "center", elements: [{ tag: "markdown", content: "**" + name + "**" }] }))
+            ]
+          });
+          (section.rows || []).forEach(row => {
+            const values = Array.isArray(row) ? row : [row.label, ...(row.values || [])];
+            elements.push({
+              tag: "column_set",
+              columns: values.map((value, index) => ({
+                tag: "column",
+                weight: index === 0 ? 1.35 : 1,
+                horizontal_align: index === 0 ? "left" : "center",
+                elements: [{ tag: "markdown", content: (index === 0 ? "**" : "") + String(value ?? "") + (index === 0 ? "**" : "") }]
+              }))
+            });
+          });
+        });
+        return { header, elements };
+      }
+
+      function renderCard(source) {
+        const data = source && source.sections ? renderConvenience(source) : source;
+        const header = data.header || {};
+        const title = textContent(header.title) || textContent(data.title) || "结论卡片";
+        const subtitle = textContent(header.subtitle) || textContent(data.subtitle);
+        const headerHtml =
+          '<header class="card-header">' +
+            '<h3 class="card-header-title">' + escapeHtml(title) + "</h3>" +
+            (subtitle ? '<div class="card-header-subtitle">' + limitedMarkdown(subtitle) + "</div>" : "") +
+          "</header>";
+        const elements = Array.isArray(data.elements) ? data.elements : [];
+        const content = elements.length
+          ? elements.map(renderNode).join("")
+          : '<div class="unsupported-node">当前 JSON 没有可渲染的 elements。</div>';
+        cardHost.innerHTML = '<article class="rendered-card">' + headerHtml + '<div class="card-content">' + content + "</div></article>";
+      }
+
+      function renderEmpty() {
+        cardHost.innerHTML =
+          '<div class="empty-preview"><div class="empty-inner">' +
+          '<div class="empty-icon">{ }</div>' +
+          '<div class="empty-title">等待卡片 JSON</div>' +
+          '<div class="empty-desc">在左侧输入内容后，这里会显示安全解析的卡片预览。</div>' +
+          "</div></div>";
+      }
+
+      function formatError(error, input) {
+        const message = String(error && error.message ? error.message : error);
+        const positionMatch = message.match(/position\s+(\d+)/i);
+        if (!positionMatch) return message;
+        const position = Number(positionMatch[1]);
+        const before = input.slice(0, position);
+        const line = before.split("\n").length;
+        const lastBreak = before.lastIndexOf("\n");
+        const column = position - lastBreak;
+        return "第 " + line + " 行，第 " + column + " 列： " + message;
+      }
+
+      function updateStatus(type, message) {
+        parseState.className = "parse-state" + (type === "valid" ? "" : " " + type);
+        validityLine.className = "validity-line" + (type === "valid" ? "" : " " + type);
+        parseState.textContent = message;
+      }
+
+      function refreshPreview() {
+        const input = editor.value.trim();
+        editorError.classList.remove("visible");
+
+        if (!input) {
+          updateStatus("empty", "等待输入");
+          lastValidData = null;
+          renderEmpty();
+          updateTime.textContent = "尚未更新";
+          previewStateNote.textContent = realtime ? "实时同步" : "手动更新";
+          return false;
+        }
+
+        try {
+          const data = JSON.parse(input);
+          if (!data || typeof data !== "object" || Array.isArray(data)) {
+            throw new Error("根节点必须是 JSON 对象");
+          }
+          lastValidData = data;
+          renderCard(data);
+          updateStatus("valid", "JSON 有效");
+          const now = new Date();
+          updateTime.textContent = "已更新 " + now.toLocaleTimeString("zh-CN", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          previewStateNote.textContent = realtime ? "实时同步" : "手动更新";
+          return true;
+        } catch (error) {
+          const detail = formatError(error, input);
+          updateStatus("error", "JSON 错误");
+          errorText.textContent = detail;
+          editorError.classList.add("visible");
+          previewStateNote.textContent = lastValidData ? "保留上次有效预览" : "解析失败";
+          if (!lastValidData) renderEmpty();
+          return false;
+        }
+      }
+
+      function updateEditorMeta() {
+        const content = editor.value;
+        const bytes = new Blob([content]).size;
+        byteCount.textContent = bytes.toLocaleString("zh-CN") + " bytes";
+        const lineCount = Math.max(1, content.split("\n").length);
+        gutter.textContent = Array.from({ length: lineCount }, (_, index) => index + 1).join("\n");
+        localStorage.setItem(STORAGE_CONTENT, content);
+      }
+
+      function setMode(nextRealtime) {
+        realtime = nextRealtime;
+        localStorage.setItem(STORAGE_MODE, String(realtime));
+        realtimeMode.classList.toggle("active", realtime);
+        manualMode.classList.toggle("active", !realtime);
+        realtimeMode.setAttribute("aria-pressed", String(realtime));
+        manualMode.setAttribute("aria-pressed", String(!realtime));
+        refreshButton.hidden = realtime;
+        previewStateNote.textContent = realtime ? "实时同步" : "手动更新";
+        if (realtime) refreshPreview();
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 1600);
+      }
+
+      function setConfigStatus(saved) {
+        configStatus.textContent = saved ? "已加载本地配置" : "未保存";
+        configStatus.classList.toggle("saved", saved);
+      }
+
+      function setSendMode(mode, focusTab = false) {
+        sendMode = mode === "private" ? "private" : "group";
+        const isGroup = sendMode === "group";
+        groupTab.setAttribute("aria-selected", String(isGroup));
+        privateTab.setAttribute("aria-selected", String(!isGroup));
+        groupTab.tabIndex = isGroup ? 0 : -1;
+        privateTab.tabIndex = isGroup ? -1 : 0;
+        groupPanel.hidden = !isGroup;
+        privatePanel.hidden = isGroup;
+        if (focusTab) (isGroup ? groupTab : privateTab).focus();
+        setConfigStatus(false);
+      }
+
+      function splitEmails(value) {
+        return [...new Set(
+          String(value || "")
+            .split(/[\s,;，；]+/)
+            .map(item => item.trim().toLowerCase())
+            .filter(Boolean)
+        )];
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      }
+
+      function setFieldError(input, message) {
+        const error = document.getElementById(input.id + "Error");
+        input.setAttribute("aria-invalid", String(Boolean(message)));
+        if (error) error.textContent = message;
+      }
+
+      function clearFieldErrors(inputs) {
+        inputs.forEach(input => setFieldError(input, ""));
+      }
+
+      function validateEmailField(input, required) {
+        const emails = splitEmails(input.value);
+        if (required && !emails.length) {
+          setFieldError(input, "请至少填写一个目标人员邮箱。");
+          return { valid: false, emails };
+        }
+        const invalid = emails.filter(email => !isValidEmail(email));
+        if (invalid.length) {
+          setFieldError(input, "邮箱格式不正确：" + invalid.join("、"));
+          return { valid: false, emails };
+        }
+        setFieldError(input, "");
+        return { valid: true, emails };
+      }
+
+      function validateGroup(requireChatId) {
+        clearFieldErrors([chatId, followEmails, ccEmails]);
+        let firstInvalid = null;
+        if (requireChatId && !chatId.value.trim()) {
+          setFieldError(chatId, "请输入目标群 Chat ID。");
+          firstInvalid = chatId;
+        }
+        const follow = validateEmailField(followEmails, false);
+        const cc = validateEmailField(ccEmails, false);
+        if (!firstInvalid && !follow.valid) firstInvalid = followEmails;
+        if (!firstInvalid && !cc.valid) firstInvalid = ccEmails;
+        return { valid: !firstInvalid, firstInvalid, follow: follow.emails, cc: cc.emails };
+      }
+
+      function validatePrivate() {
+        clearFieldErrors([targetEmails]);
+        const result = validateEmailField(targetEmails, true);
+        return { valid: result.valid, firstInvalid: result.valid ? null : targetEmails, emails: result.emails };
+      }
+
+      function showSendFeedback(element, message, type) {
+        element.textContent = message;
+        element.className = "send-feedback" + (type ? " " + type : "");
+      }
+
+      function focusInvalid(result, feedback, message) {
+        showSendFeedback(feedback, message, "error");
+        if (result.firstInvalid) result.firstInvalid.focus();
+      }
+
+      function simulatedOpenId(email) {
+        let hash = 2166136261;
+        for (let index = 0; index < email.length; index += 1) {
+          hash ^= email.charCodeAt(index);
+          hash = Math.imul(hash, 16777619);
+        }
+        return "ou_" + (hash >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function setLoading(button, loading, loadingText, idleText) {
+        button.disabled = loading;
+        button.textContent = loading ? loadingText : idleText;
+      }
+
+      function markRecent(message) {
+        const time = new Date().toLocaleString("zh-CN", {
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        recentSend.textContent = "最近发送：" + time + " · " + message;
+      }
+
+      function currentSendConfig() {
+        return {
+          mode: sendMode,
+          chatId: chatId.value,
+          followEmails: followEmails.value,
+          ccEmails: ccEmails.value,
+          sendFormat: sendFormat.value,
+          targetEmails: targetEmails.value
+        };
+      }
+
+      function saveSendConfig() {
+        localStorage.setItem(STORAGE_SEND_CONFIG, JSON.stringify(currentSendConfig()));
+        setConfigStatus(true);
+        showToast("发送配置已保存");
+      }
+
+      function restoreSendConfig() {
+        sendFormat.value = DEFAULT_SEND_FORMAT;
+        const storedConfig = localStorage.getItem(STORAGE_SEND_CONFIG);
+        if (!storedConfig) {
+          setSendMode("group");
+          setConfigStatus(false);
+          return;
+        }
+        try {
+          const config = JSON.parse(storedConfig);
+          chatId.value = config.chatId || "";
+          followEmails.value = config.followEmails || "";
+          ccEmails.value = config.ccEmails || "";
+          sendFormat.value = config.sendFormat || DEFAULT_SEND_FORMAT;
+          targetEmails.value = config.targetEmails || "";
+          setSendMode(config.mode);
+          setConfigStatus(true);
+        } catch (_) {
+          localStorage.removeItem(STORAGE_SEND_CONFIG);
+          setSendMode("group");
+          setConfigStatus(false);
+        }
+      }
+
+      function clearSendConfig() {
+        localStorage.removeItem(STORAGE_SEND_CONFIG);
+        chatId.value = "";
+        followEmails.value = "";
+        ccEmails.value = "";
+        sendFormat.value = DEFAULT_SEND_FORMAT;
+        targetEmails.value = "";
+        clearFieldErrors([chatId, followEmails, ccEmails, targetEmails]);
+        showSendFeedback(groupFeedback, "", "");
+        showSendFeedback(privateFeedback, "", "");
+        recentSend.textContent = "最近发送：暂无";
+        setSendMode("group");
+        setConfigStatus(false);
+        showToast("发送配置已清除");
+      }
+
+      async function simulateGroupSend(event) {
+        event.preventDefault();
+        if (sendPending) return;
+        const result = validateGroup(true);
+        if (!result.valid) {
+          focusInvalid(result, groupFeedback, "请修正标记的发送配置后重试。");
+          return;
+        }
+        if (!refreshPreview()) {
+          showSendFeedback(groupFeedback, "当前 JSON 无效，已阻止发送；右侧保留上次有效预览。", "error");
+          editor.focus();
+          return;
+        }
+        sendPending = true;
+        setLoading(groupSendButton, true, "正在发送…", "发送到飞书群");
+        showSendFeedback(groupFeedback, "正在模拟发送卡片，请稍候…", "info");
+        await new Promise(resolve => setTimeout(resolve, 650));
+        showSendFeedback(
+          groupFeedback,
+          "发送成功：群 " + chatId.value.trim() + "，关注人 " + result.follow.length + " 人，抄送人 " + result.cc.length + " 人。",
+          "success"
+        );
+        markRecent("群聊发送成功");
+        setLoading(groupSendButton, false, "正在发送…", "发送到飞书群");
+        sendPending = false;
+      }
+
+      async function simulatePrivateSend(event) {
+        event.preventDefault();
+        if (sendPending) return;
+        const result = validatePrivate();
+        if (!result.valid) {
+          focusInvalid(result, privateFeedback, "请修正标记的目标邮箱后重试。");
+          return;
+        }
+        if (!refreshPreview()) {
+          showSendFeedback(privateFeedback, "当前 JSON 无效，已阻止发送；右侧保留上次有效预览。", "error");
+          editor.focus();
+          return;
+        }
+        sendPending = true;
+        setLoading(privateSendButton, true, "正在发送…", "发送卡片给对应人员");
+        showSendFeedback(privateFeedback, "正在转换模拟 Open ID 并发送卡片…", "info");
+        await new Promise(resolve => setTimeout(resolve, 650));
+        showSendFeedback(privateFeedback, "发送成功：已向 " + result.emails.length + " 位唯一人员发送私聊卡片。", "success");
+        markRecent("私聊 " + result.emails.length + " 人");
+        setLoading(privateSendButton, false, "正在发送…", "发送卡片给对应人员");
+        sendPending = false;
+      }
+
+      function insertTab(event) {
+        if (event.key !== "Tab") return;
+        event.preventDefault();
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        editor.setRangeText("  ", start, end, "end");
+        editor.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      editor.addEventListener("input", () => {
+        updateEditorMeta();
+        if (!realtime) {
+          previewStateNote.textContent = "有未应用的更改";
+          return;
+        }
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(refreshPreview, 240);
+      });
+
+      editor.addEventListener("scroll", () => {
+        gutter.scrollTop = editor.scrollTop;
+      });
+
+      editor.addEventListener("keydown", event => {
+        insertTab(event);
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          event.preventDefault();
+          refreshPreview();
+        }
+      });
+
+      document.getElementById("sampleButton").addEventListener("click", () => {
+        editor.value = JSON.stringify(sampleData, null, 2);
+        updateEditorMeta();
+        refreshPreview();
+        showToast("已载入示例");
+      });
+
+      document.getElementById("formatButton").addEventListener("click", () => {
+        try {
+          editor.value = JSON.stringify(JSON.parse(editor.value), null, 2);
+          updateEditorMeta();
+          refreshPreview();
+          showToast("格式化完成");
+        } catch (error) {
+          refreshPreview();
+          showToast("请先修复 JSON 错误");
+        }
+      });
+
+      document.getElementById("copyButton").addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(editor.value);
+          } else {
+            editor.focus();
+            editor.select();
+            if (!document.execCommand("copy")) throw new Error("copy failed");
+            editor.setSelectionRange(0, 0);
+          }
+          showToast("JSON 已复制");
+        } catch (_) {
+          showToast("复制失败，请手动复制");
+        }
+      });
+
+      realtimeMode.addEventListener("click", () => setMode(true));
+      manualMode.addEventListener("click", () => setMode(false));
+      refreshButton.addEventListener("click", refreshPreview);
+      document.getElementById("iconRefreshButton").addEventListener("click", refreshPreview);
+
+      groupTab.addEventListener("click", () => setSendMode("group"));
+      privateTab.addEventListener("click", () => setSendMode("private"));
+      [groupTab, privateTab].forEach(tab => {
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const mode = event.key === "ArrowLeft" || event.key === "Home" ? "group" : "private";
+          setSendMode(mode, true);
+        });
+      });
+
+      [chatId, followEmails, ccEmails, sendFormat, targetEmails].forEach(input => {
+        input.addEventListener("input", () => {
+          if (input.id !== "sendFormat") setFieldError(input, "");
+          setConfigStatus(false);
+        });
+      });
+
+      lookupButton.addEventListener("click", async () => {
+        if (sendPending) return;
+        const result = validateGroup(false);
+        if (!result.valid) {
+          focusInvalid(result, groupFeedback, "请先修正邮箱格式。");
+          return;
+        }
+        sendPending = true;
+        setLoading(lookupButton, true, "查询中…", "查询 Open ID");
+        showSendFeedback(groupFeedback, "正在本地模拟查询 Open ID…", "info");
+        await new Promise(resolve => setTimeout(resolve, 450));
+        const allEmails = [...new Set([...result.follow, ...result.cc])];
+        const sample = allEmails.slice(0, 2).map(email => email + " → " + simulatedOpenId(email)).join("；");
+        const message = allEmails.length
+          ? "查询完成：共 " + allEmails.length + " 个唯一邮箱。" + (sample ? " " + sample : "")
+          : "查询完成：未填写关注人或抄送人邮箱。";
+        showSendFeedback(groupFeedback, message, "success");
+        setLoading(lookupButton, false, "查询中…", "查询 Open ID");
+        sendPending = false;
+      });
+
+      groupForm.addEventListener("submit", simulateGroupSend);
+      privateForm.addEventListener("submit", simulatePrivateSend);
+      document.getElementById("saveConfigButton").addEventListener("click", saveSendConfig);
+      document.getElementById("clearConfigButton").addEventListener("click", clearSendConfig);
+
+      const stored = localStorage.getItem(STORAGE_CONTENT);
+      editor.value = stored === null ? JSON.stringify(sampleData, null, 2) : stored;
+      restoreSendConfig();
+      updateEditorMeta();
+      setMode(realtime);
+      if (!realtime) refreshPreview();
+    })();
+  </script>
+</body>
+</html>
